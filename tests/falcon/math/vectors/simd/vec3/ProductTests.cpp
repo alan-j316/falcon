@@ -11,109 +11,13 @@
 
 #include "Vec3TestSetup.h"
 #include "utils/MatrixUtils.h"
+#include "GeometricProductTestFixture.h"
 
 
 /**
  * @addtogroup T_Falcon_Vec3_Product
  * @{
  */
-
-namespace
-{
-    /**************************************
-     *           TEST SETUP               *
-     **************************************/
-
-    /**
-     * @brief Test fixture for @ref flcn::simd::Vec3 dot product.
-     *
-     * @tparam T The scalar type (e.g., float, double) used for the vectors.
-     */
-    template <typename T>
-    class SimdVec3DotProductTests: public testing::Test
-    {
-    protected:
-        flcn::simd::Vec3<T> _vecA;
-        flcn::simd::Vec3<T> _vecB;
-
-        flcn::simd::Vec3<T> _vecAOrthogonal;
-        flcn::simd::Vec3<T> _vecBOrthogonal;
-
-        T _expectedDotProduct;
-
-        T _expectedADotA;
-
-        void SetUp() override
-        {
-            _vecA               = { T(2), T(3), T(4) };
-            _vecB               = { T(6), T(7), T(8) };
-            _vecAOrthogonal     = { T(3), T(0), T(4) };
-            _vecBOrthogonal     = { T(0), T(5), T(0) };
-            _expectedDotProduct = static_cast<T>(65);
-
-            _expectedADotA = static_cast<T>(29);
-        }
-    };
-    TYPED_TEST_SUITE(SimdVec3DotProductTests, SupportedArithmeticTypes);
-
-
-
-    /**
-     * @brief Test fixture for @ref flcn::simd::Vec3 cross product.
-     *
-     * @tparam T The scalar type (e.g., float, double) used for the vectors.
-     */
-    template <typename T>
-    class SimdVec3CrossProductTests: public testing::Test
-    {
-    protected:
-        flcn::simd::Vec3<T> _vecA;
-        flcn::simd::Vec3<T> _vecB;
-        flcn::simd::Vec3<T> _expectedCrossProduct;
-
-        void SetUp() override
-        {
-            _vecA                 = { T(2), T(3), T(4) };
-            _vecB                 = { T(5), T(6), T(7) };
-            _expectedCrossProduct = { T(-3), T(6), T(-3) };
-        }
-    };
-    TYPED_TEST_SUITE(SimdVec3CrossProductTests, SupportedSignedArithmeticTypes);
-
-
-
-    /**
-     * @brief Test fixture for @ref flcn::simd::Vec3 tensor product.
-     *
-     * @tparam T The scalar type (e.g., float, double) used for the vectors.
-     */
-    // template <typename T>
-    // class SimdVec3TensorProductTests: public testing::Test
-    // {
-    // protected:
-    //     flcn::simd::Vec3<T> _vecA;
-    //     flcn::simd::Vec3<T> _vecB;
-    //     flcn::Mat3<T> _expectedTensorProductInt, _expectedTensorProductFP;
-    //
-    //     void SetUp() override
-    //     {
-    //         _vecA = flcn::simd::Vec3{ T(1.32194213899999991), T(2.12304122299999998), T(3.02134123399999988) };
-    //         _vecB = flcn::simd::Vec3{ T(1.32194213899999991), T(2.12304122299999998), T(3.02134123399999988) };
-    //         _expectedTensorProductFP = {
-    //             flcn::simd::Vec3{ T(1.74753101886389506), T(2.80653765551779566), T(3.99403829352285911) },
-    //             flcn::simd::Vec3{ T(2.80653765551779566), T(4.50730403455733519), T(6.41443198853168894) },
-    //             flcn::simd::Vec3{ T(3.99403829352285911), T(6.41443198853168894), T(9.12850285226864244) }
-    //         };
-    //         _expectedTensorProductInt = { flcn::simd::Vec3{ T(1), T(2), T(3) }, flcn::simd::Vec3{ T(2), T(4), T(6) },
-    //                                       flcn::simd::Vec3{ T(3), T(6), T(9) } };
-    //     }
-    // };
-    // TYPED_TEST_SUITE(SimdVec3TensorProductTests, SupportedSignedArithmeticTypes);
-
-
-} // namespace
-
-
 
 /**************************************
  *         DOT PRODUCT TESTS          *
@@ -164,26 +68,6 @@ TYPED_TEST(SimdVec3DotProductTests, Dot_OrthogonalVectorsReturnZero)
 TYPED_TEST(SimdVec3DotProductTests, Dot_NonOrthogonalVectorsReturnNonZeroScalar)
 {
     const TypeParam dotProduct = this->_vecA.dot(this->_vecB);
-
-    if constexpr (std::is_same_v<TypeParam, double>)
-    {
-        EXPECT_DOUBLE_EQ(this->_expectedDotProduct, dotProduct);
-    }
-    else if constexpr (std::is_floating_point_v<TypeParam>)
-    {
-        EXPECT_FLOAT_EQ(this->_expectedDotProduct, dotProduct);
-    }
-    else
-    {
-        EXPECT_EQ(this->_expectedDotProduct, dotProduct);
-    }
-}
-
-
-/** @test Verify that the static variant of @ref flcn::simd::Vec3::dot returns a non-zero scalar. */
-TYPED_TEST(SimdVec3DotProductTests, StaticWrapper_Dot_NonOrthogonalVectorsReturnNonZeroScalar)
-{
-    const TypeParam dotProduct = flcn::simd::Vec3<TypeParam>::dot(this->_vecA, this->_vecB);
 
     if constexpr (std::is_same_v<TypeParam, double>)
     {
@@ -321,52 +205,13 @@ TYPED_TEST(SimdVec3CrossProductTests, BetweenTwoNonParallelVectorsReturnAVectorP
 
 
 /**
- * @test Verify that the cross product of vector with a non-parallel vector using static variant of
- *        @ref flcn::simd::Vec3::cross returns a new vector.
- */
-TYPED_TEST(SimdVec3CrossProductTests, StaticWrapper_Cross_TwoNonParallelVectorsReturnsNewProduct)
-{
-    const flcn::simd::Vec3 crossProduct = flcn::simd::Vec3<TypeParam>::cross(this->_vecA, this->_vecB);
-
-    EXPECT_VEC_EQ(this->_expectedCrossProduct, crossProduct);
-}
-
-
-/**
- * @test Verify that the cross product of vector with a non-parallel vector using static variant of
- *        @ref flcn::simd::Vec3::cross returns a new vector perpendicular to both.
- */
-TYPED_TEST(SimdVec3CrossProductTests, StaticWrapper_BetweenTwoNonParallelVectorsReturnAVectorPerpendicularToBoth)
-{
-    const flcn::simd::Vec3 crossProduct = flcn::simd::Vec3<TypeParam>::cross(this->_vecA, this->_vecB);
-
-    // Orientation Check: Dot must be zero
-    if constexpr (std::is_same_v<TypeParam, double>)
-    {
-        EXPECT_DOUBLE_EQ(0.0, this->_vecA.dot(crossProduct));
-        EXPECT_DOUBLE_EQ(0.0, this->_vecB.dot(crossProduct));
-    }
-    else if constexpr (std::is_floating_point_v<TypeParam>)
-    {
-        EXPECT_FLOAT_EQ(0.0f, this->_vecA.dot(crossProduct));
-        EXPECT_FLOAT_EQ(0.0f, this->_vecB.dot(crossProduct));
-    }
-    else
-    {
-        EXPECT_EQ(0, this->_vecA.dot(crossProduct));
-        EXPECT_EQ(0, this->_vecB.dot(crossProduct));
-    }
-}
-
-
-/**
  * @test Verify that the cross product between non-parallel vectors is anti-commutative.
  *        Anti-Commutativity: \f$ \mathbf{a}\times\mathbf{b} = -(\mathbf{b}\times\mathbf{a}) \f$
  */
 TYPED_TEST(SimdVec3CrossProductTests, IsAntiCommutative)
 {
-    flcn::simd::Vec3 crossProduct1 = flcn::simd::Vec3<TypeParam>::cross(this->_vecA, this->_vecB);
-    flcn::simd::Vec3 crossProduct2 = flcn::simd::Vec3<TypeParam>::cross(this->_vecB, this->_vecA);
+    flcn::simd::Vec3 crossProduct1 = this->_vecA.cross( this->_vecB);
+    flcn::simd::Vec3 crossProduct2 = this->_vecB.cross(this->_vecA);
 
     EXPECT_VEC_EQ(crossProduct1, -1.0f * crossProduct2);
 }
@@ -380,8 +225,8 @@ TYPED_TEST(SimdVec3CrossProductTests, IsAntiCommutative)
 TYPED_TEST(SimdVec3CrossProductTests, BetweenParallelVectorIsCommutatives)
 {
     const flcn::simd::Vec3 vecB    = TypeParam(2) * this->_vecA;
-    flcn::simd::Vec3 crossProduct1 = flcn::simd::Vec3<TypeParam>::cross(this->_vecA, vecB);
-    flcn::simd::Vec3 crossProduct2 = flcn::simd::Vec3<TypeParam>::cross(vecB, this->_vecA);
+    flcn::simd::Vec3 crossProduct1 = this->_vecA.cross(vecB);
+    flcn::simd::Vec3 crossProduct2 = vecB.cross(this->_vecA);
 
     EXPECT_VEC_EQ(crossProduct1, crossProduct2);
 }
@@ -404,18 +249,6 @@ TYPED_TEST(SimdVec3CrossProductTests, BetweenParallelVectorIsCommutatives)
 //     }
 // }
 
-//
-// TYPED_TEST(SimdVec3TensorProductTests, StaticWrapper_TensorProduct_BetweenTwoVectorsReturnsAValid2DMatrix)
-// {
-//     const auto tensorProduct = flcn::simd::Vec3<TypeParam>::tensorProduct(this->_vecA, this->_vecB);
-//     if constexpr (std::is_floating_point_v<TypeParam>)
-//     {
-//         EXPECT_MAT_EQ(this->_expectedTensorProductFP, tensorProduct);
-//     }
-//     else
-//     {
-//         EXPECT_MAT_EQ(this->_expectedTensorProductInt, tensorProduct);
-//     }
-// }
+
 
 /** @} */

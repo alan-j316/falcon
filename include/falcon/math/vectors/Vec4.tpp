@@ -893,15 +893,6 @@ namespace flcn
     }
 
 
-    template <Arithmetic T>
-    template <StrictArithmetic U>
-        requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> Vec4<T>::dot(const Vec4& lhs, const Vec4<U>& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.dot(rhs); }
-
-
-
     /*************************************
      *                                   *
      *        VECTOR INNER PRODUCT       *
@@ -920,14 +911,6 @@ namespace flcn
                      R(this->z() * rhs.x()), R(this->z() * rhs.y()), R(this->z() * rhs.z()), R(this->z() * rhs.w()),
                      R(this->w() * rhs.x()), R(this->w() * rhs.y()), R(this->w() * rhs.z()), R(this->w() * rhs.w()) };
     }
-
-
-    template <Arithmetic T>
-    template <StrictArithmetic U>
-        requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedMat4<T, U> Vec4<T>::tensorProduct(const Vec4& lhs, const Vec4<U>& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.tensorProduct(rhs); }
 
 
     /*************************************

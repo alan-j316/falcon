@@ -4,6 +4,7 @@ add_executable(
         BoundsTests.cpp
         InterpolationTests.cpp
         NormalizationTests.cpp
+        GeometricProductTests.cpp
         projection/SimdVec2.cpp
         projection/SimdVec3.cpp
         projection/Vec2.cpp

@@ -1205,21 +1205,6 @@ namespace flcn::simd
             requires StrictArithmetic<T>;
 
 
-        /**
-         * @brief Compute the dot product of two vectors.
-         *        \f$ \mathbf{a} \cdot \mathbf{b} = \sum_{i=1}^{3} a_i b_i \f$
-         *
-         * @note Operation is restricted to numeric types via @ref StrictArithmetic.
-         *
-         * @param[in] lhs The first vector to compute the dot product with.
-         * @param[in] rhs The second vector to compute the dot product with.
-         *
-         * @return The scalar dot product of @p lhs and @p rhs.
-         */
-        [[nodiscard]] static constexpr T dot(const Vec3& lhs, const Vec3& rhs) noexcept
-            requires StrictArithmetic<T>;
-
-
         // TODO: Add tensor product after migrating Mat to Simd
         //         /**
         //          * @brief Compute the tensor product with another vector.
@@ -1239,26 +1224,6 @@ namespace flcn::simd
         //         [[nodiscard]] constexpr PromotedMat3<T, U> tensorProduct(const Vec3<U>& rhs) const noexcept
         //             requires StrictArithmetic<T>;
         //
-        //
-        //         /**
-        //          * @brief Compute the dot product of two vectors.
-        //          *        \f$ \mathbf{u} \otimes \mathbf{v} = u v^\top \f$
-        //          *
-        //          * @note Promotes the result to the wider type using @ref PromotedMat3<T, U>.
-        //          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
-        //          *
-        //          * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
-        //          *
-        //          * @param[in] lhs The first vector to compute the tensor product with.
-        //          * @param[in] rhs The second vector to compute the tensor product with.
-        //          *
-        //          * @return A new 3D matrix containing the tensor product.
-        //          */
-        //         template <StrictArithmetic U>
-        //             requires StrictSignedness<T, U>
-        //         [[nodiscard]] static constexpr PromotedMat3<T, U> tensorProduct(const Vec3& lhs, const Vec3<U>& rhs)
-        //         noexcept
-        //             requires StrictArithmetic<T>;
 
 
         /**
@@ -1275,25 +1240,6 @@ namespace flcn::simd
          * @return The vector cross product of the two vectors.
          */
         [[nodiscard]] constexpr Vec3 cross(const Vec3& rhs) const noexcept
-            requires SignedStrictArithmetic<T>;
-
-
-        /**
-         * @brief Compute the cross product of two vectors.
-         *       \f$
-         *           \mathbf{a}\times\mathbf{b} =
-         *           \begin{bmatrix} a_y b_z - a_z b_y \\ a_z b_x - a_x b_z \\ a_x b_y - a_y b_x \end
-         {bmatrix}
-         *       \f$
-         *
-         * @note Operation is restricted to numeric types via @ref SignedStrictArithmetic.
-         *
-         * @param[in] lhs The vector to compute the cross product with.
-         * @param[in] rhs The vector to compute the cross product with.
-         *
-         * @return The vector cross product of the two vectors.
-         */
-        static constexpr Vec3 cross(const Vec3& lhs, const Vec3& rhs) noexcept
             requires SignedStrictArithmetic<T>;
 
         /** @} */

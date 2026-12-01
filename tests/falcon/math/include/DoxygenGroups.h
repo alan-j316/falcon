@@ -543,6 +543,11 @@
      */
 
     /**
+     * @defgroup T_Falcon_GeomProduct Geometric Product Tests
+     * @brief Tests verifying vector geometric products.
+     */
+
+    /**
      * @defgroup T_Falcon_Utils Utility Tests
      * @brief Validates logic of all fgm utility functions.
      */

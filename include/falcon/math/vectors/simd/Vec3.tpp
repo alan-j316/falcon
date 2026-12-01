@@ -670,12 +670,6 @@ namespace flcn::simd
     }
 
 
-    template <Arithmetic T>
-    FALCON_INLINE constexpr T Vec3<T>::dot(const Vec3& lhs, const Vec3& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.dot(rhs); }
-
-
 
     /// +---------------------------------------------------------------------------------------+
     /// |                             VECTOR CROSS PRODUCT                                      |
@@ -707,11 +701,6 @@ namespace flcn::simd
         // Results are in the wrong lane so we need to shuffle them back in
         return Vec3(unshuffledResult.template permute<1, 2, 0, 3>());
     }
-
-    template <Arithmetic T>
-    FALCON_INLINE constexpr Vec3<T> Vec3<T>::cross(const Vec3& lhs, const Vec3& rhs) noexcept
-        requires SignedStrictArithmetic<T>
-    { return lhs.cross(rhs); }
 
 
     /// +---------------------------------------------------------------------------------------+

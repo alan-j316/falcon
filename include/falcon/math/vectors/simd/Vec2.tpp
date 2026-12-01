@@ -683,13 +683,6 @@ namespace flcn::simd
     }
 
 
-    template <Arithmetic T>
-    FALCON_INLINE constexpr T Vec2<T>::dot(const Vec2& lhs, const Vec2& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.dot(rhs); }
-
-
-
     /// +---------------------------------------------------------------------------------------+
     /// |                             VECTOR CROSS PRODUCT                                      |
     /// +---------------------------------------------------------------------------------------+
@@ -703,12 +696,6 @@ namespace flcn::simd
         const auto product  = _data * shuffled;                   // [Ax*By, Ay*Bx]
         return product.horizontalSub();                           // Ax*By - Ay*Bx
     }
-
-
-    template <Arithmetic T>
-    FALCON_INLINE constexpr T Vec2<T>::cross(const Vec2& lhs, const Vec2& rhs) noexcept
-        requires SignedStrictArithmetic<T>
-    { return lhs.cross(rhs); }
 
 
     /// +---------------------------------------------------------------------------------------+

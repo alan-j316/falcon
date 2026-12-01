@@ -11,7 +11,5 @@
 
 #include "core/Constants.h"
 #include "core/Math.h"
-#include "math/Mat"
-#include "math/Quat.h"
-#include "math/Vec"
+#include "math/Math.h"
 #include "simd/FalconSimd.h"

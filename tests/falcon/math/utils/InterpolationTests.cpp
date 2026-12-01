@@ -9,16 +9,20 @@
  */
 
 
+#include "VecUtilsSetup.h"
 
 /**
  * @addtogroup T_Falcon_Interpolation
  * @{
  */
 
-#include "VecUtilsSetup.h"
+#include "InterpolationTestFixture.h"
 
 namespace
 {
+    /// +---------------------------------------------------------------------------------------+
+    /// |                                STATIC TESTS                                           |
+    /// +---------------------------------------------------------------------------------------+
     namespace static_tests
     {
         constexpr flcn::Vec2 VEC_A2(1.0f, 2.0f);

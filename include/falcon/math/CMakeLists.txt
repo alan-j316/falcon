@@ -50,12 +50,20 @@ add_library(${FALCON_MATH_TARGET_NAME} INTERFACE
         utils/Normalization.tpp
         utils/Projection.h
         utils/Projection.tpp
+        utils/GeometricProducts.h
+        utils/GeometricProducts.tpp
+        utils/Utils.h
 
         # SIMD-ACCELERATED WRAPPER
         vectors/simd/Vec2.h
         vectors/simd/Vec2.tpp
         vectors/simd/Vec3.h
         vectors/simd/Vec3.tpp
+
+        Math.h
+        Quat.h
+        Vec
+        Mat
 )
 # TODO: REMOVE
 target_compile_options(${FALCON_MATH_TARGET_NAME} INTERFACE $<$<CXX_COMPILER_ID:MSVC>:/fp:strict>)
