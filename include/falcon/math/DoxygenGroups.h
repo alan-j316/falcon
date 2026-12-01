@@ -559,6 +559,7 @@
      *   @defgroup Falcon_Math_Geometric_Product Vector geometric product wrappers.
      *   @defgroup Falcon_Math_Magnitude Vector magnitude(length) wrappers.
      *   @defgroup Falcon_Math_Distance Vector distance wrappers.
+     *   @defgroup Falcon_Math_Extra Extra function wrappers(hasInf, hasNaN).
      * @}
      */
     /**

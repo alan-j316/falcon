@@ -9,77 +9,21 @@
  */
 
 
+#include "InterpolationTestFixture.h"
+#include "Vec4TestSetup.h"
+
 /**
  * @addtogroup T_Falcon_Vec4_Utils
  * @{
  */
 
-#include "Vec4TestSetup.h"
-#include "InterpolationTestFixture.h"
+#include "ExtraTestFixture.h"
 
 namespace
 {
-    /**************************************
-     *            TEST SETUP              *
-     **************************************/
-
-    template <typename T>
-        requires std::floating_point<T>
-    struct Vec4UtilityParams
-    {
-        flcn::Vec4<T> vec;
-        bool expected;
-    };
-
-    /**
-     * @brief Test fixture for @ref flcn::Vec4 Infinity Checking.
-     */
-    class Vec4InfCheckerTests: public testing::TestWithParam<Vec4UtilityParams<float>>
-    {};
-    INSTANTIATE_TEST_SUITE_P(
-        Vec4UtilsInfVectors, Vec4InfCheckerTests,
-        ::testing::Values(Vec4UtilityParams{ flcn::Vec4(flcn::constants::INFINITY_F, 1.0f, 1.0f, 1.0f), true },
-                          Vec4UtilityParams{ flcn::Vec4(1.0f, flcn::constants::INFINITY_F, 1.0f, 1.0f), true },
-                          Vec4UtilityParams{ flcn::Vec4(1.0f, 1.0f, flcn::constants::INFINITY_F, 1.0f), true },
-                          Vec4UtilityParams{ flcn::Vec4(1.0f, 1.0f, flcn::constants::INFINITY_F, 1.0f), true },
-                          Vec4UtilityParams{ flcn::Vec4(1.0f, 1.0f, 1.0f, flcn::constants::INFINITY_F), true },
-                          Vec4UtilityParams{ flcn::Vec4(flcn::constants::INFINITY_F, flcn::constants::INFINITY_F,
-                                                        flcn::constants::INFINITY_F, flcn::constants::INFINITY_F),
-                                             true },
-                          Vec4UtilityParams{ flcn::Vec4(1.0f, 1.0f, 1.0f, 1.0f), false }));
-
-
-    /**
-     * @brief Test fixture for @ref flcn::Vec4 NaN Checking.
-     */
-    class Vec4NaNCheckerTests: public testing::TestWithParam<Vec4UtilityParams<float>>
-    {};
-    INSTANTIATE_TEST_SUITE_P(
-        Vec4UtilsNaNVectors, Vec4NaNCheckerTests,
-        ::testing::Values(Vec4UtilityParams{ flcn::Vec4(flcn::constants::NaN, 1.0f, 1.0f, 1.0f), true },
-                          Vec4UtilityParams{ flcn::Vec4(1.0f, flcn::constants::NaN, 1.0f, 1.0f), true },
-                          Vec4UtilityParams{ flcn::Vec4(1.0f, 1.0f, flcn::constants::NaN, 1.0f), true },
-                          Vec4UtilityParams{ flcn::Vec4(1.0f, 1.0f, flcn::constants::NaN, 1.0f), true },
-                          Vec4UtilityParams{ flcn::Vec4(1.0f, 1.0f, 1.0f, flcn::constants::NaN), true },
-                          Vec4UtilityParams{ flcn::Vec4(flcn::constants::NaN, flcn::constants::NaN,
-                                                        flcn::constants::NaN, flcn::constants::NaN),
-                                             true },
-                          Vec4UtilityParams{ flcn::Vec4(1.0f, 1.0f, 1.0f, 1.0f), false }));
-
-
-
-    /**
-     * @brief Test fixture for @ref flcn::Vec4 utilities, verifying across various integral types.
-     */
-    template <typename>
-    class Vec4UtilsIntTests: public testing::Test
-    {};
-    TYPED_TEST_SUITE(Vec4UtilsIntTests, SupportedIntegralTypes);
-
-
-    /**************************************
-     *            STATIC TESTS            *
-     **************************************/
+    /// +---------------------------------------------------------------------------------------+
+    /// |                                STATIC TESTS                                           |
+    /// +---------------------------------------------------------------------------------------+
 
     namespace static_tests
     {
@@ -95,38 +39,27 @@ namespace
         static_assert(INF_VEC.hasInf() == true);
         static_assert(NAN_VEC.hasInf() == false);
 
-        /// @test Verify that Vec4::hasInf(static wrapper) returns a valid boolean at compile time.
-        static_assert(flcn::Vec4<float>::hasInf(NORM_VEC_A) == false);
-        static_assert(flcn::Vec4<float>::hasInf(INF_VEC) == true);
-        static_assert(flcn::Vec4<float>::hasInf(NAN_VEC) == false);
-
         /// @test Verify that Vec4::hasNaN returns a valid boolean at compile time.
         static_assert(NORM_VEC_A.hasNaN() == false);
         static_assert(INF_VEC.hasNaN() == false);
         static_assert(NAN_VEC.hasNaN() == true);
 
-        /// @test Verify that Vec4::hasNaN(static wrapper) returns a valid boolean at compile time.
-        static_assert(flcn::Vec4<float>::hasNaN(NORM_VEC_A) == false);
-        static_assert(flcn::Vec4<float>::hasNaN(INF_VEC) == false);
-        static_assert(flcn::Vec4<float>::hasNaN(NAN_VEC) == true);
-
-
         /// @test Verify that Vec4::min returns a valid vector at compile time.
-        constexpr auto MIN_VEC        = NORM_VEC_A.min(NORM_VEC_B);
+        constexpr auto MIN_VEC = NORM_VEC_A.min(NORM_VEC_B);
         static_assert(MIN_VEC.x() == 1.0f);
         static_assert(MIN_VEC.y() == 0.25f);
         static_assert(MIN_VEC.z() == 3.0f);
         static_assert(MIN_VEC.w() == -5.0f);
 
         /// @test Verify that Vec4::max returns a valid vector at compile time.
-        constexpr auto MAX_VEC        = NORM_VEC_A.max(NORM_VEC_B);
+        constexpr auto MAX_VEC = NORM_VEC_A.max(NORM_VEC_B);
         static_assert(MAX_VEC.x() == 4.0f);
         static_assert(MAX_VEC.y() == 2.0f);
         static_assert(MAX_VEC.z() == 5.0f);
         static_assert(MAX_VEC.w() == 4.0f);
 
         /// @test Verify that Vec4::mix returns a valid vector at compile time.
-        constexpr auto MIX_VEC        = NORM_VEC_A.mix(NORM_VEC_B, 0.25f);
+        constexpr auto MIX_VEC = NORM_VEC_A.mix(NORM_VEC_B, 0.25f);
         static_assert(MIX_VEC.x() == 1.75f);
         static_assert(MIX_VEC.y() == 1.5625f);
         static_assert(MIX_VEC.z() == 3.5f);
@@ -160,25 +93,6 @@ TYPED_TEST(Vec4UtilsIntTests, HasInf_ReturnsFalseForIntegrals)
 }
 
 
-/**
- * @test Verify that the static variant of @ref std::Vec4::hasInf returns True if any of components are IEE754
- *       infinity and False otherwise.
- */
-TEST_P(Vec4InfCheckerTests, StaticWrapper_ReturnTrueIfAnyComponentIsInfinity)
-{
-    const auto& [vec, expected] = GetParam();
-    EXPECT_EQ(expected, flcn::Vec4<float>::hasInf(vec));
-}
-
-
-/** @test Verify that the static variant of @ref std::Vec4::hasInf returns False for integral types. */
-TYPED_TEST(Vec4UtilsIntTests, StaticWrapper_HasInf_ReturnsFalseForIntegrals)
-{
-    const auto value = TypeParam(1);
-    EXPECT_FALSE(flcn::Vec4<TypeParam>::hasInf(flcn::Vec4(value, value, value, value)));
-}
-
-
 
 /**************************************
  *         NAN CHECKER TESTS          *
@@ -200,25 +114,6 @@ TYPED_TEST(Vec4UtilsIntTests, HasNaN_ReturnsFalseForIntegrals)
 {
     const auto value = TypeParam(1);
     EXPECT_FALSE(flcn::Vec4(value, value, value, value).hasNaN());
-}
-
-
-/**
- * @test Verify that the static variant of @ref std::Vec4::hasNaN returns True if any of components are IEE754
- *       NaN(Not-a-Number) and False otherwise.
- */
-TEST_P(Vec4NaNCheckerTests, StaticWrapper_ReturnTrueIfAnyComponentIsNaN)
-{
-    const auto& [vec, expected] = GetParam();
-    EXPECT_EQ(expected, flcn::Vec4<float>::hasNaN(vec));
-}
-
-
-/** @test Verify that the static variant of @ref std::Vec4::hasNaN returns False for integral types. */
-TYPED_TEST(Vec4UtilsIntTests, StaticWrapper_HasNaN_ReturnsFalseForIntegrals)
-{
-    const auto value = TypeParam(1);
-    EXPECT_FALSE(flcn::Vec4<TypeParam>::hasNaN(flcn::Vec4(value, value, value, value)));
 }
 
 

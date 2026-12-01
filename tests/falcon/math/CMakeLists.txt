@@ -11,6 +11,7 @@ add_library(FalconMathTestSetup INTERFACE
         include/GeometricProductTestFixture.h
         include/MagnitudeTestFixture.h
         include/DistanceTestFixture.h
+        include/ExtraTestFixture.h
 )
 
 target_include_directories(FalconMathTestSetup INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)

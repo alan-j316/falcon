@@ -7,6 +7,7 @@ add_executable(
         GeometricProductTests.cpp
         MagnitudeTests.cpp
         DistanceTests.cpp
+        ExtraTests.cpp
         projection/SimdVec2.cpp
         projection/SimdVec3.cpp
         projection/Vec2.cpp

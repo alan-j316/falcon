@@ -1276,11 +1276,6 @@ namespace flcn
 
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr bool Vec3<T>::hasInf(const Vec3& vec) noexcept
-    { return vec.hasInf(); }
-
-
-    template <Arithmetic T>
     FALCON_INLINE constexpr bool Vec3<T>::hasNaN() const noexcept
     {
         if constexpr (std::is_floating_point_v<T>)
@@ -1292,11 +1287,6 @@ namespace flcn
             return false;
         }
     }
-
-
-    template <Arithmetic T>
-    FALCON_INLINE constexpr bool Vec3<T>::hasNaN(const Vec3& vec) noexcept
-    { return vec.hasNaN(); }
 
 
     template <Arithmetic T>

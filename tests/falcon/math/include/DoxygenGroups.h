@@ -549,7 +549,12 @@
 
     /**
      * @defgroup T_Falcon_Magnitude Vector Magnitude Tests
-     * @brief Tests verifying vector magnitude(length) tests.
+     * @brief Tests verifying vector magnitude(length).
+     */
+
+    /**
+     * @defgroup T_Falcon_Extra Vector Extra Tests
+     * @brief Tests verifying vector extra utilities.
      */
 
     /**

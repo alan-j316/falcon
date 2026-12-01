@@ -1683,18 +1683,6 @@ namespace flcn
 
 
         /**
-         * @brief Check if any component of a vector is an IEEE 754 infinity.
-         *
-         * @note Always return false for integral types.
-         *
-         * @param[in] vec The vector to evaluate for indefinite components.
-         *
-         * @return True if at least one component is positive or negative infinity.
-         */
-        [[nodiscard]] static constexpr bool hasInf(const Vec3& vec) noexcept;
-
-
-        /**
          * @brief Check if any component of this vector is an IEEE NaN(Not-a-Number).
          *
          * @note Always return false for integral types.
@@ -1702,18 +1690,6 @@ namespace flcn
          * @return True if at least one component is NaN.
          */
         [[nodiscard]] constexpr bool hasNaN() const noexcept;
-
-
-        /**
-         * @brief Check if any component of this vector is an IEEE NaN(Not-a-Number).
-         *
-         * @note Always return false for integral types.
-         *
-         * @param[in] vec The vector to evaluate for indefinite components.
-         *
-         * @return True if at least one component is NaN.
-         */
-        [[nodiscard]] static constexpr bool hasNaN(const Vec3& vec) noexcept;
 
 
         /**

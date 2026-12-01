@@ -48,6 +48,8 @@ add_library(${FALCON_MATH_TARGET_NAME} INTERFACE
         utils/Bounds.tpp
         utils/Distance.h
         utils/Distance.tpp
+        utils/Extra.h
+        utils/Extra.tpp
         utils/Normalization.h
         utils/Normalization.tpp
         utils/Projection.h
