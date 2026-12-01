@@ -771,12 +771,6 @@ namespace flcn::simd
 
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr T Vec2<T>::dist(const Vec2& lhs, const Vec2& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.dist(rhs); }
-
-
-    template <Arithmetic T>
     FALCON_INLINE constexpr T Vec2<T>::distSq(const Vec2& rhs) const noexcept
         requires StrictArithmetic<T>
     {
@@ -785,12 +779,6 @@ namespace flcn::simd
         const auto squaredDiff = diff * diff;
         return squaredDiff.horizontalAdd();
     }
-
-
-    template <Arithmetic T>
-    FALCON_INLINE constexpr T Vec2<T>::distSq(const Vec2& lhs, const Vec2& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.distSq(rhs); }
 
 
     /**************************************
@@ -824,12 +812,6 @@ namespace flcn::simd
     }
 
 
-    template <Arithmetic T>
-    FALCON_INLINE constexpr T Vec2<T>::manhattanDist(const Vec2& lhs, const Vec2& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.manhattanDist(rhs); }
-
-
 
     /**************************************
      *             CHEBYSHEV              *
@@ -861,11 +843,6 @@ namespace flcn::simd
         }
     }
 
-
-    template <Arithmetic T>
-    FALCON_INLINE constexpr T Vec2<T>::chebyshevDist(const Vec2& lhs, const Vec2& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.chebyshevDist(rhs); }
 
 
     // TODO: Add vec2 inner product after adding Mat2

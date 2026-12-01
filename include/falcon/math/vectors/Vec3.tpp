@@ -942,14 +942,6 @@ namespace flcn
     template <Arithmetic T>
     template <StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr Magnitude<PromotedValue_t<T, U>> Vec3<T>::dist(const Vec3& lhs, const Vec3<U>& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.dist(rhs); }
-
-
-    template <Arithmetic T>
-    template <StrictArithmetic U>
-        requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedValue_t<T, U> Vec3<T>::distSq(const Vec3<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     {
@@ -959,14 +951,6 @@ namespace flcn
 
         return dx * dx + dy * dy + dz * dz;
     }
-
-
-    template <Arithmetic T>
-    template <StrictArithmetic U>
-        requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> Vec3<T>::distSq(const Vec3& lhs, const Vec3<U>& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.distSq(rhs); }
 
 
 
@@ -982,14 +966,6 @@ namespace flcn
     FALCON_INLINE constexpr PromotedValue_t<T, U> Vec3<T>::manhattanDist(const Vec3<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     { return flcn::diffAbs(_data[0], rhs[0]) + flcn::diffAbs(_data[1], rhs[1]) + flcn::diffAbs(_data[2], rhs[2]); }
-
-
-    template <Arithmetic T>
-    template <StrictArithmetic U>
-        requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> Vec3<T>::manhattanDist(const Vec3& lhs, const Vec3<U>& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.manhattanDist(rhs); }
 
 
 
@@ -1008,14 +984,6 @@ namespace flcn
         return flcn::max(flcn::diffAbs(_data[0], rhs[0]),
                         flcn::max(flcn::diffAbs(_data[1], rhs[1]), flcn::diffAbs(_data[2], rhs[2])));
     }
-
-
-    template <Arithmetic T>
-    template <StrictArithmetic U>
-        requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> Vec3<T>::chebyshevDist(const Vec3& lhs, const Vec3<U>& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.chebyshevDist(rhs); }
 
 
 

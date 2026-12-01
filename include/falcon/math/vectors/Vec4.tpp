@@ -980,13 +980,6 @@ namespace flcn
     }
 
 
-    template <Arithmetic T>
-    template <StrictArithmetic U>
-        requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr Magnitude<PromotedValue_t<T, U>> Vec4<T>::dist(const Vec4& lhs, const Vec4<U>& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.dist(rhs); }
-
 
     template <Arithmetic T>
     template <StrictArithmetic U>
@@ -1001,14 +994,6 @@ namespace flcn
 
         return dx * dx + dy * dy + dz * dz + dw * dw;
     }
-
-
-    template <Arithmetic T>
-    template <StrictArithmetic U>
-        requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> Vec4<T>::distSq(const Vec4& lhs, const Vec4<U>& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.distSq(rhs); }
 
 
 
@@ -1029,14 +1014,6 @@ namespace flcn
     }
 
 
-    template <Arithmetic T>
-    template <StrictArithmetic U>
-        requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> Vec4<T>::manhattanDist(const Vec4& lhs, const Vec4<U>& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.manhattanDist(rhs); }
-
-
 
     /**************************************
      *                                    *
@@ -1053,14 +1030,6 @@ namespace flcn
         return flcn::max(flcn::max(flcn::diffAbs(_data[0], rhs[0]), flcn::diffAbs(_data[1], rhs[1])),
                         flcn::max(flcn::diffAbs(_data[2], rhs[2]), flcn::diffAbs(_data[3], rhs[3])));
     }
-
-
-    template <Arithmetic T>
-    template <StrictArithmetic U>
-        requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> Vec4<T>::chebyshevDist(const Vec4& lhs, const Vec4<U>& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.chebyshevDist(rhs); }
 
 
 

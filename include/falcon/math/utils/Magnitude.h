@@ -42,7 +42,7 @@ namespace flcn
      * @return The scalar magnitude of @p Vec.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr Magnitude<T> mag(const Vec2<T>& vec) noexcept;
+    [[nodiscard]] constexpr Magnitude<T> mag(const Vec2<T>& vec) noexcept;
 
 
     /**
@@ -56,7 +56,7 @@ namespace flcn
      * @return The scalar magnitude of @p Vec.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr T magSq(const Vec2<T>& vec) noexcept;
+    [[nodiscard]] constexpr T magSq(const Vec2<T>& vec) noexcept;
 
 
     /**
@@ -70,7 +70,7 @@ namespace flcn
      * @return The Manhattan length.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr T manhattanNorm(const Vec2<T>& vec) noexcept;
+    [[nodiscard]] constexpr T manhattanNorm(const Vec2<T>& vec) noexcept;
 
 
     /**
@@ -84,7 +84,7 @@ namespace flcn
      * @return The Chebyshev length.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr T chebyshevNorm(const Vec2<T>& vec) noexcept;
+    [[nodiscard]] constexpr T chebyshevNorm(const Vec2<T>& vec) noexcept;
 
 
 
@@ -104,7 +104,7 @@ namespace flcn
      * @return The scalar magnitude of @p Vec.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr Magnitude<T> mag(const Vec3<T>& vec) noexcept;
+    [[nodiscard]] constexpr Magnitude<T> mag(const Vec3<T>& vec) noexcept;
 
 
     /**
@@ -118,7 +118,7 @@ namespace flcn
      * @return The scalar magnitude of @p Vec.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr T magSq(const Vec3<T>& vec) noexcept;
+    [[nodiscard]] constexpr T magSq(const Vec3<T>& vec) noexcept;
 
 
     /**
@@ -132,7 +132,7 @@ namespace flcn
      * @return The Manhattan length.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr T manhattanNorm(const Vec3<T>& vec) noexcept;
+    [[nodiscard]] constexpr T manhattanNorm(const Vec3<T>& vec) noexcept;
 
 
     /**
@@ -146,7 +146,7 @@ namespace flcn
      * @return The Chebyshev length.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr T chebyshevNorm(const Vec3<T>& vec) noexcept;
+    [[nodiscard]] constexpr T chebyshevNorm(const Vec3<T>& vec) noexcept;
 
 
 
@@ -166,7 +166,7 @@ namespace flcn
      * @return The scalar magnitude of @p vec.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr Magnitude<T> mag(const Vec4<T>& vec) noexcept;
+    [[nodiscard]] constexpr Magnitude<T> mag(const Vec4<T>& vec) noexcept;
 
 
     /**
@@ -180,7 +180,7 @@ namespace flcn
      * @return The scalar magnitude of @p Vec.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr T magSq(const Vec4<T>& vec) noexcept;
+    [[nodiscard]] constexpr T magSq(const Vec4<T>& vec) noexcept;
 
 
     /**
@@ -194,7 +194,7 @@ namespace flcn
      * @return The Manhattan length.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr T manhattanNorm(const Vec4<T>& vec) noexcept;
+    [[nodiscard]] constexpr T manhattanNorm(const Vec4<T>& vec) noexcept;
 
     /**
      * @brief Compute the Chebyshev length (L∞ Norm) of @p Vec.
@@ -207,7 +207,7 @@ namespace flcn
      * @return The Chebyshev length.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr T chebyshevNorm(const Vec4<T>& vec) noexcept;
+    [[nodiscard]] constexpr T chebyshevNorm(const Vec4<T>& vec) noexcept;
 
 
 
@@ -231,7 +231,7 @@ namespace flcn
      * @return The scalar magnitude of @p Vec.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr T mag(const simd::Vec2<T>& vec) noexcept;
+    [[nodiscard]] constexpr T mag(const simd::Vec2<T>& vec) noexcept;
 
 
 
@@ -247,7 +247,7 @@ namespace flcn
      * @return The scalar magnitude of @p Vec.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr T magSq(const simd::Vec2<T>& vec) noexcept;
+    [[nodiscard]] constexpr T magSq(const simd::Vec2<T>& vec) noexcept;
 
 
     /**
@@ -261,7 +261,7 @@ namespace flcn
      * @return The Manhattan length.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr T manhattanNorm(const simd::Vec2<T>& vec) noexcept;
+    [[nodiscard]] constexpr T manhattanNorm(const simd::Vec2<T>& vec) noexcept;
 
 
     /**
@@ -275,7 +275,7 @@ namespace flcn
      * @return The Chebyshev length.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr T chebyshevNorm(const simd::Vec2<T>& vec) noexcept;
+    [[nodiscard]] constexpr T chebyshevNorm(const simd::Vec2<T>& vec) noexcept;
 
 
 
@@ -295,7 +295,7 @@ namespace flcn
      * @return The scalar magnitude of @p Vec.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr Magnitude<T> mag(const simd::Vec3<T>& vec) noexcept;
+    [[nodiscard]] constexpr Magnitude<T> mag(const simd::Vec3<T>& vec) noexcept;
 
 
     /**
@@ -309,7 +309,7 @@ namespace flcn
      * @return The scalar magnitude of @p Vec.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr T magSq(const simd::Vec3<T>& vec) noexcept;
+    [[nodiscard]] constexpr T magSq(const simd::Vec3<T>& vec) noexcept;
 
 
     /**
@@ -323,7 +323,7 @@ namespace flcn
      * @return The Manhattan length.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr T manhattanNorm(const simd::Vec3<T>& vec) noexcept;
+    [[nodiscard]] constexpr T manhattanNorm(const simd::Vec3<T>& vec) noexcept;
 
 
     /**
@@ -337,7 +337,7 @@ namespace flcn
      * @return The Chebyshev length.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr T chebyshevNorm(const simd::Vec3<T>& vec) noexcept;
+    [[nodiscard]] constexpr T chebyshevNorm(const simd::Vec3<T>& vec) noexcept;
 
 
 

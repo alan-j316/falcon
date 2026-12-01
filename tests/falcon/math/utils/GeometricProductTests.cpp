@@ -8,13 +8,14 @@
  * @copyright Copyright (c) 2026 Alan Abraham P Kochumon
  */
 
-#include "VecUtilsSetup.h"
-#include "utils/MatrixUtils.h"
 
 /**
  * @addtogroup T_Falcon_GeomProduct
  * @{
  */
+
+#include "VecUtilsSetup.h"
+#include "utils/MatrixUtils.h"
 
 #include "GeometricProductTestFixture.h"
 

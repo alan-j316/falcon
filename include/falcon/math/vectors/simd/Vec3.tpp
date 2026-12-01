@@ -775,11 +775,6 @@ namespace flcn::simd
     }
 
 
-    template <Arithmetic T>
-    FALCON_INLINE constexpr T Vec3<T>::dist(const Vec3& lhs, const Vec3& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.dist(rhs); }
-
 
     template <Arithmetic T>
     FALCON_INLINE constexpr T Vec3<T>::distSq(const Vec3& rhs) const noexcept
@@ -791,11 +786,6 @@ namespace flcn::simd
         return diff.dot(diff);
     }
 
-
-    template <Arithmetic T>
-    FALCON_INLINE constexpr T Vec3<T>::distSq(const Vec3& lhs, const Vec3& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.distSq(rhs); }
 
 
     /**************************************
@@ -828,11 +818,6 @@ namespace flcn::simd
         }
     }
 
-    template <Arithmetic T>
-    FALCON_INLINE constexpr T Vec3<T>::manhattanDist(const Vec3& lhs, const Vec3& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.manhattanDist(rhs); }
-
 
     /**************************************
      *             CHEBYSHEV              *
@@ -863,12 +848,6 @@ namespace flcn::simd
             return abs.horizontalMax();
         }
     }
-
-
-    template <Arithmetic T>
-    FALCON_INLINE constexpr T Vec3<T>::chebyshevDist(const Vec3& lhs, const Vec3& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.chebyshevDist(rhs); }
 
 
 

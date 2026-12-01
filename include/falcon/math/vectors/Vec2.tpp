@@ -924,14 +924,6 @@ namespace flcn
     template <Arithmetic T>
     template <StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr Magnitude<PromotedValue_t<T, U>> Vec2<T>::dist(const Vec2& lhs, const Vec2<U>& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.dist(rhs); }
-
-
-    template <Arithmetic T>
-    template <StrictArithmetic U>
-        requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedValue_t<T, U> Vec2<T>::distSq(const Vec2<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     {
@@ -940,14 +932,6 @@ namespace flcn
 
         return dx * dx + dy * dy;
     }
-
-
-    template <Arithmetic T>
-    template <StrictArithmetic U>
-        requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> Vec2<T>::distSq(const Vec2& lhs, const Vec2<U>& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.distSq(rhs); }
 
 
 
@@ -965,14 +949,6 @@ namespace flcn
     { return flcn::diffAbs(_data[0], rhs[0]) + flcn::diffAbs(_data[1], rhs[1]); }
 
 
-    template <Arithmetic T>
-    template <StrictArithmetic U>
-        requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> Vec2<T>::manhattanDist(const Vec2& lhs, const Vec2<U>& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.manhattanDist(rhs); }
-
-
 
     /**************************************
      *                                    *
@@ -986,14 +962,6 @@ namespace flcn
     FALCON_INLINE constexpr PromotedValue_t<T, U> Vec2<T>::chebyshevDist(const Vec2<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     { return flcn::max(flcn::diffAbs(_data[0], rhs[0]), flcn::diffAbs(_data[1], rhs[1])); }
-
-
-    template <Arithmetic T>
-    template <StrictArithmetic U>
-        requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> Vec2<T>::chebyshevDist(const Vec2& lhs, const Vec2<U>& rhs) noexcept
-        requires StrictArithmetic<T>
-    { return lhs.chebyshevDist(rhs); }
 
 
 
