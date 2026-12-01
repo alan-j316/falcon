@@ -52,6 +52,8 @@ add_library(${FALCON_MATH_TARGET_NAME} INTERFACE
         utils/Projection.tpp
         utils/GeometricProducts.h
         utils/GeometricProducts.tpp
+        utils/Magnitude.h
+        utils/Magnitude.tpp
         utils/Utils.h
 
         # SIMD-ACCELERATED WRAPPER
@@ -62,6 +64,7 @@ add_library(${FALCON_MATH_TARGET_NAME} INTERFACE
 
         Math.h
         Quat.h
+        Quat.tpp
         Vec
         Mat
 )

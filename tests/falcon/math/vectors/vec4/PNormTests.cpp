@@ -9,6 +9,7 @@
  */
 
 #include "Vec4TestSetup.h"
+#include "MagnitudeTestFixture.h"
 
 
 /**
@@ -18,54 +19,9 @@
 
 namespace
 {
-    /**************************************
-     *           TEST SETUP               *
-     **************************************/
-
-    /**
-     * @brief Test fixture for @ref Vec4 Manhattan Norm(Distance).
-     * @tparam T The scalar type (int, float, double...) of the vector components.
-     */
-    template <typename T>
-    class Vec4ManhattanNormTests: public testing::Test
-    {
-    protected:
-        flcn::Vec4<T> _vec;
-        T _norm;
-
-        void SetUp() override
-        {
-            _vec  = { T(1), T(2), T(3), T(4) };
-            _norm = T(10);
-        }
-    };
-    TYPED_TEST_SUITE(Vec4ManhattanNormTests, SupportedArithmeticTypes);
-
-
-    /**
-     * @brief Test fixture for @ref Vec4 Chebyshev Norm(Distance).
-     * @tparam T The scalar type (int, float, double...) of the vector components.
-     */
-    template <typename T>
-    class Vec4ChebyshevNormTests: public testing::Test
-    {
-    protected:
-        flcn::Vec4<T> _vec;
-        T _norm;
-
-        void SetUp() override
-        {
-            _vec  = { T(1), T(2), T(3), T(4) };
-            _norm = T(4);
-        }
-    };
-    TYPED_TEST_SUITE(Vec4ChebyshevNormTests, SupportedArithmeticTypes);
-
-
-
-    /**************************************
-     *            STATIC TESTS            *
-     **************************************/
+    /// +---------------------------------------------------------------------------------------+
+    /// |                                 STATIC TESTS                                          |
+    /// +---------------------------------------------------------------------------------------+
 
     namespace static_tests
     {
@@ -73,14 +29,10 @@ namespace
 
         /// @test Verify that Vec4 Manhattan Norm returns a valid scalar.
         static_assert(VEC.manhattanNorm() == 10);
-        /// @test Verify that Vec4 Manhattan Norm (static wrapper) returns a valid scalar.
-        static_assert(flcn::Vec4<int>::manhattanNorm(VEC) == 10);
 
 
         /// @test Verify that Vec4 Chebyshev Norm returns a valid scalar.
         static_assert(VEC.chebyshevNorm() == 4);
-        /// @test Verify that Vec4 Chebyshev Norm (static wrapper) returns a valid scalar.
-        static_assert(flcn::Vec4<int>::chebyshevNorm(VEC) == 4);
 
     } // namespace static_tests
 
@@ -100,18 +52,6 @@ TYPED_TEST(Vec4ManhattanNormTests, ReturnsSumOfAbsoluteValueOfComponents)
 }
 
 
-/**
- * @test Verify that taking the manhattan norm of a non-unit vector using static variant of
- *        @ref flcn::Vec4::manhattanNorm returns non-unit scalar.
- */
-TYPED_TEST(Vec4ManhattanNormTests, StaticWrapper_ReturnsSumOfAbsoluteValueOfComponents)
-{
-    const auto magnitude = flcn::Vec4<TypeParam>::manhattanNorm(this->_vec);
-    EXPECT_MAG_EQ(this->_norm, magnitude);
-}
-
-
-
 /**************************************
  *           CHEBYSHEV NORM           *
  **************************************/
@@ -120,17 +60,6 @@ TYPED_TEST(Vec4ManhattanNormTests, StaticWrapper_ReturnsSumOfAbsoluteValueOfComp
 TYPED_TEST(Vec4ChebyshevNormTests, ReturnsLongestAbsoluteComponent)
 {
     const auto magnitude = this->_vec.chebyshevNorm();
-    EXPECT_MAG_EQ(this->_norm, magnitude);
-}
-
-
-/**
- * @test Verify that taking the chebyshev norm of a non-unit vector using static variant of
- *        @ref flcn::Vec4::chebyshevNorm returns non-unit scalar.
- */
-TYPED_TEST(Vec4ChebyshevNormTests, StaticWrapper_ReturnsLongestAbsoluteComponent)
-{
-    const auto magnitude = flcn::Vec4<TypeParam>::chebyshevNorm(this->_vec);
     EXPECT_MAG_EQ(this->_norm, magnitude);
 }
 

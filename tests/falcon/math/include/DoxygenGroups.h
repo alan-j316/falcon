@@ -548,6 +548,11 @@
      */
 
     /**
+     * @defgroup T_Falcon_Magnitude Vector Magnitude Tests
+     * @brief Tests verifying vector magnitude(length) tests.
+     */
+
+    /**
      * @defgroup T_Falcon_Utils Utility Tests
      * @brief Validates logic of all fgm utility functions.
      */

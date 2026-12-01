@@ -10,64 +10,13 @@
 
 
 #include "Vec3TestSetup.h"
-
+#include "MagnitudeTestFixture.h"
 
 
 /**
  * @addtogroup T_Falcon_Vec3_Magnitude
  * @{
  */
-
-namespace
-{
-    /**************************************
-     *           TEST SETUP               *
-     **************************************/
-
-    /**
-     * @brief Test fixture for @ref Vec3 magnitude.
-     * @tparam T The scalar type (int, float, double...) of the vector components.
-     */
-    template <typename T>
-    class SimdVec3MagnitudeTests: public testing::Test
-    {
-    protected:
-        flcn::simd::Vec3<T> _vec;
-        flcn::Magnitude<T> _expectedMagnitude;
-        T _expectedMagnitudeSquare;
-
-        void SetUp() override
-        {
-            _vec                     = { T(9), T(6), T(2) };
-            _expectedMagnitude       = flcn::Magnitude<T>(11);
-            _expectedMagnitudeSquare = T(121);
-        }
-    };
-    TYPED_TEST_SUITE(SimdVec3MagnitudeTests, SupportedArithmeticTypes);
-
-
-    /**
-     * @brief Test fixture for @ref Vec3 magnitude that returns a value with decimal places.
-     * @tparam T The scalar type (int, float, double...) of the vector components.
-     */
-    template <typename T>
-    class SimdVec3UncleanMagnitudeTests: public testing::Test
-    {
-    protected:
-        flcn::simd::Vec3<T> _vec;
-        flcn::Magnitude<T> _expectedMagnitude;
-
-        void SetUp() override
-        {
-            _vec               = { T(1), T(2), T(3) };
-            _expectedMagnitude = flcn::Magnitude<T>(3.7416573867739413);
-        }
-    };
-    TYPED_TEST_SUITE(SimdVec3UncleanMagnitudeTests, SupportedArithmeticTypes);
-
-} // namespace
-
-
 
 /**************************************
  *          MAGNITUDE TESTS           *
@@ -105,17 +54,6 @@ TYPED_TEST(SimdVec3MagnitudeTests, MagnitudeIsAlwaysTypedPromotedToFloatingPoint
 }
 
 
-/**
- * @test Verify that taking the magnitude of a non-unit vector using static variant of @ref flcn::simd::Vec3::mag
- *       returns non-unit scalar.
- */
-TYPED_TEST(SimdVec3MagnitudeTests, StaticWrapper_NonUnitVectorReturnsCorrectMagnitude)
-{
-    const auto magnitude = flcn::simd::Vec3<TypeParam>::mag(this->_vec);
-    EXPECT_MAG_EQ(this->_expectedMagnitude, magnitude);
-}
-
-
 /** @test Verify that the magnitude calculations for non-unit vectors ensure minimal precision loss. */
 TYPED_TEST(SimdVec3UncleanMagnitudeTests, NonUnitVectorReturnsCorrectMagnitudeWithMinimalPrecisionLoss)
 {
@@ -123,16 +61,6 @@ TYPED_TEST(SimdVec3UncleanMagnitudeTests, NonUnitVectorReturnsCorrectMagnitudeWi
     EXPECT_MAG_EQ(this->_expectedMagnitude, magnitude);
 }
 
-
-/**
- * @test Verify that the magnitude calculations for non-unit vectors using static variant of @ref flcn::simd::Vec3::mag
- *       ensure minimal precision loss.
- */
-TYPED_TEST(SimdVec3UncleanMagnitudeTests, StaticWrapper_NonUnitVectorReturnsCorrectMagnitudeWithMinimalPrecisionLoss)
-{
-    const auto magnitude = flcn::simd::Vec3<TypeParam>::mag(this->_vec);
-    EXPECT_MAG_EQ(this->_expectedMagnitude, magnitude);
-}
 
 
 /**************************************
@@ -143,17 +71,6 @@ TYPED_TEST(SimdVec3UncleanMagnitudeTests, StaticWrapper_NonUnitVectorReturnsCorr
 TYPED_TEST(SimdVec3MagnitudeTests, MagSq_ReturnsSquaredMagnitude)
 {
     const auto magnitude = this->_vec.magSq();
-    EXPECT_MAG_EQ(this->_expectedMagnitudeSquare, magnitude);
-}
-
-
-/**
- * @test Verify that taking the magnitude square of a non-unit vector using static variant of
- *        @ref flcn::simd::Vec3::mag returns non-unit scalar.
- */
-TYPED_TEST(SimdVec3MagnitudeTests, StaticWrapper_MagSq_ReturnsSquaredMagnitude)
-{
-    const auto magnitude = flcn::simd::Vec3<TypeParam>::magSq(this->_vec);
     EXPECT_MAG_EQ(this->_expectedMagnitudeSquare, magnitude);
 }
 

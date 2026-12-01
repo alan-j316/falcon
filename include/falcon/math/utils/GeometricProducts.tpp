@@ -75,4 +75,5 @@ namespace flcn
     template <SignedStrictArithmetic T>
     FALCON_INLINE constexpr simd::Vec3<T> cross(const simd::Vec3<T>& lhs, const simd::Vec3<T>& rhs) noexcept
     { return lhs.cross(rhs); }
+
 } // namespace flcn

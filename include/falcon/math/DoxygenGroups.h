@@ -556,6 +556,9 @@
      *   @defgroup Falcon_Math_Interpolation Interpolation functions like mix, slerp
      *   @defgroup Falcon_Math_Normalization Vector/Quaternion normalization wrappers.
      *   @defgroup Falcon_Math_Projection Vector projection/rejection wrappers.
+     *   @defgroup Falcon_Math_Geometric_Product Vector geometric product wrappers.
+     *   @defgroup Falcon_Math_Magnitude Vector magnitude(length) wrappers.
+     *   @defgroup Falcon_Math_Distance Vector distance wrappers.
      * @}
      */
     /**

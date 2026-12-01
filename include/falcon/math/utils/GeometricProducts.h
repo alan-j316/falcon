@@ -13,7 +13,7 @@
 #include "falcon/math/Vec"
 
 /**
- *  @addtogroup $NAME$
+ *  @addtogroup Falcon_Math_Geometric_Product
  *  @{
  */
 

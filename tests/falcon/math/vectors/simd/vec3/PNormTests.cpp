@@ -9,61 +9,13 @@
  */
 
 #include "Vec3TestSetup.h"
+#include "MagnitudeTestFixture.h"
 
 
 /**
  * @addtogroup T_Falcon_Vec3_Norm
  * @{
  */
-
-namespace
-{
-    /**************************************
-     *           TEST SETUP               *
-     **************************************/
-
-    /**
-     * @brief Test fixture for @ref Vec3 Manhattan Norm(Distance).
-     * @tparam T The scalar type (int, float, double...) of the vector components.
-     */
-    template <typename T>
-    class SimdVec3ManhattanNormTests: public testing::Test
-    {
-    protected:
-        flcn::simd::Vec3<T> _vec;
-        T _norm;
-
-        void SetUp() override
-        {
-            _vec  = { T(1), T(2), T(4) };
-            _norm = T(7);
-        }
-    };
-    TYPED_TEST_SUITE(SimdVec3ManhattanNormTests, SupportedArithmeticTypes);
-
-
-
-    /**
-     * @brief Test fixture for @ref Vec3 Chebyshev Norm(Distance).
-     * @tparam T The scalar type (int, float, double...) of the vector components.
-     */
-    template <typename T>
-    class SimdVec3ChebyshevNormTests: public testing::Test
-    {
-    protected:
-        flcn::simd::Vec3<T> _vec;
-        T _norm;
-
-        void SetUp() override
-        {
-            _vec  = { T(1), T(2), T(4) };
-            _norm = T(4);
-        }
-    };
-    TYPED_TEST_SUITE(SimdVec3ChebyshevNormTests, SupportedArithmeticTypes);
-
-} // namespace
-
 
 
 /**************************************
@@ -78,17 +30,6 @@ TYPED_TEST(SimdVec3ManhattanNormTests, ReturnsSumOfAbsoluteValueOfComponents)
 }
 
 
-/**
- * @test Verify that taking the manhattan norm of a non-unit vector using static variant of
- *        @ref flcn::simd::Vec3::manhattanNorm returns non-unit scalar.
- */
-TYPED_TEST(SimdVec3ManhattanNormTests, StaticWrapper_ReturnsSumOfAbsoluteValueOfComponents)
-{
-    const auto magnitude = flcn::simd::Vec3<TypeParam>::manhattanNorm(this->_vec);
-    EXPECT_MAG_EQ(this->_norm, magnitude);
-}
-
-
 
 /**************************************
  *           CHEBYSHEV NORM           *
@@ -98,19 +39,6 @@ TYPED_TEST(SimdVec3ManhattanNormTests, StaticWrapper_ReturnsSumOfAbsoluteValueOf
 TYPED_TEST(SimdVec3ChebyshevNormTests, ReturnsLongestAbsoluteComponent)
 {
     const auto magnitude = this->_vec.chebyshevNorm();
-
-    EXPECT_MAG_EQ(this->_norm, magnitude);
-}
-
-
-/**
- * @test Verify that taking the chebyshev norm of a non-unit vector using static variant of
- *        @ref flcn::simd::Vec3::chebyshevNorm returns non-unit scalar.
- */
-TYPED_TEST(SimdVec3ChebyshevNormTests, StaticWrapper_ReturnsLongestAbsoluteComponent)
-{
-    const auto magnitude = flcn::simd::Vec3<TypeParam>::chebyshevNorm(this->_vec);
-
     EXPECT_MAG_EQ(this->_norm, magnitude);
 }
 

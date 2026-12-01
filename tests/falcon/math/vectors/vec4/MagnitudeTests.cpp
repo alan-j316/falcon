@@ -10,6 +10,7 @@
 
 
 #include "Vec4TestSetup.h"
+#include "MagnitudeTestFixture.h"
 
 
 
@@ -20,57 +21,9 @@
 
 namespace
 {
-    /**************************************
-     *           TEST SETUP               *
-     **************************************/
-
-    /**
-     * @brief Test fixture for @ref Vec3 magnitude.
-     * @tparam T The scalar type (int, float, double...) of the vector components.
-     */
-    template <typename T>
-    class Vec4MagnitudeTests: public testing::Test
-    {
-    protected:
-        flcn::Vec4<T> _vec;
-        flcn::Magnitude<T> _expectedMagnitude;
-        T _expectedMagnitudeSquare;
-
-        void SetUp() override
-        {
-            _vec                     = { T(1), T(2), T(2), T(4) };
-            _expectedMagnitude       = flcn::Magnitude<T>(5);
-            _expectedMagnitudeSquare = T(25);
-        }
-    };
-    TYPED_TEST_SUITE(Vec4MagnitudeTests, SupportedArithmeticTypes);
-
-
-
-    /**
-     * @brief Test fixture for @ref Vec3 magnitude that returns a value with decimal places.
-     * @tparam T The scalar type (int, float, double...) of the vector components.
-     */
-    template <typename T>
-    class Vec4UncleanMagnitude: public testing::Test
-    {
-    protected:
-        flcn::Vec4<T> _vec;
-        flcn::Magnitude<T> _expectedMagnitude;
-
-        void SetUp() override
-        {
-            _vec               = { T(1), T(2), T(3), T(4) };
-            _expectedMagnitude = flcn::Magnitude<T>(5.477225575051661);
-        }
-    };
-    TYPED_TEST_SUITE(Vec4UncleanMagnitude, SupportedArithmeticTypes);
-
-
-
-    /**************************************
-     *            STATIC TESTS            *
-     **************************************/
+    /// +---------------------------------------------------------------------------------------+
+    /// |                                 STATIC TESTS                                          |
+    /// +---------------------------------------------------------------------------------------+
 
     namespace static_tests
     {
@@ -82,17 +35,9 @@ namespace
         // constexpr auto MAG = Vec.mag();
         // static_assert(MAG - 5.477225575051661 <= 1e-5);
 
-        /// @test Verify that mag (static wrapper) returns a valid value at compile time.
-        // constexpr auto MAG_STATIC = flcn::Vec4<int>::mag(Vec);
-        // static_assert(MAG_STATIC - 5.477225575051661 <= 1e-5);
-
         /// @test Verify that magSq returns a valid value at compile time.
         constexpr auto MAG_SQ = VEC_A.magSq();
         static_assert(MAG_SQ - 30.0 < 1e5);
-
-        /// @test Verify that magSq (static wrapper) returns a valid value at compile time.
-        constexpr auto MAG_SQ_STATIC = flcn::Vec4<int>::magSq(VEC_A);
-        static_assert(MAG_SQ_STATIC - 30.0 < 1e5);
 
     } // namespace static_tests
 } // namespace
@@ -137,17 +82,6 @@ TYPED_TEST(Vec4MagnitudeTests, MagnitudeIsAlwaysTypedPromotedToFloatingPointType
 }
 
 
-/**
- * @test Verify that taking the magnitude of a non-unit vector using static variant of @ref flcn::Vec4::mag
- *       returns non-unit scalar.
- */
-TYPED_TEST(Vec4MagnitudeTests, StaticWrapper_NonUnitVectorReturnsCorrectMagnitude)
-{
-    const auto magnitude = flcn::Vec4<TypeParam>::mag(this->_vec);
-    EXPECT_MAG_EQ(this->_expectedMagnitude, magnitude);
-}
-
-
 /** @test Verify that the magnitude calculations for non-unit vectors ensure minimal precision loss. */
 TYPED_TEST(Vec4UncleanMagnitude, NonUnitVectorReturnsCorrectMagnitudeWithMinimalPrecisionLoss)
 {
@@ -155,16 +89,6 @@ TYPED_TEST(Vec4UncleanMagnitude, NonUnitVectorReturnsCorrectMagnitudeWithMinimal
     EXPECT_MAG_EQ(this->_expectedMagnitude, magnitude);
 }
 
-
-/**
- * @test Verify that the magnitude calculations for non-unit vectors using static variant of @ref flcn::Vec4::mag
- *       ensure minimal precision loss.
- */
-TYPED_TEST(Vec4UncleanMagnitude, StaticWrapper_NonUnitVectorReturnsCorrectMagnitudeWithMinimalPrecisionLoss)
-{
-    const auto magnitude = flcn::Vec4<TypeParam>::mag(this->_vec);
-    EXPECT_MAG_EQ(this->_expectedMagnitude, magnitude);
-}
 
 
 /**************************************
@@ -175,17 +99,6 @@ TYPED_TEST(Vec4UncleanMagnitude, StaticWrapper_NonUnitVectorReturnsCorrectMagnit
 TYPED_TEST(Vec4MagnitudeTests, MagSq_ReturnsSquaredMagnitude)
 {
     const auto magnitude = this->_vec.magSq();
-    EXPECT_MAG_EQ(this->_expectedMagnitudeSquare, magnitude);
-}
-
-
-/**
- * @test Verify that taking the magnitude square of a non-unit vector using static variant of
- *        @ref flcn::Vec4::mag returns non-unit scalar.
- */
-TYPED_TEST(Vec4MagnitudeTests, StaticWrapper_MagSq_ReturnsSquaredMagnitude)
-{
-    const auto magnitude = flcn::Vec4<TypeParam>::magSq(this->_vec);
     EXPECT_MAG_EQ(this->_expectedMagnitudeSquare, magnitude);
 }
 

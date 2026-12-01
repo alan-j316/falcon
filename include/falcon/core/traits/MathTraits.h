@@ -39,8 +39,8 @@ namespace flcn
 
 
     /**
-     * @brief Validates that a type is a signed numeric primitive (integral or floating-point) suitable for linear
-     * algebra.
+     * @brief Validates that a type is a signed numeric primitive (integral or floating-point)
+     *        suitable for linear algebra.
      *
      * @note Excludes `bool` type to ensure logical inversions remain separate from algebraic inversions.
      */
@@ -50,7 +50,6 @@ namespace flcn
 
     /**
      * @brief Enforces numeric types suitable for linear algebra by explicitly excluding bool.
-     *
      * @note Prevents logical types from participating in arithmetic operations like addition or division.
      */
     template <typename T>

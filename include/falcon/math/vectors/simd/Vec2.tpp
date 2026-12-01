@@ -716,24 +716,12 @@ namespace flcn::simd
 
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr T Vec2<T>::mag(const Vec2& vec) noexcept
-        requires StrictArithmetic<T>
-    { return vec.mag(); }
-
-
-    template <Arithmetic T>
     FALCON_INLINE constexpr T Vec2<T>::magSq() const noexcept
         requires StrictArithmetic<T>
     {
         const auto squaredVec = _data * _data;
         return squaredVec.horizontalAdd();
     }
-
-
-    template <Arithmetic T>
-    FALCON_INLINE constexpr T Vec2<T>::magSq(const Vec2& vec) noexcept
-        requires StrictArithmetic<T>
-    { return vec.magSq(); }
 
 
 
@@ -750,12 +738,6 @@ namespace flcn::simd
     }
 
 
-    template <Arithmetic T>
-    FALCON_INLINE constexpr T Vec2<T>::manhattanNorm(const Vec2& vec) noexcept
-        requires StrictArithmetic<T>
-    { return vec.manhattanNorm(); }
-
-
 
     /// +---------------------------------------------------------------------------------------+
     /// |                                 CHEBYSHEV NORM                                        |
@@ -768,12 +750,6 @@ namespace flcn::simd
         const auto abs = _data.abs();
         return abs.horizontalMax();
     }
-
-
-    template <Arithmetic T>
-    FALCON_INLINE constexpr T Vec2<T>::chebyshevNorm(const Vec2& vec) noexcept
-        requires StrictArithmetic<T>
-    { return vec.chebyshevNorm(); }
 
 
 

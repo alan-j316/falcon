@@ -867,11 +867,6 @@ namespace flcn
         return sqrt(tX * tX + tY * tY);
     }
 
-    template <Arithmetic T>
-    FALCON_INLINE constexpr Magnitude<T> Vec2<T>::mag(const Vec2& vec) noexcept
-        requires StrictArithmetic<T>
-    { return vec.mag(); }
-
 
     template <Arithmetic T>
     FALCON_INLINE constexpr T Vec2<T>::magSq() const noexcept
@@ -880,12 +875,6 @@ namespace flcn
         // return _data[0] * _data[0] + _data[1] * _data[1];
         return this->dot(*this);
     }
-
-
-    template <Arithmetic T>
-    FALCON_INLINE constexpr T Vec2<T>::magSq(const Vec2& vec) noexcept
-        requires StrictArithmetic<T>
-    { return vec.magSq(); }
 
 
     /**************************************
@@ -901,21 +890,10 @@ namespace flcn
 
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr T Vec2<T>::manhattanNorm(const Vec2& vec) noexcept
-        requires StrictArithmetic<T>
-    { return vec.manhattanNorm(); }
-
-
-    template <Arithmetic T>
     FALCON_INLINE constexpr T Vec2<T>::chebyshevNorm() const noexcept
         requires StrictArithmetic<T>
     { return flcn::max(flcn::abs(_data[0]), flcn::abs(_data[1])); }
 
-
-    template <Arithmetic T>
-    FALCON_INLINE constexpr T Vec2<T>::chebyshevNorm(const Vec2& vec) noexcept
-        requires StrictArithmetic<T>
-    { return vec.chebyshevNorm(); }
 
 
     /**************************************
