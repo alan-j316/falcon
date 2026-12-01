@@ -6,13 +6,20 @@ add_executable(
         NormalizationTests.cpp
         GeometricProductTests.cpp
         MagnitudeTests.cpp
-        DistanceTests.cpp
         ExtraTests.cpp
+
+        distance/SimdVec2.cpp
+        distance/SimdVec3.cpp
+        distance/Vec2.cpp
+        distance/Vec3.cpp
+        distance/Vec4.cpp
+
         projection/SimdVec2.cpp
         projection/SimdVec3.cpp
         projection/Vec2.cpp
         projection/Vec3.cpp
         projection/Vec4.cpp
+
         VecUtilsSetup.h
 )
 
