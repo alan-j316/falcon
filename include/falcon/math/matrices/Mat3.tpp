@@ -28,7 +28,7 @@ namespace flcn
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Mat3<T>::Mat3(const T m00, const T m01, const T m02, const T m10, const T m11, const T m12,
-                                       const T m20, const T m21, const T m22) noexcept
+                                          const T m20, const T m21, const T m22) noexcept
         : _data{ Vec3{ T(m00), T(m10), T(m20) }, Vec3{ T(m01), T(m11), T(m21) }, Vec3{ T(m02), T(m12), T(m22) } }
     {}
 
@@ -508,7 +508,7 @@ namespace flcn
     template <Arithmetic T>
     template <StrictArithmetic S>
     FALCON_INLINE constexpr PromotedMat3<T, S> Mat3<T>::tryDiv(const S scalar, OperationStatus& status,
-                                                            Mat3 fallback) const noexcept
+                                                               Mat3 fallback) const noexcept
         requires StrictArithmetic<T>
     {
         using R = PromotedValue_t<T, S>;
@@ -547,7 +547,7 @@ namespace flcn
     template <Arithmetic T>
     template <StrictArithmetic S>
     FALCON_INLINE constexpr PromotedMat3<T, S> Mat3<T>::tryDiv(const Mat3& mat, const S scalar, OperationStatus& status,
-                                                            Mat3 fallback) noexcept
+                                                               Mat3 fallback) noexcept
         requires StrictArithmetic<T>
     { return mat.tryDiv(scalar, status, fallback); }
 
@@ -671,7 +671,8 @@ namespace flcn
 
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr Mat3<Magnitude<T>> Mat3<T>::tryInverse(OperationStatus& status, Mat3 fallback) const noexcept
+    FALCON_INLINE constexpr Mat3<Magnitude<T>> Mat3<T>::tryInverse(OperationStatus& status,
+                                                                   Mat3 fallback) const noexcept
         requires SignedStrictArithmetic<T>
     {
         using R = Magnitude<T>;
@@ -716,7 +717,7 @@ namespace flcn
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Mat3<Magnitude<T>> Mat3<T>::tryInverseOf(const Mat3& matrix, OperationStatus& status,
-                                                                  Mat3 fallback) noexcept
+                                                                     Mat3 fallback) noexcept
         requires SignedStrictArithmetic<T>
     { return matrix.tryInverse(status, fallback); }
 
@@ -827,9 +828,7 @@ namespace flcn
         R sine   = std::sin(angle);
 
 #ifdef FALCON_LEFT_HANDED
-        return Mat3{ cosine, sine, T(center.x()),
-                    -sine, cosine, T(center.y()),
-                       T(0), T(0), T(1) };
+        return Mat3{ cosine, sine, T(center.x()), -sine, cosine, T(center.y()), T(0), T(0), T(1) };
 #else
         return Mat3{ cosine, -sine, T(center.x()), sine, cosine, T(center.y()), T(0), T(0), T(1) };
 #endif
@@ -866,22 +865,48 @@ namespace flcn
 
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr Mat3<T> Mat3<T>::makeScale(T scale) noexcept
+    template <StrictArithmetic U>
+    FALCON_INLINE constexpr Mat3<T> Mat3<T>::makeScale(U scale) noexcept
         requires StrictArithmetic<T>
-    { return Mat3{ scale, T(0), T(0), T(0), scale, T(0), T(0), T(0), scale }; }
+    {
+        return Mat3{ static_cast<T>(scale), T(0), T(0),
+            T(0), static_cast<T>(scale), T(0),
+            T(0), T(0), static_cast<T>(scale) };
+    }
 
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr Mat3<T> Mat3<T>::makeScale(T scaleX, T scaleY, T scaleZ) noexcept
+    template <StrictArithmetic U>
+    FALCON_INLINE constexpr Mat3<T> Mat3<T>::makeScale(U scaleX, U scaleY, U scaleZ) noexcept
         requires StrictArithmetic<T>
-    { return Mat3{ scaleX, T(0), T(0), T(0), scaleY, T(0), T(0), T(0), scaleZ }; }
+    {
+        return Mat3{ static_cast<T>(scaleX), T(0), T(0), T(0), static_cast<T>(scaleY), T(0), T(0), T(0),
+                     static_cast<T>(scaleZ) };
+    }
+
+
+    template <Arithmetic T>
+    template <StrictArithmetic U>
+    FALCON_INLINE constexpr Mat3<T> Mat3<T>::makeTranslation(U x, U y) noexcept
+        requires StrictArithmetic<T>
+    { return Mat3{
+        T(1), T(0), static_cast<T>(x),
+        T(0), T(1), static_cast<T>(y),
+        T(0), T(0), T(1)
+    }; }
+
+
+    template <Arithmetic T>
+    template <StrictArithmetic U>
+    FALCON_INLINE constexpr Mat3<T> Mat3<T>::makeTranslation(const Vec2<U>& vec) noexcept
+        requires StrictArithmetic<T>
+    { return Mat3{ T(1), T(0), static_cast<T>(vec.x()), T(0), T(1), static_cast<T>(vec.y()), T(0), T(0), T(1) }; }
 
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Mat3<T> Mat3<T>::makeScale(T scale, const Vec3<T>& direction) noexcept
         requires SignedStrictArithmetic<T>
     {
-
         scale -= T(1);
 
         T x  = scale * direction.x() * direction.x() + 1;
@@ -966,7 +991,7 @@ namespace flcn
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Mat3<T> Mat3<T>::makeShearByAngle(const T shearAngle, const Vec3<T>& direction,
-                                                           const Vec3<T>& normal) noexcept
+                                                              const Vec3<T>& normal) noexcept
         requires std::floating_point<T>
     {
         const auto t = std::tan(shearAngle);
@@ -980,7 +1005,7 @@ namespace flcn
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Mat3<T> Mat3<T>::makeShear(const T shearFactor, const Vec3<T>& direction,
-                                                    const Vec3<T>& normal) noexcept
+                                                       const Vec3<T>& normal) noexcept
         requires std::floating_point<T>
     {
         T x = direction.x() * shearFactor;
@@ -993,7 +1018,7 @@ namespace flcn
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Mat3<T> Mat3<T>::makeAffine(const Mat2<T>& linearTransform,
-                                                     const Vec2<T>& translation) noexcept
+                                                        const Vec2<T>& translation) noexcept
     {
         return Mat3<T>{ linearTransform(0, 0),
                         linearTransform(0, 1),

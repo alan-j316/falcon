@@ -24,13 +24,13 @@
  */
 
 
-#include <falcon/core/traits/MathTraits.h>
 #include "falcon/math/common/Config.h"
 #include "falcon/math/common/Types.h"
 #include "falcon/math/vectors/Vec3.h"
 
 #include <array>
 #include <cstdint>
+#include <falcon/core/traits/MathTraits.h>
 
 
 // TODO: Add Mat3 Transformation factory, projections.
@@ -1306,25 +1306,52 @@ namespace flcn
 
         /**
          * @brief Construct a uniform scale 3D matrix.
+         * @tparam U Numeric type of scale factors. Must satisfy @ref StrictArithmetic.
          *
          * @param[in] scale The scale factor.
-         *
          * @return A new @ref Mat3 representing the uniform scale.
          */
-        [[nodiscard]] static constexpr Mat3 makeScale(T scale) noexcept
+        template <StrictArithmetic U>
+        [[nodiscard]] static constexpr Mat3 makeScale(U scale) noexcept
             requires StrictArithmetic<T>;
 
 
         /**
          * @brief Construct a non-uniform scale 3D matrix.
+         * @tparam U Numeric type of scale factors. Must satisfy @ref StrictArithmetic.
          *
          * @param[in] scaleX The scale factor in the x-direction.
          * @param[in] scaleY The scale factor in the y-direction.
          * @param[in] scaleZ The scale factor in the z-direction.
-         *
          * @return A new @ref Mat3 representing the non-uniform scale.
          */
-        [[nodiscard]] static constexpr Mat3 makeScale(T scaleX, T scaleY, T scaleZ) noexcept
+        template <StrictArithmetic U>
+        [[nodiscard]] static constexpr Mat3 makeScale(U scaleX, U scaleY, U scaleZ) noexcept
+            requires StrictArithmetic<T>;
+
+
+        /**
+         * @brief Construct a 2D affine(3x3) translation matrix.
+         * @tparam U Numeric type of translation factors. Must satisfy @ref StrictArithmetic.
+         *
+         * @param[in] x Translation in x.
+         * @param[in] y Translation in y.
+         * @return A new @ref Mat3 representing the uniform scale.
+         */
+        template <StrictArithmetic U>
+        [[nodiscard]] static constexpr Mat3 makeTranslation(U x, U y) noexcept
+            requires StrictArithmetic<T>;
+
+
+        /**
+         * @brief Construct a 2D affine(3x3) translation matrix.
+         * @tparam U Numeric type of translation vector. Must satisfy @ref StrictArithmetic.
+         *
+         * @param[in] vec The 2D translation vector.
+         * @return A new @ref Mat3 representing the non-uniform scale.
+         */
+        template <StrictArithmetic U>
+        [[nodiscard]] static constexpr Mat3 makeTranslation(const Vec2<U>& vec) noexcept
             requires StrictArithmetic<T>;
 
 
@@ -1457,8 +1484,8 @@ namespace flcn
          * @param[in] shearX The shear amount on the x-axis.
          * @param[in] shearZ The shear amount on the z-axis.
          *
-        * @return A new @ref Mat3 representing the shear transform by the y-axis.
-        *
+         * @return A new @ref Mat3 representing the shear transform by the y-axis.
+         *
          * @relatedalso makeShearX2D(T)
          * @relatedalso makeShearY2D(T)
          * @relatedalso makeShearX3D(T, T)
