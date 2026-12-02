@@ -58,6 +58,8 @@ add_library(${FALCON_MATH_TARGET_NAME} INTERFACE
         utils/GeometricProducts.tpp
         utils/Magnitude.h
         utils/Magnitude.tpp
+        utils/Swizzle.h
+        utils/Swizzle.tpp
         utils/Utils.h
 
         # SIMD-ACCELERATED WRAPPER

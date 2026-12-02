@@ -12,8 +12,10 @@
 
 #include "Bounds.h"
 #include "Distance.h"
+#include "Extra.h"
 #include "GeometricProducts.h"
 #include "Interpolation.h"
 #include "Magnitude.h"
 #include "Normalization.h"
 #include "Projection.h"
+#include "Swizzle.h"

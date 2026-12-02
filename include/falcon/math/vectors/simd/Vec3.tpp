@@ -253,12 +253,6 @@ namespace flcn::simd
     }
 
 
-    template <Arithmetic T>
-    template <size_t... Indices>
-    FALCON_INLINE constexpr auto Vec3<T>::swizzle(const Vec3& vec) noexcept
-    { return vec.swizzle<Indices...>(); }
-
-
 
     /// +---------------------------------------------------------------------------------------+
     /// |                                   STORAGE                                             |

@@ -182,12 +182,6 @@ namespace flcn
     }
 
 
-    template <Arithmetic T>
-    template <std::size_t... Indices>
-    FALCON_INLINE constexpr auto Vec2<T>::swizzle(const Vec2& vec) noexcept
-    { return vec.swizzle<Indices...>(); }
-
-
     /***************************************
      *          STORAGE ACCESSORS          *
      ***************************************/

@@ -10,6 +10,7 @@
 
 
 #include "Vec2TestSetup.h"
+#include "SwizzleTestFixture.h"
 
 
 /**
@@ -19,27 +20,9 @@
 
 namespace
 {
-    /**************************************
-     *           TEST SETUP               *
-     **************************************/
-
-    using namespace flcn::axis;
-    using namespace flcn::colors;
-    using namespace flcn::stp;
-
-    /**
-     * @brief Test fixture for @ref flcn::Vec2 swizzling.
-     */
-    template <typename>
-    class Vec2SwizzlingTests: public testing::Test
-    {};
-    TYPED_TEST_SUITE(Vec2SwizzlingTests, SupportedArithmeticTypes);
-
-
-
-    /**************************************
-     *           STATIC TESTS             *
-     **************************************/
+    /// +---------------------------------------------------------------------------------------+
+    /// |                                STATIC TESTS                                           |
+    /// +---------------------------------------------------------------------------------------+
     namespace static_tests
     {
         constexpr flcn::Vec2 VECTOR(1.0f, 2.0f);
@@ -90,54 +73,6 @@ namespace
         /// @test Verify that vector swizzle<t> is available at compile time.
         static_assert(VECTOR.swizzle<T>() == 2.0f);
 
-
-        /// @test Verify that vector swizzle<x,y>(static wrapper) is available at compile time.
-        static_assert(flcn::Vec2<float>::swizzle<X, Y>(VECTOR).x() == 1.0f);
-        static_assert(flcn::Vec2<float>::swizzle<X, Y>(VECTOR).y() == 2.0f);
-
-        /// @test Verify that vector swizzle<x,x>(static wrapper) is available at compile time.
-        static_assert(flcn::Vec2<float>::swizzle<X, X>(VECTOR).x() == 1.0f);
-        static_assert(flcn::Vec2<float>::swizzle<X, X>(VECTOR).y() == 1.0f);
-
-        /// @test Verify that vector swizzle<y,y>(static wrapper) is available at compile time.
-        static_assert(flcn::Vec2<float>::swizzle<Y, Y>(VECTOR).x() == 2.0f);
-        static_assert(flcn::Vec2<float>::swizzle<Y, Y>(VECTOR).y() == 2.0f);
-
-        /// @test Verify that vector swizzle<y,x>(static wrapper) is available at compile time.
-        static_assert(flcn::Vec2<float>::swizzle<Y, X>(VECTOR).x() == 2.0f);
-        static_assert(flcn::Vec2<float>::swizzle<Y, X>(VECTOR).y() == 1.0f);
-
-        /// @test Verify that vector swizzle<x>(static wrapper) is available at compile time.
-        static_assert(flcn::Vec2<float>::swizzle<X>(VECTOR) == 1.0f);
-
-        /// @test Verify that vector swizzle<y>(static wrapper) is available at compile time.
-        static_assert(flcn::Vec2<float>::swizzle<Y>(VECTOR) == 2.0f);
-
-
-        /// @test Verify that vector swizzle<r, g>(static wrapper) is available at compile time.
-        static_assert(flcn::Vec2<float>::swizzle<R, G>(VECTOR).r() == 1.0f);
-        static_assert(flcn::Vec2<float>::swizzle<R, G>(VECTOR).g() == 2.0f);
-
-        /// @test Verify that vector swizzle<g, r>(static wrapper) is available at compile time.
-        static_assert(flcn::Vec2<float>::swizzle<G, R>(VECTOR).r() == 2.0f);
-        static_assert(flcn::Vec2<float>::swizzle<G, R>(VECTOR).g() == 1.0f);
-
-
-        /// @test Verify that vector swizzle<s, t>(static wrapper) is available at compile time.
-        static_assert(flcn::Vec2<float>::swizzle<S, T>(VECTOR).s() == 1.0f);
-        static_assert(flcn::Vec2<float>::swizzle<S, T>(VECTOR).t() == 2.0f);
-
-        /// @test Verify that vector swizzle<t, s>(static wrapper) is available at compile time.
-        static_assert(flcn::Vec2<float>::swizzle<T, S>(VECTOR).s() == 2.0f);
-        static_assert(flcn::Vec2<float>::swizzle<T, S>(VECTOR).t() == 1.0f);
-
-
-        /// @test Verify that vector swizzle<s>(static wrapper) is available at compile time.
-        static_assert(flcn::Vec2<float>::swizzle<S>(VECTOR) == 1.0f);
-
-        /// @test Verify that vector swizzle<t>(static wrapper) is available at compile time.
-        static_assert(flcn::Vec2<float>::swizzle<T>(VECTOR) == 2.0f);
-
     } // namespace static_tests
 } // namespace
 
@@ -169,36 +104,5 @@ TEST(Vec2SwizzlingTest, SwizzlingWorksForBooleanVector)
 
     EXPECT_VEC_EQ(expectedSwizzling, swizzledVector);
 }
-
-
-/**
- * @test Verify that swizzling using static variant of @ref flcn::Vec2::swizzle
- *        returns shuffled vector across different numeric.
- */
-TYPED_TEST(Vec2SwizzlingTests, StaticWrapper_SwizzlingWorksAcrossDifferentTypes)
-{
-    const flcn::Vec2 vector(TypeParam(1), TypeParam(2));
-    const flcn::Vec2 expectedSwizzling(TypeParam(2), TypeParam(1));
-
-    const auto swizzledVector = flcn::Vec2<TypeParam>::template swizzle<Y, X>(vector);
-
-    EXPECT_VEC_EQ(expectedSwizzling, swizzledVector);
-}
-
-
-/**
- * @test Verify that swizzling using static variant of @ref flcn::Vec2::swizzle
- *        returns shuffled vector for boolean vector.
- */
-TEST(Vec2SwizzlingTest, StaticWrapper_SwizzlingWorksForBooleanVector)
-{
-    const flcn::Vec2 vector(true, false);
-    const flcn::Vec2 expectedSwizzling(false, true);
-
-    const auto swizzledVector = flcn::Vec2<bool>::template swizzle<Y, X>(vector);
-
-    EXPECT_VEC_EQ(expectedSwizzling, swizzledVector);
-}
-
 
 /** @} */

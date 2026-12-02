@@ -558,6 +558,11 @@
      */
 
     /**
+     * @defgroup T_Falcon_Swizzle Vector Swizzle Tests
+     * @brief Tests verifying vector swizzling.
+     */
+
+    /**
      * @defgroup T_Falcon_Utils Utility Tests
      * @brief Validates logic of all fgm utility functions.
      */
