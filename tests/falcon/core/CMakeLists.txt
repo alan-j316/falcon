@@ -9,6 +9,7 @@ target_sources(
         traits/TypeHelpersTests.cpp
         traits/MathTraitTests.cpp
         Bitwise.cpp
+        ConversionTests.cpp
         MathTests.cpp
 )
 

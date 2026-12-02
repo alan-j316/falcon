@@ -18,20 +18,26 @@
  */
 
     /**
-     * @defgroup TFalcon_Type Falcon Core Type Traits
-     * @brief Verifies falcon core type traits.
+     * @defgroup TFalcon_Type Falcon Core Type Traits Tests
+     * @brief Verifies Falcon core type traits.
      * @ingroup Falcon_Core_Tests
      */
 
     /**
-     * @defgroup TFalcon_Bitwise Falcon Bitwise Operations
-     * @brief Verifies falcon bitwise operations.
+     * @defgroup TFalcon_Bitwise Falcon Bitwise Operations Tests
+     * @brief Verifies Falcon bitwise operations.
      * @ingroup Falcon_Core_Tests
      */
 
     /**
-     * @defgroup TFalcon_Core_Math Falcon Core Math
-     * @brief Verifies falcon core math operations.
+     * @defgroup TFalcon_Core_Math Falcon Core Math Tests
+     * @brief Verifies Falcon core math operations.
+     * @ingroup Falcon_Core_Tests
+     */
+
+    /**
+     * @defgroup TFalcon_Core_Conv Falcon Math Conversion Tests
+     * @brief Verifies Falcon math conversion methods.
      * @ingroup Falcon_Core_Tests
      */
 

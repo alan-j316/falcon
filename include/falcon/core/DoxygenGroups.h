@@ -33,6 +33,11 @@
      * @brief Core Math functions.
      */
 
+    /**
+     * @defgroup Falcon_Core_Conv Conversion Functions
+     * @brief Conversion Functions.
+     */
+
 /** @} */ // End of FALCON_SIMD
 
 // clang-format on
