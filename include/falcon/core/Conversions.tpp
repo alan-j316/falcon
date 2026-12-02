@@ -30,4 +30,11 @@ namespace flcn
         using R = Magnitude<T>;
         return static_cast<R>(radians) * R(180) * constants::INV_PI<R>;
     }
+
+    namespace constants
+    {
+        FALCON_INLINE constexpr float operator""_deg(const long double degrees) noexcept
+        { return static_cast<float>(toRadians(degrees)); }
+
+    } // namespace constants
 } // namespace flcn

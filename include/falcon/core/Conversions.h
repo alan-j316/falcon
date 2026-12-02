@@ -39,6 +39,22 @@ namespace flcn
     template <StrictArithmetic T>
     [[nodiscard]] constexpr Magnitude<T> toDegrees(T radians) noexcept;
 
+
+
+
+    /// +---------------------------------------------------------------------------------------+
+    /// |                            USER DEFINED LITERALS                                      |
+    /// +---------------------------------------------------------------------------------------+
+    namespace constants
+    {
+        /**
+         * @brief User literal for specifying radian angles in degrees.
+         * @param degrees Angle in degrees.
+         * @return Angle in radians. For integral types, the value is automatically promoted to a double.
+         */
+        [[nodiscard]] constexpr float operator""_deg(long double degrees) noexcept;
+
+    } // namespace constants
 } // namespace flcn
 
 #include "Conversions.tpp"

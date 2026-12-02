@@ -5,6 +5,8 @@ add_library(${FALCON_CORE_TARGET_NAME} INTERFACE
         traits/MathTraits.h
 
         Constants.h
+        Conversions.h
+        Conversions.tpp
         Preprocessors.h
         DoxygenGroups.h
         Bitwise.h

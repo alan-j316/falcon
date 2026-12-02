@@ -96,16 +96,21 @@ namespace
                                              AngleParams{ .radians = 0.001745329f, .degrees = 0.1f }));
 
 
+    using namespace flcn::constants;
     /// +---------------------------------------------------------------------------------------+
     /// |                                   STATIC TESTS                                        |
     /// +---------------------------------------------------------------------------------------+
     namespace static_tests
     {
-        /// @test Verify that flcn::toRadian returns a valid angle in degrees at compile time.
+        /// @test Verify that flcn::toRadian returns a valid angle in radians at compile time.
         static_assert(flcn::toRadians(120.0) - 2.09439f <= 1e-5);
 
         /// @test Verify that flcn::toDegrees returns a valid angle in degrees at compile time.
         static_assert(flcn::toDegrees(0.5f) - 28.647889f <= 1e-5);
+
+
+        /// @test Verify that _deg user literal returns a valid angle in radians at compile time.
+        static_assert(120.0_deg - 2.09439f <= 1e-5);
 
     } // namespace static_tests
 
@@ -132,5 +137,10 @@ TEST_P(RadiansToDegreesParamTests, ConversionReturnsCorrectAngleInRadians)
     const auto [radians, degrees] = GetParam();
     EXPECT_MAG_EQ(degrees, flcn::toDegrees(radians));
 }
+
+
+
+TEST(DegreesToRadiansTypedTests, DegUserLiteral_ReturnsCorrectAngleInRadians) { EXPECT_NEAR(2.09439f, 120.0_deg, 1e-5); }
+
 
 /** @} */
