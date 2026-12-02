@@ -1,0 +1,29 @@
+/**
+ * @defgroup Falcon_Core Core Foundations
+ * @brief Config macros, fixed-width types, concepts, constants, and constexpr math functions.
+ * @{
+ *   @defgroup Falcon_Core_Config         Configuration & Macros
+ *   @defgroup Falcon_Core_Bitwise        Bitwise Operations
+ *   @defgroup Falcon_Core_Types          Types, Concepts & Constants
+ *   @defgroup Falcon_Core_Scalar         Constexpr Scalar Math
+ *   @defgroup Falcon_Core_Conversions    Unit Conversion Helpers
+ *   @defgroup Falcon_Core_Preprocessors  Preprocessor Macros for Assertions, and Inlining.
+ * @}
+ *
+ *
+ * @defgroup Falcon_Simd SIMD Backend
+ * @brief Low-level SSE/AVX/NEON/Scalar register wrappers, swizzle masks, and horizontal operations.
+ * @{
+ *   @defgroup Falcon_Simd_Registers Register Abstractions
+ * @}
+ *
+ *
+ * @defgroup Falcon_Math Linear Algebra & Geometry
+ * @brief High-level vectors, points, matrices, quaternions, and geometric utilities.
+ * @{
+ *   @defgroup Falcon_Math_Vectors     Vectors & Points
+ *   @defgroup Falcon_Math_Matrices    Matrices & Transforms
+ *   @defgroup Falcon_Math_Quaternions Quaternions
+ *   @defgroup Falcon_Math_Functions   Free-Function Math Utilities
+ * @}
+ */

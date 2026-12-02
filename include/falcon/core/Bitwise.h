@@ -12,12 +12,12 @@
 #include <bit>
 #include <type_traits>
 
-// TODO: Add test for isEqualBitwise and remove form test helper
+/// @addtogroup Falcon_Core_Bitwise @{
 namespace flcn
 {
-
+    // TODO: Add test for bitEq and remove isBitwiseEq from test helper
     /**
-     * @brief Perform a bitwise equality among the operands.
+     * @brief Perform a bitwise equality between @p a and @p b.
      * @tparam T The numeric type of the values.
      * @param[in] a The first operand.
      * @param[in] b The second operand.
@@ -41,3 +41,5 @@ namespace flcn
         }
     }
 } // namespace flcn
+
+/// @}

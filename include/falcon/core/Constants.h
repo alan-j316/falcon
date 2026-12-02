@@ -18,12 +18,12 @@
 #include <numbers>
 
 
-/**
- * @addtogroup Falcon_Math_Constants
- * @{
- */
+/// @addtogroup Falcon_Core_Types @{
+
 namespace flcn::constants
 {
+    /// @name Constants @{
+
     /** @brief Positive infinity for single-precision floats. */
     inline constexpr float INFINITY_F = std::numeric_limits<float>::infinity();
 
@@ -67,9 +67,17 @@ namespace flcn::constants
     template <typename T>
     inline constexpr T FalseMask = static_cast<T>(0); // NOLINT
 
+    /// @} // Constants
+
 } // namespace flcn::constants
 
 
+
+/// @name Aliases
+/// Coordinate axes or colors and reflection planes aliases.
+/// @{
+
+/// Reflection plane alias.
 namespace flcn::reflect
 {
     // NOTE: The last 3 bits are treated as x,y,z indicating in which axis reflection takes place.
@@ -85,6 +93,7 @@ namespace flcn::reflect
 } // namespace flcn::reflect
 
 
+/// Coordinate Axis Alias.
 namespace flcn::axis
 {
     /// @brief Alias for axis used in falcon.
@@ -97,6 +106,7 @@ namespace flcn::axis
 } // namespace flcn::axis
 
 
+/// Color Alias
 namespace flcn::colors
 {
     inline constexpr std::size_t R = 0; ///< Alias for red channel
@@ -106,6 +116,7 @@ namespace flcn::colors
 } // namespace flcn::colors
 
 
+/// STP Coordinate Alias.
 namespace flcn::stp
 {
     inline constexpr std::size_t S = 0; ///< Alias for s-coordinate
@@ -115,14 +126,15 @@ namespace flcn::stp
 } // namespace flcn::stp
 
 
-namespace flcn::uv
+/// UVW Coordinate Alias.
+namespace flcn::uvw
 {
     inline constexpr std::size_t U = 0; ///< Alias for u-coordinate
     inline constexpr std::size_t V = 1; ///< Alias for v-coordinate
     inline constexpr std::size_t W = 2; ///< Alias for w-coordinate
     inline constexpr std::size_t X = 3; ///< Alias for x-coordinate
-} // namespace flcn::uv
+} // namespace flcn::uvw
 
-/**
- * @}
- */
+/// @} // Aliases
+
+/// @} // Falcon_Core_Types

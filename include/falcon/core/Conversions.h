@@ -12,14 +12,10 @@
 
 #include "traits/MathTraits.h"
 
-/**
- *  @addtogroup Falcon_Core_Conv
- *  @{
- */
-
-
 namespace flcn
 {
+    /// @addtogroup Falcon_Core_Conversions @{
+
     /**
      * @brief Convert angle in degrees to radians.
      * @tparam T      The numeric type of angle.
@@ -40,8 +36,6 @@ namespace flcn
     [[nodiscard]] constexpr Magnitude<T> toDegrees(T radians) noexcept;
 
 
-
-
     /// +---------------------------------------------------------------------------------------+
     /// |                            USER DEFINED LITERALS                                      |
     /// +---------------------------------------------------------------------------------------+
@@ -55,8 +49,9 @@ namespace flcn
         [[nodiscard]] constexpr float operator""_deg(long double degrees) noexcept;
 
     } // namespace constants
+
+    /// @}
+
 } // namespace flcn
 
 #include "Conversions.tpp"
-
-/** @} */

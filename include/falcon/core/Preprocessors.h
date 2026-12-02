@@ -15,10 +15,8 @@
 #include <type_traits>
 
 
-/**
- * @addtogroup Falcon_Core_Preprocessors
- * @{
- */
+
+/// @addtogroup Falcon_Core_Preprocessors @{
 
 /**
  * @brief Triggers a compiler-specific breakpoint.
@@ -90,20 +88,20 @@ inline void logAssertion(const char* condition, const char* message, const char*
  * @param[in] message   A string literal or streamable object providing context on the failure.
  */
 #ifndef NDEBUG
-    #define FALCON_ASSERT_MSG(condition, message)                                                                 \
+    #define FALCON_ASSERT_MSG(condition, message)                                                                      \
         do                                                                                                             \
         {                                                                                                              \
             if (std::is_constant_evaluated())                                                                          \
             {                                                                                                          \
                 if (!(condition))                                                                                      \
-                    flcn::internal::compileTimeErrorTrap();                                                             \
+                    flcn::internal::compileTimeErrorTrap();                                                            \
             }                                                                                                          \
             else                                                                                                       \
             {                                                                                                          \
                 if (!(condition))                                                                                      \
                 {                                                                                                      \
                     logAssertion(#condition, message, __FILE__, __LINE__);                                             \
-                    FALCON_DEBUG_BREAK();                                                                         \
+                    FALCON_DEBUG_BREAK();                                                                              \
                 }                                                                                                      \
             }                                                                                                          \
         } while (false)
@@ -123,20 +121,20 @@ inline void logAssertion(const char* condition, const char* message, const char*
  * @param[in] condition The boolean expression to evaluate.
  */
 #ifndef NDEBUG
-    #define FALCON_ASSERT(condition)                                                                              \
+    #define FALCON_ASSERT(condition)                                                                                   \
         do                                                                                                             \
         {                                                                                                              \
             if (std::is_constant_evaluated())                                                                          \
             {                                                                                                          \
                 if (!(condition))                                                                                      \
-                    flcn::internal::compileTimeErrorTrap();                                                             \
+                    flcn::internal::compileTimeErrorTrap();                                                            \
             }                                                                                                          \
             else                                                                                                       \
             {                                                                                                          \
                 if (!(condition))                                                                                      \
                 {                                                                                                      \
                     logAssertion(#condition, "", __FILE__, __LINE__);                                                  \
-                    FALCON_DEBUG_BREAK();                                                                         \
+                    FALCON_DEBUG_BREAK();                                                                              \
                 }                                                                                                      \
             }                                                                                                          \
         } while (false)
@@ -156,4 +154,4 @@ inline void logAssertion(const char* condition, const char* message, const char*
     #define FALCON_INLINE inline
 #endif
 
-/** @} */
+/// @}
