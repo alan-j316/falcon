@@ -1568,17 +1568,20 @@ namespace flcn
 
         /**
          * @brief Construct an 3D affine with uniform scale.
+         * @tparam U Numeric type of scale factors. Must satisfy @ref StrictArithmetic.
          *
          * @param[in] scale The scale factor.
          *
          * @return A new @ref Mat4 representing the uniform scale.
          */
-        [[nodiscard]] static constexpr Mat4 makeScale(T scale) noexcept
+        template <StrictArithmetic U>
+        [[nodiscard]] static constexpr Mat4 makeScale(U scale) noexcept
             requires StrictArithmetic<T>;
 
 
         /**
          * @brief Construct an 3D affine matrix with non-uniform scale.
+         * @tparam U Numeric type of scale factors. Must satisfy @ref StrictArithmetic.
          *
          * @param[in] scaleX The scale factor in the x-direction.
          * @param[in] scaleY The scale factor in the y-direction.
@@ -1586,7 +1589,35 @@ namespace flcn
          *
          * @return A new @ref Mat4 representing the non-uniform scale.
          */
-        [[nodiscard]] static constexpr Mat4 makeScale(T scaleX, T scaleY, T scaleZ) noexcept
+        template <StrictArithmetic U>
+        [[nodiscard]] static constexpr Mat4 makeScale(U scaleX, U scaleY, U scaleZ) noexcept
+            requires StrictArithmetic<T>;
+
+
+
+        /**
+         * @brief Construct a 4D affine(4x4) translation matrix.
+         * @tparam U Numeric type of translation factors. Must satisfy @ref StrictArithmetic.
+         *
+         * @param[in] x Translation in x.
+         * @param[in] y Translation in y.
+         * @param[in] z Translation in z.
+         * @return A new @ref Mat4 representing the uniform scale.
+         */
+        template <StrictArithmetic U>
+        [[nodiscard]] static constexpr Mat4 makeTranslation(U x, U y, U z) noexcept
+            requires StrictArithmetic<T>;
+
+
+        /**
+         * @brief Construct a 3D affine(4x4) translation matrix.
+         * @tparam U Numeric type of translation vector. Must satisfy @ref StrictArithmetic.
+         *
+         * @param[in] vec The 3D translation vector.
+         * @return A new @ref Mat4 representing the non-uniform scale.
+         */
+        template <StrictArithmetic U>
+        [[nodiscard]] static constexpr Mat4 makeTranslation(const Vec3<U>& vec) noexcept
             requires StrictArithmetic<T>;
 
 

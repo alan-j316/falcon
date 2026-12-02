@@ -3,7 +3,7 @@
  * @author Alan Abraham P Kochumon
  * @date Created on: July 29, 2026
  *
- * @brief Verify @ref flcn::Mat3 shear factory logic.
+ * @brief Verify flcn 2D affine translation factory logic.
  *
  * @copyright Copyright (c) 2026 Alan Abraham P Kochumon
  */

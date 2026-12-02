@@ -26,7 +26,7 @@ namespace flcn
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Mat4<T>::Mat4(T m00, T m01, T m02, T m03, T m10, T m11, T m12, T m13, T m20, T m21, T m22,
-                                       T m23, T m30, T m31, T m32, T m33) noexcept
+                                          T m23, T m30, T m31, T m32, T m33) noexcept
         : _data{ Vec4{ T(m00), T(m10), T(m20), T(m30) }, Vec4{ T(m01), T(m11), T(m21), T(m31) },
                  Vec4{ T(m02), T(m12), T(m22), T(m32) }, Vec4{ T(m03), T(m13), T(m23), T(m33) } }
     {}
@@ -34,7 +34,7 @@ namespace flcn
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Mat4<T>::Mat4(const Vec4<T>& col0, const Vec4<T>& col1, const Vec4<T>& col2,
-                                       const Vec4<T>& col3) noexcept
+                                          const Vec4<T>& col3) noexcept
         : _data{ col0, col1, col2, col3 }
     {}
 
@@ -581,7 +581,7 @@ namespace flcn
     template <Arithmetic T>
     template <StrictArithmetic S>
     FALCON_INLINE constexpr PromotedMat4<T, S> Mat4<T>::tryDiv(S scalar, OperationStatus& status,
-                                                            Mat4 fallback) const noexcept
+                                                               Mat4 fallback) const noexcept
         requires StrictArithmetic<T>
     {
         using R = PromotedValue_t<T, S>;
@@ -619,7 +619,7 @@ namespace flcn
     template <Arithmetic T>
     template <StrictArithmetic S>
     FALCON_INLINE constexpr PromotedMat4<T, S> Mat4<T>::tryDiv(const Mat4& mat, S scalar, OperationStatus& status,
-                                                            Mat4 fallback) noexcept
+                                                               Mat4 fallback) noexcept
         requires StrictArithmetic<T>
     { return mat.tryDiv(scalar, status, fallback); }
 
@@ -800,7 +800,8 @@ namespace flcn
 
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr Mat4<Magnitude<T>> Mat4<T>::tryInverse(OperationStatus& status, Mat4 fallback) const noexcept
+    FALCON_INLINE constexpr Mat4<Magnitude<T>> Mat4<T>::tryInverse(OperationStatus& status,
+                                                                   Mat4 fallback) const noexcept
         requires SignedStrictArithmetic<T>
     {
         using R = Magnitude<T>;
@@ -856,7 +857,7 @@ namespace flcn
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Mat4<Magnitude<T>> Mat4<T>::tryInverseOf(const Mat4& matrix, OperationStatus& status,
-                                                                  Mat4 fallback) noexcept
+                                                                     Mat4 fallback) noexcept
         requires SignedStrictArithmetic<T>
     { return matrix.tryInverse(status, fallback); }
 
@@ -1066,7 +1067,7 @@ namespace flcn
     template <Arithmetic T>
     template <std::floating_point U>
     FALCON_INLINE constexpr PromotedFloatMat4<T, U> Mat4<T>::makeRotation(U angle, const Vec3<T>& axis,
-                                                                       const Vec3<T>& center) noexcept
+                                                                          const Vec3<T>& center) noexcept
         requires StrictArithmetic<T>
     {
         using S = Magnitude<std::common_type_t<T, U>>;
@@ -1107,21 +1108,70 @@ namespace flcn
 
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr Mat4<T> Mat4<T>::makeScale(T scale) noexcept
+    template <StrictArithmetic U>
+    FALCON_INLINE constexpr Mat4<T> Mat4<T>::makeScale(U scale) noexcept
         requires StrictArithmetic<T>
     {
-        return Mat4{
-            scale, T(0), T(0), T(0), T(0), scale, T(0), T(0), T(0), T(0), scale, T(0), T(0), T(0), T(0), T(1)
-        };
+        return Mat4{ static_cast<T>(scale),
+                     T(0),
+                     T(0),
+                     T(0),
+                     T(0),
+                     static_cast<T>(scale),
+                     T(0),
+                     T(0),
+                     T(0),
+                     T(0),
+                     static_cast<T>(scale),
+                     T(0),
+                     T(0),
+                     T(0),
+                     T(0),
+                     T(1) };
     }
 
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr Mat4<T> Mat4<T>::makeScale(T scaleX, T scaleY, T scaleZ) noexcept
+    template <StrictArithmetic U>
+    FALCON_INLINE constexpr Mat4<T> Mat4<T>::makeScale(U scaleX, U scaleY, U scaleZ) noexcept
         requires StrictArithmetic<T>
     {
-        return Mat4{ scaleX, T(0), T(0),   T(0), T(0), scaleY, T(0), T(0),
-                     T(0),   T(0), scaleZ, T(0), T(0), T(0),   T(0), T(1) };
+        return Mat4{ static_cast<T>(scaleX),
+                     T(0),
+                     T(0),
+                     T(0),
+                     T(0),
+                     static_cast<T>(scaleY),
+                     T(0),
+                     T(0),
+                     T(0),
+                     T(0),
+                     static_cast<T>(scaleZ),
+                     T(0),
+                     T(0),
+                     T(0),
+                     T(0),
+                     T(1) };
+    }
+
+
+    template <Arithmetic T>
+    template <StrictArithmetic U>
+    FALCON_INLINE constexpr Mat4<T> Mat4<T>::makeTranslation(U x, U y, U z) noexcept
+        requires StrictArithmetic<T>
+    {
+        return Mat4{ T(1), T(0), T(0), static_cast<T>(x), T(0), T(1), T(0), static_cast<T>(y),
+                     T(0), T(0), T(1), static_cast<T>(z), T(0), T(0), T(0), T(1) };
+    }
+
+
+    template <Arithmetic T>
+    template <StrictArithmetic U>
+    FALCON_INLINE constexpr Mat4<T> Mat4<T>::makeTranslation(const Vec3<U>& vec) noexcept
+        requires StrictArithmetic<T>
+    {
+        return Mat4{ T(1), T(0), T(0), static_cast<T>(vec.x()), T(0), T(1), T(0), static_cast<T>(vec.y()),
+                     T(0), T(0), T(1), static_cast<T>(vec.z()), T(0), T(0), T(0), T(1) };
     }
 
 
@@ -1218,7 +1268,7 @@ namespace flcn
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Mat4<T> Mat4<T>::makeShearByAngle(T shearAngle, const Vec3<T>& direction,
-                                                           const Vec3<T>& normal) noexcept
+                                                              const Vec3<T>& normal) noexcept
         requires std::floating_point<T>
     {
         const auto t = std::tan(shearAngle);
@@ -1246,7 +1296,7 @@ namespace flcn
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Mat4<T> Mat4<T>::makeShear(T shearFactor, const Vec3<T>& direction,
-                                                    const Vec3<T>& normal) noexcept
+                                                       const Vec3<T>& normal) noexcept
         requires std::floating_point<T>
     {
         T x = direction.x() * shearFactor;
@@ -1273,7 +1323,7 @@ namespace flcn
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Mat4<T> Mat4<T>::makeAffine(const Mat3<T>& linearTransform,
-                                                     const Vec3<T>& translation) noexcept
+                                                        const Vec3<T>& translation) noexcept
     {
         return Mat4{ linearTransform(0, 0),
                      linearTransform(0, 1),
