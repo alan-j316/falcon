@@ -752,13 +752,6 @@ namespace flcn
 
     template <Arithmetic T>
     template <StrictArithmetic S>
-    FALCON_INLINE constexpr PromotedVec3<T, S> Vec3<T>::safeDiv(const Vec3& vec, const S scalar) noexcept
-        requires StrictArithmetic<T>
-    { return vec.safeDiv(scalar); }
-
-
-    template <Arithmetic T>
-    template <StrictArithmetic S>
     FALCON_INLINE constexpr PromotedVec3<T, S> Vec3<T>::tryDiv(S scalar, OperationStatus& status) const noexcept
         requires StrictArithmetic<T>
     {
@@ -792,13 +785,6 @@ namespace flcn
         return *this / scalar;
     }
 
-
-    template <Arithmetic T>
-    template <StrictArithmetic S>
-    FALCON_INLINE constexpr PromotedVec3<T, S> Vec3<T>::tryDiv(const Vec3& vec, S scalar,
-                                                               OperationStatus& status) noexcept
-        requires StrictArithmetic<T>
-    { return vec.tryDiv(scalar, status); }
 
 
     /*************************************

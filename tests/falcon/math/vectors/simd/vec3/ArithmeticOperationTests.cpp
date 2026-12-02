@@ -9,6 +9,7 @@
  */
 
 
+#include "SafeDivTestFixture.h"
 #include "Vec3TestSetup.h"
 
 
@@ -118,30 +119,6 @@ namespace
     TYPED_TEST_SUITE(SimdVec3VectorMultiplicationTests, SupportedArithmeticTypes);
 
 
-
-    /**
-     * @brief Test fixture for @ref Vec3 scalar division.
-     * @tparam T The scalar type (int, float, double...) of the vector components.
-     */
-    template <typename T>
-    class SimdVec3ScalarDivisionTests: public testing::Test
-    {
-    protected:
-        flcn::simd::Vec3<T> _vec;
-        T _scalar;
-        flcn::simd::Vec3<T> _expectedScaledVec;
-
-        void SetUp() override
-        {
-            _vec               = { T(17), T(31), T(59) };
-            _scalar            = T(13);
-            _expectedScaledVec = { T(1.30769230769230769231), T(2.38461538461538461538), T(4.53846153846153846154) };
-        }
-    };
-    TYPED_TEST_SUITE(SimdVec3ScalarDivisionTests, SupportedArithmeticTypes);
-
-
-
     /**
      * @brief Test fixture for @ref Vec3 negation.
      * @tparam T The scalar type (int, float, double...) of the vector components.
@@ -161,16 +138,6 @@ namespace
     };
     TYPED_TEST_SUITE(SimdVec3NegationTests, SupportedSignedArithmeticTypes);
 
-
-    /// @brief Test fixture for @ref flcn::simd::Vec3 division with NaN vectors.
-    class SimdVec3DivisionNaNTests: public testing::TestWithParam<flcn::simd::Vec3<float>>
-    {};
-    INSTANTIATE_TEST_SUITE_P(SimdVec3InvalidDivision, SimdVec3DivisionNaNTests,
-                             ::testing::Values(flcn::simd::Vec3<float>(flcn::constants::NaN, 3.0f, 3.0f),
-                                               flcn::simd::Vec3<float>(3.0f, flcn::constants::NaN, 3.0f),
-                                               flcn::simd::Vec3<float>(3.0f, 3.0f, flcn::constants::NaN),
-                                               flcn::simd::Vec3<float>(flcn::constants::NaN, flcn::constants::NaN,
-                                                                       flcn::constants::NaN)));
 } // namespace
 
 
@@ -443,39 +410,6 @@ TYPED_TEST(SimdVec3ScalarDivisionTests, SafeDiv_ByFloatZero_ReturnsZeroVector)
 
 
 /**
- * @test Verify that dividing a vector using static variant of @ref flcn::simd::Vec3::safeDiv
- *       perform a component-wise divide and returns a new vector instance.
- */
-TYPED_TEST(SimdVec3ScalarDivisionTests, StaticWrapper_SafeDiv_ReturnsVectorWithDividedComponents)
-{
-    const auto result = flcn::simd::Vec3<TypeParam>::safeDiv(this->_vec, this->_scalar);
-    EXPECT_VEC_EQ(this->_expectedScaledVec, result);
-}
-
-
-/**
- * @test Verify that dividing a vector by integral zero using static variant of @ref flcn::simd::Vec3::safeDiv
- *       perform a component-wise divide and returns a new vector instance.
- */
-TEST(SimdVec3ScalarDivision, StaticWrapper_SafeDiv_ByIntergralZero_ReturnsZeroVector)
-{
-    const flcn::simd::Vec3 vec(1, 2, 3);
-    EXPECT_VEC_ZERO(flcn::simd::Vec3<int>::safeDiv(vec, 0));
-}
-
-
-/**
- * @test Verify that dividing a vector by floating point zero using static variant @ref flcn::simd::Vec3::safeDiv
- *       perform a component-wise divide and returns a new vector instance.
- */
-TYPED_TEST(SimdVec3ScalarDivisionTests, StaticWrapper_SafeDiv_ByFloatZero_ReturnsZeroVector)
-{
-    const auto result = flcn::simd::Vec3<TypeParam>::safeDiv(this->_vec, 0.0f);
-    EXPECT_VEC_ZERO(result);
-}
-
-
-/**
  * @test Verify that dividing a vector by NaN using @ref flcn::simd::Vec3::safeDiv
  *       returns a zero vector.
  */
@@ -487,28 +421,11 @@ TYPED_TEST(SimdVec3ScalarDivisionTests, SafeDiv_ByNaN_ReturnsZeroVector)
     }
     else
     {
-        const auto result = flcn::simd::Vec3<TypeParam>::safeDiv(this->_vec, flcn::constants::INFINITY_F);
+        const auto result = this->_vec.safeDiv(flcn::constants::INFINITY_F);
         EXPECT_VEC_ZERO(result);
     }
 }
 
-
-/**
- * @test Verify that dividing a vector by NaN using static variant of @ref flcn::simd::Vec3::safeDiv
- *       returns a zero vector.
- */
-TYPED_TEST(SimdVec3ScalarDivisionTests, StaticWrapper_SafeDiv_ByNaN_ReturnsZeroVector)
-{
-    if constexpr (std::is_integral_v<TypeParam>)
-    {
-        GTEST_SKIP() << "NaN tests only applicable for floating-point types.";
-    }
-    else
-    {
-        const auto result = this->_vec.safeDiv(flcn::constants::NaN);
-        EXPECT_VEC_ZERO(result);
-    }
-}
 
 
 /**************************************
@@ -583,76 +500,6 @@ TYPED_TEST(SimdVec3ScalarDivisionTests, TryDivideByNaN_ReturnsZeroVectorAndSetsC
 }
 
 
-/**
- * @test Verify that dividing a vector using static variant of @ref flcn::simd::Vec3::tryDiv
- *       perform a component-wise divide and returns a new vector instance and
- *       sets the flag to @ref flcn::OperationStatus::SUCCESS.
- */
-TYPED_TEST(SimdVec3ScalarDivisionTests, StaticWrapper_TryDivide_ReturnsVectorWithDividedComponentsAndSetsCorrectFlag)
-{
-    flcn::OperationStatus flag;
-    const auto result = flcn::simd::Vec3<TypeParam>::tryDiv(this->_vec, this->_scalar, flag);
-
-    EXPECT_VEC_EQ(this->_expectedScaledVec, result);
-    EXPECT_EQ(flcn::OperationStatus::SUCCESS, flag);
-}
-
-
-/**
- * @test Verify that dividing a vector by integral zero using static variant of @ref flcn::simd::Vec3::tryDiv
- *       returns zero vector and sets the flag to @ref flcn::OperationStatus::DIVISIONBYZERO.
- */
-TYPED_TEST(SimdVec3ScalarDivisionTests, StaticWrapper_TryDivideByIntegralZero_ReturnsZeroVectorAndSetsCorrectFlag)
-{
-    flcn::OperationStatus flag;
-    const auto result = flcn::simd::Vec3<TypeParam>::tryDiv(this->_vec, 0, flag);
-
-    EXPECT_VEC_ZERO(result);
-    EXPECT_EQ(flcn::OperationStatus::DIVISIONBYZERO, flag);
-}
-
-
-/**
- * @test Verify that dividing a vector by floating point zero using static variant of @ref flcn::simd::Vec3::tryDiv
- *       returns zero vector and sets the flag to @ref flcn::OperationStatus::DIVISIONBYZERO.
- */
-TYPED_TEST(SimdVec3ScalarDivisionTests, StaticWrapper_TryDivideByFloatZero_ReturnsZeroVectorAndSetsCorrectFlag)
-{
-    flcn::OperationStatus flag;
-    const auto result = flcn::simd::Vec3<TypeParam>::tryDiv(this->_vec, 0.0, flag);
-
-    EXPECT_VEC_ZERO(result);
-    EXPECT_EQ(flcn::OperationStatus::DIVISIONBYZERO, flag);
-}
-
-
-/**
- * @test Verify that dividing a vector by floating point zero using static variant of @ref flcn::simd::Vec3::tryDiv
- *       returns zero vector and sets the flag to @ref flcn::OperationStatus::NANOPERAND.
- */
-TEST(SimdVec3ScalarDivision, StaticWrapper_TryDivideNaNVector_ReturnsZeroVectorAndSetsCorrectFlag)
-{
-    flcn::OperationStatus flag;
-    const auto result = flcn::simd::Vec3<double>::tryDiv(flcn::simd::Vec3<double>::qnan(), 3, flag);
-
-    EXPECT_VEC_ZERO(result);
-    EXPECT_EQ(flcn::OperationStatus::NANOPERAND, flag);
-}
-
-
-/**
- * @test Verify that dividing a vector by NaN using static variant of @ref flcn::simd::Vec3::tryDiv returns zero vector
- * and sets the flag to @ref flcn::OperationStatus::NANOPERAND.
- */
-TYPED_TEST(SimdVec3ScalarDivisionTests, StaticWrapper_TryDivideByNaN_ReturnsZeroVectorAndSetsCorrectFlag)
-{
-    flcn::OperationStatus flag;
-    const auto result = flcn::simd::Vec3<TypeParam>::tryDiv(this->_vec, flcn::constants::NaN, flag);
-
-    EXPECT_VEC_ZERO(result);
-    EXPECT_EQ(flcn::OperationStatus::NANOPERAND, flag);
-}
-
 
 /**************************************
  *                                    *
@@ -670,16 +517,6 @@ TEST_P(SimdVec3DivisionNaNTests, SafeDiv_ReturnsVectorWithNaNComponentsAsZero)
     EXPECT_VEC_ZERO(vec.safeDiv(3));
 }
 
-/**
- * @test Verify that dividing a nan vector by a scalar using static variant of @ref flcn::simd::Vec3::safeDiv
- *       returns zero vector.
- */
-TEST_P(SimdVec3DivisionNaNTests, StaticWrapper_SafeDiv_ReturnsVectorWithNaNComponentsAsZero)
-{
-    const auto& vec = GetParam();
-    EXPECT_VEC_ZERO(flcn::simd::Vec3<float>::safeDiv(vec, 3));
-}
-
 
 /**
  * @test Verify that dividing a nan vector by a scalar using @ref flcn::simd::Vec3::tryDiv
@@ -690,19 +527,6 @@ TEST_P(SimdVec3DivisionNaNTests, TryDiv_ReturnsVectorWithNaNComponentsAsZero)
     const auto& vec = GetParam();
     flcn::OperationStatus flag;
     EXPECT_VEC_ZERO(vec.tryDiv(3, flag));
-    EXPECT_EQ(flcn::OperationStatus::NANOPERAND, flag);
-}
-
-
-/**
- * @test Verify that dividing a nan vector by a scalar using static variant of @ref flcn::simd::Vec3::tryDiv
- *       returns zero vector and sets flag to OperationStatus::NANOPERAND.
- */
-TEST_P(SimdVec3DivisionNaNTests, StaticWrapper_TryDiv_ReturnsVectorWithNaNComponentsAsZero)
-{
-    const auto& vec = GetParam();
-    flcn::OperationStatus flag;
-    EXPECT_VEC_ZERO(flcn::simd::Vec3<float>::tryDiv(vec, 3, flag));
     EXPECT_EQ(flcn::OperationStatus::NANOPERAND, flag);
 }
 

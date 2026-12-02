@@ -561,6 +561,7 @@
      *   @defgroup Falcon_Math_Distance Vector distance wrappers.
      *   @defgroup Falcon_Math_Extra Extra function wrappers(hasInf, hasNaN).
      *   @defgroup Falcon_Math_Swizzle Vector swizzle wrapper functions.
+     *   @defgroup Falcon_Math_SafeDiv Safe and Try Division wrapper functions.
      * @}
      */
     /**

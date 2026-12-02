@@ -610,13 +610,6 @@ namespace flcn::simd
 
     template <Arithmetic T>
     template <StrictArithmetic S>
-    FALCON_INLINE constexpr Vec2<T> Vec2<T>::safeDiv(const Vec2& vec, S scalar) noexcept
-        requires StrictArithmetic<T>
-    { return vec.safeDiv(scalar); }
-
-
-    template <Arithmetic T>
-    template <StrictArithmetic S>
     FALCON_INLINE constexpr Vec2<T> Vec2<T>::tryDiv(S scalar, OperationStatus& status) const noexcept
         requires StrictArithmetic<T>
     {
@@ -652,13 +645,6 @@ namespace flcn::simd
         status = OperationStatus::SUCCESS;
         return *this / scalar;
     }
-
-
-    template <Arithmetic T>
-    template <StrictArithmetic S>
-    FALCON_INLINE constexpr Vec2<T> Vec2<T>::tryDiv(const Vec2& vec, S scalar, OperationStatus& status) noexcept
-        requires StrictArithmetic<T>
-    { return vec.tryDiv(scalar, status); }
 
 
 

@@ -10,7 +10,7 @@
 
 
 #include "Vec4TestSetup.h"
-
+#include "SafeDivTestFixture.h"
 
 
 /**
@@ -119,29 +119,6 @@ namespace
     };
     TYPED_TEST_SUITE(Vec4VectorMultiplicationTests, SupportedArithmeticTypes);
 
-    /**
-     * @brief Test fixture for @ref Vec4 scalar division.
-     * @tparam T The scalar type (int, float, double...) of the vector components.
-     */
-    template <typename T>
-    class Vec4ScalarDivisionTests: public testing::Test
-    {
-    protected:
-        flcn::Vec4<T> _vec;
-        T _scalar;
-        flcn::Vec4<T> _expectedScaledVec;
-
-        void SetUp() override
-        {
-            _vec               = { T(17), T(31), T(59), T(73) };
-            _scalar            = T(13);
-            _expectedScaledVec = { T(1.30769230769230769231), T(2.38461538461538461538), T(4.53846153846153846154),
-                                   T(5.61538461538461538462) };
-        }
-    };
-    TYPED_TEST_SUITE(Vec4ScalarDivisionTests, SupportedArithmeticTypes);
-
-
 
     /**
      * @brief Test fixture for @ref Vec4 negation.
@@ -164,23 +141,9 @@ namespace
 
 
 
-    /// @brief Test fixture for @ref flcn::Vec4 division with NaN vectors.
-    class Vec4DivisionNaNTests: public testing::TestWithParam<flcn::Vec4<float>>
-    {};
-    INSTANTIATE_TEST_SUITE_P(Vec4InvalidDivision, Vec4DivisionNaNTests,
-                             ::testing::Values(flcn::Vec4<float>(flcn::constants::NaN, 3.0f, 3.0f, 3.0f),
-                                               flcn::Vec4<float>(3.0f, flcn::constants::NaN, 3.0f, 3.0f),
-                                               flcn::Vec4<float>(3.0f, 3.0f, flcn::constants::NaN, 3.0f),
-                                               flcn::Vec4<float>(3.0f, 3.0f, 3.0f, flcn::constants::NaN),
-                                               flcn::Vec4<float>(flcn::constants::NaN, flcn::constants::NaN,
-                                                                 flcn::constants::NaN, flcn::constants::NaN)));
-
-
-
-    /**************************************
-     *            STATIC TESTS            *
-     **************************************/
-
+    /// +---------------------------------------------------------------------------------------+
+    /// |                               STATIC TESTS                                            |
+    /// +---------------------------------------------------------------------------------------+
     namespace static_tests
     {
         constexpr flcn::Vec4 VEC_A(1, 2, 3, 4);
@@ -239,14 +202,6 @@ namespace
         static_assert(SAFE_DIV_VEC.y() == 2);
         static_assert(SAFE_DIV_VEC.z() == 3);
         static_assert(SAFE_DIV_VEC.w() == 3);
-
-
-        /// @test Verify that vector scalar division(safeDiv-static wrapper) returns a valid vector at compile time.
-        constexpr auto SAFE_DIV_VEC_STATIC = flcn::Vec4<int>::safeDiv(VEC_B, 2);
-        static_assert(SAFE_DIV_VEC_STATIC.x() == 1);
-        static_assert(SAFE_DIV_VEC_STATIC.y() == 2);
-        static_assert(SAFE_DIV_VEC_STATIC.z() == 3);
-        static_assert(SAFE_DIV_VEC_STATIC.w() == 3);
 
 
         /// @test Verify that vector inverse returns a valid vector at compile time.
@@ -711,56 +666,12 @@ TYPED_TEST(Vec4ScalarDivisionTests, SafeDiv_ByFloatZero_ReturnsZeroVector)
 
 
 /**
- * @test Verify that dividing a vector using static variant of @ref flcn::Vec4::safeDiv
- *       perform a component-wise divide and returns a new vector instance.
- */
-TYPED_TEST(Vec4ScalarDivisionTests, StaticWrapper_SafeDiv_ReturnsVectorWithDividedComponents)
-{
-    const auto result = flcn::Vec4<TypeParam>::safeDiv(this->_vec, this->_scalar);
-    EXPECT_VEC_EQ(this->_expectedScaledVec, result);
-}
-
-
-/**
- * @test Verify that dividing a vector by integral zero using static variant of @ref flcn::Vec4::safeDiv
- *       perform a component-wise divide and returns a new vector instance.
- */
-TEST(Vec4ScalarDivision, StaticWrapper_SafeDiv_ByIntergralZero_ReturnsZeroVector)
-{
-    const flcn::Vec4 vec(1, 2, 3, 4);
-    EXPECT_VEC_ZERO(flcn::Vec4<int>::safeDiv(vec, 0));
-}
-
-
-/**
- * @test Verify that dividing a vector by floating point zero using static variant @ref flcn::Vec4::safeDiv
- *       perform a component-wise divide and returns a new vector instance.
- */
-TYPED_TEST(Vec4ScalarDivisionTests, StaticWrapper_SafeDiv_ByFloatZero_ReturnsZeroVector)
-{
-    const auto result = flcn::Vec4<TypeParam>::safeDiv(this->_vec, 0.0f);
-    EXPECT_VEC_ZERO(result);
-}
-
-
-/**
  * @test Verify that dividing a vector by NaN using @ref flcn::Vec4::safeDiv
  *       returns a zero vector.
  */
 TYPED_TEST(Vec4ScalarDivisionTests, SafeDiv_ByNaN_ReturnsZeroVector)
 {
     const auto result = this->_vec.safeDiv(flcn::constants::NaN);
-    EXPECT_VEC_ZERO(result);
-}
-
-
-/**
- * @test Verify that dividing a vector by NaN using static variant of @ref flcn::Vec4::safeDiv
- *       returns a zero vector.
- */
-TYPED_TEST(Vec4ScalarDivisionTests, StaticWrapper_SafeDiv_ByNaN_ReturnsZeroVector)
-{
-    const auto result = flcn::Vec4<TypeParam>::safeDiv(this->_vec, flcn::constants::INFINITY_F);
     EXPECT_VEC_ZERO(result);
 }
 
@@ -838,77 +749,6 @@ TYPED_TEST(Vec4ScalarDivisionTests, TryDivideByNaN_ReturnsZeroVectorAndSetsCorre
 }
 
 
-/**
- * @test Verify that dividing a vector using static variant of @ref flcn::Vec4::tryDiv
- *       perform a component-wise divide and returns a new vector instance and
- *       sets the flag to @ref flcn::OperationStatus::SUCCESS.
- */
-TYPED_TEST(Vec4ScalarDivisionTests, StaticWrapper_TryDivide_ReturnsVectorWithDividedComponentsAndSetsCorrectFlag)
-{
-    flcn::OperationStatus flag;
-    const auto result = flcn::Vec4<TypeParam>::tryDiv(this->_vec, this->_scalar, flag);
-
-    EXPECT_VEC_EQ(this->_expectedScaledVec, result);
-    EXPECT_EQ(flcn::OperationStatus::SUCCESS, flag);
-}
-
-
-/**
- * @test Verify that dividing a vector by integral zero using static variant of @ref flcn::Vec4::tryDiv
- *       returns zero vector and sets the flag to @ref flcn::OperationStatus::DIVISIONBYZERO.
- */
-TYPED_TEST(Vec4ScalarDivisionTests, StaticWrapper_TryDivideByIntegralZero_ReturnsZeroVectorAndSetsCorrectFlag)
-{
-    flcn::OperationStatus flag;
-    const auto result = flcn::Vec4<TypeParam>::tryDiv(this->_vec, 0, flag);
-
-    EXPECT_VEC_ZERO(result);
-    EXPECT_EQ(flcn::OperationStatus::DIVISIONBYZERO, flag);
-}
-
-
-/**
- * @test Verify that dividing a vector by floating point zero using static variant of @ref flcn::Vec4::tryDiv
- *       returns zero vector and sets the flag to @ref flcn::OperationStatus::DIVISIONBYZERO.
- */
-TYPED_TEST(Vec4ScalarDivisionTests, StaticWrapper_TryDivideByFloatZero_ReturnsZeroVectorAndSetsCorrectFlag)
-{
-    flcn::OperationStatus flag;
-    const auto result = flcn::Vec4<TypeParam>::tryDiv(this->_vec, 0.0, flag);
-
-    EXPECT_VEC_ZERO(result);
-    EXPECT_EQ(flcn::OperationStatus::DIVISIONBYZERO, flag);
-}
-
-
-/**
- * @test Verify that dividing a vector by floating point zero using static variant of @ref flcn::Vec4::tryDiv
- *       returns zero vector and sets the flag to @ref flcn::OperationStatus::NANOPERAND.
- */
-TEST(Vec4ScalarDivision, StaticWrapper_TryDivideNaNVector_ReturnsZeroVectorAndSetsCorrectFlag)
-{
-    flcn::OperationStatus flag;
-    const auto result = flcn::Vec4<double>::tryDiv(flcn::Vec4<double>::qnan(), 3, flag);
-
-    EXPECT_VEC_ZERO(result);
-    EXPECT_EQ(flcn::OperationStatus::NANOPERAND, flag);
-}
-
-
-/**
- * @test Verify that dividing a vector by NaN using static variant of @ref flcn::Vec4::tryDiv returns zero vector
- * and sets the flag to @ref flcn::OperationStatus::NANOPERAND.
- */
-TYPED_TEST(Vec4ScalarDivisionTests, StaticWrapper_TryDivideByNaN_ReturnsZeroVectorAndSetsCorrectFlag)
-{
-    flcn::OperationStatus flag;
-    const auto result = flcn::Vec4<TypeParam>::tryDiv(this->_vec, flcn::constants::NaN, flag);
-
-    EXPECT_VEC_ZERO(result);
-    EXPECT_EQ(flcn::OperationStatus::NANOPERAND, flag);
-}
-
-
 
 /**************************************
  *         NaN DIVISION TESTS         *
@@ -924,16 +764,6 @@ TEST_P(Vec4DivisionNaNTests, SafeDiv_ReturnsVectorWithNaNComponentsAsZero)
     EXPECT_VEC_ZERO(vec.safeDiv(3));
 }
 
-/**
- * @test Verify that dividing a nan vector by a scalar using static variant of @ref flcn::Vec4::safeDiv
- *       returns zero vector.
- */
-TEST_P(Vec4DivisionNaNTests, StaticWrapper_SafeDiv_ReturnsVectorWithNaNComponentsAsZero)
-{
-    const auto& vec = GetParam();
-    EXPECT_VEC_ZERO(flcn::Vec4<float>::safeDiv(vec, 3));
-}
-
 
 /**
  * @test Verify that dividing a nan vector by a scalar using @ref flcn::Vec4::tryDiv
@@ -944,19 +774,6 @@ TEST_P(Vec4DivisionNaNTests, TryDiv_ReturnsVectorWithNaNComponentsAsZero)
     const auto& vec = GetParam();
     flcn::OperationStatus flag;
     EXPECT_VEC_ZERO(vec.tryDiv(3, flag));
-    EXPECT_EQ(flcn::OperationStatus::NANOPERAND, flag);
-}
-
-
-/**
- * @test Verify that dividing a nan vector by a scalar using static variant of @ref flcn::Vec4::tryDiv
- *       returns zero vector and sets flag to OperationStatus::NANOPERAND.
- */
-TEST_P(Vec4DivisionNaNTests, StaticWrapper_TryDiv_ReturnsVectorWithNaNComponentsAsZero)
-{
-    const auto& vec = GetParam();
-    flcn::OperationStatus flag;
-    EXPECT_VEC_ZERO(flcn::Vec4<float>::tryDiv(vec, 3, flag));
     EXPECT_EQ(flcn::OperationStatus::NANOPERAND, flag);
 }
 

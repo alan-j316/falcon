@@ -21,6 +21,12 @@ add_executable(
         projection/Vec3.cpp
         projection/Vec4.cpp
 
+        safediv/SimdVec2.cpp
+        safediv/SimdVec3.cpp
+        safediv/Vec2.cpp
+        safediv/Vec3.cpp
+        safediv/Vec4.cpp
+
         VecUtilsSetup.h
 )
 

@@ -560,6 +560,11 @@
     /**
      * @defgroup T_Falcon_Swizzle Vector Swizzle Tests
      * @brief Tests verifying vector swizzling.
+    */
+
+    /**
+     * @defgroup T_Falcon_SafeDiv Safe Div Tests
+     * @brief Tests verifying safe and try division.
      */
 
     /**

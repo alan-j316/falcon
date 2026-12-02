@@ -969,27 +969,6 @@ namespace flcn
 
 
         /**
-         * @brief Compute the component-wise division of @p Vec by @p scalar and return a new vector.
-         *
-         * @note If @p scalar is zero (or below the epsilon threshold) or this vector contains NaN components,
-         *       returns a zero vector.
-         * @note Promotes the result to the wider type using @ref PromotedVec2<T, S>.
-         * @note Operation is restricted to numeric types via @ref flcn::StrictArithmetic.
-         *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref flcn::StrictArithmetic.
-         *
-         * @param[in] vec The vector to divide.
-         * @param[in] scalar The value to divide the vector components by.
-         *
-         * @return A new @ref Vec2 resulting from the division or a zero-vector if the @p scalar is below the
-         *         epsilon threshold or if either of the vectors contains NaN(Not-a-Number) component(s).
-         */
-        template <StrictArithmetic S>
-        [[nodiscard]] static constexpr PromotedVec2<T, S> safeDiv(const Vec2& vec, S scalar) noexcept
-            requires StrictArithmetic<T>;
-
-
-        /**
          * @brief Compute the component-wise division of this vector by @p scalar, return a new vector,
          *        and updates @p status to reflect the result of the operation.
          *
@@ -1011,33 +990,6 @@ namespace flcn
          */
         template <StrictArithmetic S>
         [[nodiscard]] constexpr PromotedVec2<T, S> tryDiv(S scalar, OperationStatus& status) const noexcept
-            requires StrictArithmetic<T>;
-
-
-        /**
-         * @brief Compute the component-wise division of @p Vec by @p scalar, return a new vector,
-         *        and updates @p status to reflect the result of the operation.
-         *
-         * @note If @p scalar is zero (or below the epsilon threshold) or this vector contains NaN components,
-         *       returns a zero vector.
-         * @note Promotes the result to the wider type using @ref PromotedVec2<T, S>.
-         * @note Operation is restricted to numeric types via @ref flcn::StrictArithmetic.
-         * @note In the event of multiple failure conditions, data corruption (NaN) takes precedence over mathematical
-         *       invalidity (Division by Zero) when reporting status.
-         *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref flcn::StrictArithmetic.
-         *
-         * @param[in] vec     The vector to divide.
-         * @param[in] scalar  The value to divide the vector components by.
-         * @param[out] status The status flag to store the status of the current operation result.
-         *                    For details on status codes see @ref OperationStatus.
-         *
-         * @return A new @ref Vec2 resulting from the division or a zero-vector if the @p scalar is below the
-         *         epsilon threshold or if either of the vectors+ has NaN(Not-a-Number) component(s).
-         */
-        template <StrictArithmetic S>
-        [[nodiscard]] static constexpr PromotedVec2<T, S> tryDiv(const Vec2& vec, S scalar,
-                                                                 OperationStatus& status) noexcept
             requires StrictArithmetic<T>;
 
         /** @} */
