@@ -10,12 +10,12 @@
  */
 
 
+#include <bit>
+#include <bitset>
 #include <concepts>
 #include <cstdint>
 #include <limits>
 #include <numbers>
-#include <bit>
-#include <bitset>
 
 
 /**
@@ -24,7 +24,6 @@
  */
 namespace flcn::constants
 {
-
     /** @brief Positive infinity for single-precision floats. */
     inline constexpr float INFINITY_F = std::numeric_limits<float>::infinity();
 
@@ -58,10 +57,10 @@ namespace flcn::constants
     template <typename T>
     inline constexpr T TrueMask = static_cast<T>(~0ULL); // NOLINT
 
-    template<>
+    template <>
     inline constexpr double TrueMask<double> = std::bit_cast<double>(~0ULL); // NOLINT
 
-    template<>
+    template <>
     inline constexpr float TrueMask<float> = std::bit_cast<float>(~0U); // NOLINT
 
     /// Bitwise comparison mask representing falsiness.
@@ -114,6 +113,15 @@ namespace flcn::stp
     inline constexpr std::size_t P = 2; ///< Alias for p-coordinate
     inline constexpr std::size_t Q = 3; ///< Alias for q-coordinate
 } // namespace flcn::stp
+
+
+namespace flcn::uv
+{
+    inline constexpr std::size_t U = 0; ///< Alias for u-coordinate
+    inline constexpr std::size_t V = 1; ///< Alias for v-coordinate
+    inline constexpr std::size_t W = 2; ///< Alias for w-coordinate
+    inline constexpr std::size_t X = 3; ///< Alias for x-coordinate
+} // namespace flcn::uv
 
 /**
  * @}
