@@ -38,7 +38,7 @@ namespace
      * @brief Test fixture for angle conversion from degrees to radians.
      */
     template <typename T>
-    class DegreeToRadianTypedTests: public testing::Test
+    class DegreesToRadiansTypedTests: public testing::Test
     {
     public:
         T degrees;
@@ -51,14 +51,14 @@ namespace
             radians = flcn::Magnitude<T>(1.0471975511965976);
         }
     };
-    TYPED_TEST_SUITE(DegreeToRadianTypedTests, SupportedArithmeticTypes);
+    TYPED_TEST_SUITE(DegreesToRadiansTypedTests, SupportedArithmeticTypes);
 
 
     /**
      * @brief Test fixture for angle conversion from radians to degrees.
      */
     template <typename T>
-    class RadianToDegreeTypedTests: public testing::Test
+    class RadiansToDegreesTypedTests: public testing::Test
     {
     public:
         T radians;
@@ -68,27 +68,27 @@ namespace
         void SetUp() override
         {
             radians = T(1);
-            degrees = flcn::Magnitude<T>(57.2957795131);
+            degrees = flcn::Magnitude<T>(57.29577951308232);
         }
     };
-    TYPED_TEST_SUITE(RadianToDegreeTypedTests, SupportedArithmeticTypes);
+    TYPED_TEST_SUITE(RadiansToDegreesTypedTests, SupportedArithmeticTypes);
 
 
-    // /// @brief Test fixture for degree to radian conversion across different angles
-    // class RadianToDegreesParamTests: public testing::TestWithParam<AngleParams>
-    // {};
-    // INSTANTIATE_TEST_SUITE_P(RadianToDegreesParamTests, RadianToDegreesParamTests,
-    //                          testing::Values(AngleParams{ .radians = 1.0f, .degrees = 57.29577f },
-    //                                          AngleParams{ .radians = 0.0f, .degrees = 0.0f },
-    //                                          AngleParams{ .radians = 2.5f, .degrees = 143.23947f },
-    //                                          AngleParams{ .radians = 100.0f, .degrees = 5729.57795f },
-    //                                          AngleParams{ .radians = 0.09999f, .degrees = 5.72957f }));
+    /// @brief Test fixture for degree to radian conversion across different angles
+    class RadiansToDegreesParamTests: public testing::TestWithParam<AngleParams>
+    {};
+    INSTANTIATE_TEST_SUITE_P(RadiansToDegreesParamTests, RadiansToDegreesParamTests,
+                             testing::Values(AngleParams{ .radians = 1.0f, .degrees = 57.29577f },
+                                             AngleParams{ .radians = 0.0f, .degrees = 0.0f },
+                                             AngleParams{ .radians = 2.5f, .degrees = 143.23947f },
+                                             AngleParams{ .radians = 100.0f, .degrees = 5729.57795f },
+                                             AngleParams{ .radians = 0.1f, .degrees = 5.729577f }));
 
 
     /// @brief Test fixture for radian to degree conversion across different angles
-    class DegreesToRadianParamTests: public testing::TestWithParam<AngleParams>
+    class DegreesToRadiansParamTests: public testing::TestWithParam<AngleParams>
     {};
-    INSTANTIATE_TEST_SUITE_P(DegreesToRadianParamTests, DegreesToRadianParamTests,
+    INSTANTIATE_TEST_SUITE_P(DegreesToRadiansParamTests, DegreesToRadiansParamTests,
                              testing::Values(AngleParams{ .radians = 1.0471975f, .degrees = 60.0f },
                                              AngleParams{ .radians = 0.0f, .degrees = 0.0f },
                                              AngleParams{ .radians = 2.0943951f, .degrees = 120.0f },
@@ -102,7 +102,10 @@ namespace
     namespace static_tests
     {
         /// @test Verify that flcn::toRadian returns a valid angle in degrees at compile time.
-        static_assert(flcn::toRadian(120.0) - 2.09439f <= 1e-5);
+        static_assert(flcn::toRadians(120.0) - 2.09439f <= 1e-5);
+
+        /// @test Verify that flcn::toDegrees returns a valid angle in degrees at compile time.
+        static_assert(flcn::toDegrees(0.5f) - 28.647889f <= 1e-5);
 
     } // namespace static_tests
 
@@ -110,14 +113,24 @@ namespace
 
 
 
-TYPED_TEST(DegreeToRadianTypedTests, ConversionReturnsCorrectAngleInRadians)
-{ EXPECT_MAG_EQ(this->radians, flcn::toRadian(this->degrees)); }
+TYPED_TEST(DegreesToRadiansTypedTests, ConversionReturnsCorrectAngleInRadians)
+{ EXPECT_MAG_EQ(this->radians, flcn::toRadians(this->degrees)); }
 
-
-TEST_P(DegreesToRadianParamTests, ConversionReturnsCorrectAngleInRadians)
+TEST_P(DegreesToRadiansParamTests, ConversionReturnsCorrectAngleInRadians)
 {
     const auto [radians, degrees] = GetParam();
-    EXPECT_MAG_EQ(radians, flcn::toRadian(degrees));
+    EXPECT_MAG_EQ(radians, flcn::toRadians(degrees));
+}
+
+
+
+TYPED_TEST(RadiansToDegreesTypedTests, ConversionReturnsCorrectAngleInRadians)
+{ EXPECT_MAG_EQ(this->degrees, flcn::toDegrees(this->radians)); }
+
+TEST_P(RadiansToDegreesParamTests, ConversionReturnsCorrectAngleInRadians)
+{
+    const auto [radians, degrees] = GetParam();
+    EXPECT_MAG_EQ(degrees, flcn::toDegrees(radians));
 }
 
 /** @} */

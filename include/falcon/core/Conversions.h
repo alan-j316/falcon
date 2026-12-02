@@ -20,9 +20,24 @@
 
 namespace flcn
 {
+    /**
+     * @brief Convert angle in degrees to radians.
+     * @tparam T      The numeric type of angle.
+     * @param degrees Angle in degrees.
+     * @return Angle in radians. For integral types, the value is automatically promoted to a double.
+     */
     template <StrictArithmetic T>
-    [[nodiscard]] constexpr Magnitude<T> toRadian(T degrees) noexcept;
+    [[nodiscard]] constexpr Magnitude<T> toRadians(T degrees) noexcept;
 
+
+    /**
+     * @brief Convert angle in radians to degrees.
+     * @tparam T      The numeric type of angle.
+     * @param radians Angle in radians.
+     * @return Angle in degrees. For integral types, the value is automatically promoted to a double.
+     */
+    template <StrictArithmetic T>
+    [[nodiscard]] constexpr Magnitude<T> toDegrees(T radians) noexcept;
 
 } // namespace flcn
 

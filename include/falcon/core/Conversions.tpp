@@ -15,10 +15,19 @@
 namespace flcn
 {
     template <StrictArithmetic T>
-    FALCON_INLINE constexpr Magnitude<T> toRadian(T degrees) noexcept
+    FALCON_INLINE constexpr Magnitude<T> toRadians(T degrees) noexcept
     {
         // Rad = Deg * PI / 180
         using R = Magnitude<T>;
         return static_cast<R>(degrees) * constants::PI<R> / R(180);
+    }
+
+
+    template <StrictArithmetic T>
+    FALCON_INLINE constexpr Magnitude<T> toDegrees(T radians) noexcept
+    {
+        // Deg = Rad * 180 / PI
+        using R = Magnitude<T>;
+        return static_cast<R>(radians) * R(180) * constants::INV_PI<R>;
     }
 } // namespace flcn
