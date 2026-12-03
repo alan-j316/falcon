@@ -5,18 +5,11 @@
  * @date Created on: August 01, 2026
  *
  * @brief Templated Quaternion supporting integral, floating-point, and boolean types.
- *
- * @details Provides high-performance 4D quaternion implementation with SIMD acceleration
- *          and support for component-wise operations. ::TODO::
- *
- * @tparam T Type of @ref Quaternion components. Must satisfy @ref Arithmetic.
- *
  * @note Arithmetic operations are restricted to numeric types via @ref StrictArithmetic.
  *
- * @par Configuration ::TODO::Update
- * - Define `ENABLE_FALCON_SHADER_OPERATORS` to enable comparison operators (`,`, `<`, etc.).
- *   Even if disabled, functional comparisons like @ref gt remain available.
- * - Define `FORCE_SCALAR` to disable SIMD optimizations (enabled by default on supported hardware).
+ * @par Configuration
+ * Define `ENABLE_FALCON_SHADER_OPERATORS` to enable comparison operators (`,`, `<`, etc.).
+ * Even if disabled, functional comparisons like @ref gt() remain available.
  *
  * @copyright Copyright (c) 2026 Alan Abraham P Kochumon
  */
@@ -530,8 +523,7 @@ namespace flcn
         template <Arithmetic U>
             requires StrictSignedness<T, U>
         [[nodiscard]] static constexpr Quat<bool> eq(
-            const Quat& lhs, const Quat<U>& rhs,
-            double epsilon = Config::EPSILON<std::common_type_t<T, U>>) noexcept;
+            const Quat& lhs, const Quat<U>& rhs, double epsilon = Config::EPSILON<std::common_type_t<T, U>>) noexcept;
 
 
         /**
@@ -582,8 +574,7 @@ namespace flcn
         template <Arithmetic U>
             requires StrictSignedness<T, U>
         [[nodiscard]] static constexpr Quat<bool> neq(
-            const Quat& lhs, const Quat<U>& rhs,
-            double epsilon = Config::EPSILON<std::common_type_t<T, U>>) noexcept;
+            const Quat& lhs, const Quat<U>& rhs, double epsilon = Config::EPSILON<std::common_type_t<T, U>>) noexcept;
 
 
         /**
@@ -886,8 +877,7 @@ namespace flcn
          */
         template <StrictArithmetic U>
             requires StrictSignedness<T, U>
-        [[nodiscard]] static constexpr PromotedValue_t<T, U> dot(const Quat& lhs,
-                                                                 const Quat<U>& rhs) noexcept
+        [[nodiscard]] static constexpr PromotedValue_t<T, U> dot(const Quat& lhs, const Quat<U>& rhs) noexcept
             requires StrictArithmetic<T>;
 
         /** @} */

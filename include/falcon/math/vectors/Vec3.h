@@ -5,16 +5,11 @@
  * @date Created on: January 19, 2026
  *
  * @brief Templated 3D Vector supporting integral, floating-point, and boolean types.
- *
- * @details Provide high-performance 3D vector implementation with SIMD acceleration
- *          and support for component-wise operations.
- *
  * @note Arithmetic operations are limited to numeric types via `StrictArithmetic` concept.
  *
  * @par Configuration
  * Define `ENABLE_FALCON_SHADER_OPERATORS` to enable comparison operators (>, <, etc.).
- * Even if disabled, functional comparisons like `greaterThan()` remain available.
- * Define `FORCE_SCALAR` to turn off SIMD which is on by default on supported hardware.
+ * Even if disabled, functional comparisons like `gte()` remain available.
  *
  * @copyright Copyright (c) 2026 Alan Abraham P Kochumon
  */

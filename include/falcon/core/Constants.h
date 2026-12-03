@@ -36,9 +36,6 @@ namespace flcn::constants
     /** @brief Quiet Not-a-Number for double-precision floats. */
     inline constexpr double NaN_D = std::numeric_limits<double>::quiet_NaN();
 
-    /** @brief The maximum possible swizzling dimension allowable for @ref flcn::Vector. */
-    inline constexpr std::size_t MAX_VECTOR_SWIZZLE_DIMENSION = 4; // TODO: Remove
-
     /** @brief Standard value for PI. */
     template <std::floating_point T>
     inline constexpr T PI = std::numbers::pi_v<T>;

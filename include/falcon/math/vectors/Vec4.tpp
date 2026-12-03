@@ -252,7 +252,7 @@ namespace flcn
         constexpr size_t swizzleDimension = sizeof...(Indices);
 
         static_assert(((Indices < DIMENSION) && ...), "Index out of bounds!");
-        static_assert(swizzleDimension > 0 && swizzleDimension <= constants::MAX_VECTOR_SWIZZLE_DIMENSION &&
+        static_assert(swizzleDimension > 0 && swizzleDimension <= DIMENSION &&
                       "Swizzle must return a scalar, or a 2D, 3D, or 4D vector.");
 
         if constexpr (swizzleDimension == 4)

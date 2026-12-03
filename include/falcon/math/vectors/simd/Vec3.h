@@ -4,21 +4,21 @@
  * @author Alan Abraham P Kochumon
  * @date Created on: November 10, 2026
  *
- * @brief Templated 3D Vector supporting integral, floating-point, and boolean types.
- *
- * @details Provide high-performance 3D vector implementation with SIMD acceleration
- *          and support for component-wise operations.
+ * @brief High-performance 3D vector implementation with SIMD acceleration.
  *
  * @note Arithmetic operations are limited to numeric types via `StrictArithmetic` concept.
+ * @warning Due to the inherent nature of SIMD, indexing using operator[] is strongly discouraged.
+ *          For infrequent indexing use functional variants like x(), y(), s(), t(), etc.
+ *          or compile-time indexing using get<Index> or set<Index>.
+ *          If your program require frequent mutation of types, it is recommended to use @ref flcn::Vec3
+ *          and convert it to simd::Vec3 after mutation logic, prior to operations.
  *
  * @par Configuration
  * Define `ENABLE_FALCON_SHADER_OPERATORS` to enable comparison operators (>, <, etc.).
- * Even if disabled, functional comparisons like `greaterThan()` remain available.
- * Define `FORCE_SCALAR` to turn off SIMD which is on by default on supported hardware.
+ * Even if disabled, functional comparisons like `gt()` remain available.
  *
  * @copyright Copyright (c) 2026 Alan Abraham P Kochumon
  */
-// TODO: Update Class Doc Header
 
 
 #include "Vec2.h"

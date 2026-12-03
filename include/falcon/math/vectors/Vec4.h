@@ -5,18 +5,11 @@
  * @date Created on: January 26, 2026
  *
  * @brief Templated 4D Vector supporting integral, floating-point, and boolean types.
- *
- * @details Provide high-performance 4D vector implementation with SIMD acceleration
- *          and support for component-wise operations.
- *
- * @tparam T Type of @ref Vec4 components. Must satisfy @ref Arithmetic.
- *
  * @note Arithmetic operations are restricted to numeric types via @ref StrictArithmetic.
  *
  * @par Configuration
- * - Define `ENABLE_FALCON_SHADER_OPERATORS` to enable comparison operators (`,`, `<`, etc.).
- *   Even if disabled, functional comparisons like @ref gt remain available.
- * - Define `FORCE_SCALAR` to disable SIMD optimizations (enabled by default on supported hardware).
+ * Define `ENABLE_FALCON_SHADER_OPERATORS` to enable comparison operators (`,`, `<`, etc.).
+ * Even if disabled, functional comparisons like @ref gt() remain available.
  *
  * @copyright Copyright (c) 2026 Alan Abraham P Kochumon
  */

@@ -4,7 +4,7 @@
  * @author Alan Abraham P Kochumon
  * @date Created on: June 19, 2026
  *
- * @brief Alias for @ref flcn::Matrix.
+ * @brief Aggregate header for flcn matrices.
  *
  * @copyright Copyright (c) 2026 Alan Abraham P Kochumon
  */
@@ -12,15 +12,3 @@
 #include "matrices/Mat2.h"
 #include "matrices/Mat3.h"
 #include "matrices/Mat4.h"
-
-namespace flcn
-{
-
-    /**
-     * @addtogroup Falcon_Header_Alias
-     * @{
-     */
-
-
-    /** @} */
-}

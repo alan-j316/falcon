@@ -8,19 +8,18 @@
  *
  * @note Arithmetic operations are limited to numeric types via `StrictArithmetic` concept.
  * @warning Due to the inherent nature of SIMD, indexing using operator[] is strongly discouraged.
- *          For non-frequent indices use functional variants like x(), y(), s(), t(), etc.
+ *          For infrequent indexing use functional variants like x(), y(), s(), t(), etc.
  *          or compile-time indexing using get<Index> or set<Index>.
  *          If your program require frequent mutation of types, it is recommended to use @ref flcn::Vec2
- *          and convert it to Vec2 after mutation logic, prior to operations.
+ *          and convert it to simd::Vec2 after mutation logic, prior to operations.
  *
  * @par Configuration
  * Define `ENABLE_FALCON_SHADER_OPERATORS` to enable comparison operators (>, <, etc.).
- * Even if disabled, functional comparisons like `greaterThan()` remain available.
+ * Even if disabled, functional comparisons like `gt()` remain available.
  *
  * @copyright Copyright (c) 2026 Alan Abraham P Kochumon
  */
 
-// TODO: Update header description
 #include "falcon/math/common/Config.h"
 #include "falcon/math/common/OperationStatus.h"
 
