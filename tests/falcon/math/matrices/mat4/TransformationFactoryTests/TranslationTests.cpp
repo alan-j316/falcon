@@ -64,7 +64,7 @@ namespace
         static_assert(TRANSLATION_MATV[3] == flcn::Vec4{ 4, 5, 3, 1 });
 
         /// @test Verify that @ref Mat4 makeTranslation by 3D vector returns a valid 4D matrix at compile time.
-        constexpr auto TRANSLATION_MAT = flcn::Mat4<int>::makeTranslation(flcn::Vec3I{ 4, 5, 3 });
+        constexpr auto TRANSLATION_MAT = flcn::Mat4<int>::makeTranslation(flcn::Vec3i{ 4, 5, 3 });
         static_assert(TRANSLATION_MAT[0] == flcn::Vec4{ 1, 0, 0, 0 });
         static_assert(TRANSLATION_MAT[1] == flcn::Vec4{ 0, 1, 0, 0 });
         static_assert(TRANSLATION_MAT[2] == flcn::Vec4{ 0, 0, 1, 0 });

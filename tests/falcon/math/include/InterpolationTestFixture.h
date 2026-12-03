@@ -36,10 +36,10 @@ struct Vec2MixParams
 
 struct Vec3MixParams
 {
-    flcn::Vec3F a;
-    flcn::Vec3F b;
+    flcn::Vec3f a;
+    flcn::Vec3f b;
     float factor;
-    flcn::Vec3F expected;
+    flcn::Vec3f expected;
 };
 
 struct Vec4MixParams

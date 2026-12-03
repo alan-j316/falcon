@@ -55,14 +55,13 @@ namespace flcn
          *       @ref flcn::Vec2<T>::zero() to guarantee a zeroed vector.
          *
          * @warning The components are left uninitialized (containing garbage data)
-         *          to maximize SIMD optimization and maintain triviality.
+         *          to maintain triviality.
          */
         Vec2() = default;
 
 
         /**
          * @brief Initialize @ref Vec2 with a single value broadcast across its components.
-         *
          * @param[in] val The value to use broadcast across all vector components.
          */
         [[nodiscard]] explicit constexpr Vec2(T val) noexcept;
@@ -224,10 +223,9 @@ namespace flcn
 
         /**
          * @brief Construct a new vector by rearranging, duplicating, or isolating components of this vector.
-         *
          * @note Bounds checking for the provided indices is strictly enforced at compile-time.
-         *       Providing an out-of-bounds index will result in a compilation error, guaranteeing zero runtime
-         *       overhead.
+         *       Providing an out-of-bounds index will result in a compilation error,
+         *       guaranteeing zero runtime overhead.
          *
          * @tparam Indices The component indices used to construct the new vector.
          *                 See @ref flcn::axis, @ref flcn::colors, and @ref flcn::stp for available swizzle aliases.
@@ -243,7 +241,7 @@ namespace flcn
 
 
 
-        /// @name Pointer
+        /// @name Memory
         /// @{
 
         /// @brief Get the internal storage of the vector as a pointer.
@@ -1604,7 +1602,6 @@ namespace flcn
         /// without requiring an intermediary.
         friend simd::Vec2<T>;
     };
-
 
 
 

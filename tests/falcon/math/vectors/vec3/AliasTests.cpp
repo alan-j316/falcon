@@ -23,46 +23,46 @@
 /** @test Verify that flcn::Vec3[] are alias wrappers for integral and floating-point 3D vector. */
 namespace
 {
-    /** @test Verify @ref flcn::Vec3B has `int8_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Vec3B::ValueType, int8_t> && "Vec3B must contain int8_t elements");
-    static_assert(std::is_same_v<flcn::Vec3B, flcn::Vec3<int8_t>> && "Vec3B must be an alias of Vec3<int8_t>");
+    /** @test Verify @ref flcn::Vec3b has `int8_t` ValueType. */
+    static_assert(std::is_same_v<flcn::Vec3b::ValueType, int8_t> && "Vec3b must contain int8_t elements");
+    static_assert(std::is_same_v<flcn::Vec3b, flcn::Vec3<int8_t>> && "Vec3b must be an alias of Vec3<int8_t>");
 
 
-    /** @test Verify @ref flcn::Vec3UB has `uint8_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Vec3UB::ValueType, uint8_t> && "Vec3UB must contain uint8_t elements");
-    static_assert(std::is_same_v<flcn::Vec3UB, flcn::Vec3<uint8_t>> && "Vec3UB must be an alias of Vec3<uint8_t>");
+    /** @test Verify @ref flcn::Vec3ub has `uint8_t` ValueType. */
+    static_assert(std::is_same_v<flcn::Vec3ub::ValueType, uint8_t> && "Vec3ub must contain uint8_t elements");
+    static_assert(std::is_same_v<flcn::Vec3ub, flcn::Vec3<uint8_t>> && "Vec3ub must be an alias of Vec3<uint8_t>");
 
 
-    /** @test Verify @ref flcn::Vec3I has `int32_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Vec3I::ValueType, int32_t> && "Vec3I must contain int32_t elements");
-    static_assert(std::is_same_v<flcn::Vec3I, flcn::Vec3<int32_t>> && "Vec3I must be an alias of Vec3<int32_t>");
+    /** @test Verify @ref flcn::Vec3i has `int32_t` ValueType. */
+    static_assert(std::is_same_v<flcn::Vec3i::ValueType, int32_t> && "Vec3i must contain int32_t elements");
+    static_assert(std::is_same_v<flcn::Vec3i, flcn::Vec3<int32_t>> && "Vec3i must be an alias of Vec3<int32_t>");
 
 
-    /** @test Verify @ref flcn::Vec3U has `uint32_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Vec3U::ValueType, uint32_t> && "Vec3U must contain uint32_t elements");
-    static_assert(std::is_same_v<flcn::Vec3U, flcn::Vec3<uint32_t>> && "Vec3U must be an alias of Vec3<uint32_t>");
+    /** @test Verify @ref flcn::Vec3u has `uint32_t` ValueType. */
+    static_assert(std::is_same_v<flcn::Vec3u::ValueType, uint32_t> && "Vec3u must contain uint32_t elements");
+    static_assert(std::is_same_v<flcn::Vec3u, flcn::Vec3<uint32_t>> && "Vec3u must be an alias of Vec3<uint32_t>");
 
 
-    /** @test Verify @ref flcn::Vec3F has `float` ValueType. */
-    static_assert(std::is_same_v<flcn::Vec3F::ValueType, float> &&
-                  "Vec3F must contain single precision floating point elements");
-    static_assert(std::is_same_v<flcn::Vec3F, flcn::Vec3<float>> && "Vec3F must be an alias of Vec3<float>");
+    /** @test Verify @ref flcn::Vec3f has `float` ValueType. */
+    static_assert(std::is_same_v<flcn::Vec3f::ValueType, float> &&
+                  "Vec3f must contain single precision floating point elements");
+    static_assert(std::is_same_v<flcn::Vec3f, flcn::Vec3<float>> && "Vec3f must be an alias of Vec3<float>");
 
 
     /** @test Verify @ref flcn::Vec3LL has `int64t` ValueType. */
-    static_assert(std::is_same_v<flcn::Vec3LL::ValueType, int64_t> && "Vec3LL must contain int64_t elements");
-    static_assert(std::is_same_v<flcn::Vec3LL, flcn::Vec3<int64_t>> && "Vec3LL must be an alias of Vec3<int64_t>");
+    static_assert(std::is_same_v<flcn::Vec3ll::ValueType, int64_t> && "Vec3LL must contain int64_t elements");
+    static_assert(std::is_same_v<flcn::Vec3ll, flcn::Vec3<int64_t>> && "Vec3LL must be an alias of Vec3<int64_t>");
 
 
-    /** @test Verify @ref flcn::Vec3D has `double` ValueType. */
-    static_assert(std::is_same_v<flcn::Vec3D::ValueType, double> &&
-                  "Vec3D must contain double precision floating point elements");
-    static_assert(std::is_same_v<flcn::Vec3D, flcn::Vec3<double>> && "Vec3D must be an alias of Vec3<double>");
+    /** @test Verify @ref flcn::Vec3d has `double` ValueType. */
+    static_assert(std::is_same_v<flcn::Vec3d::ValueType, double> &&
+                  "Vec3d must contain double precision floating point elements");
+    static_assert(std::is_same_v<flcn::Vec3d, flcn::Vec3<double>> && "Vec3d must be an alias of Vec3<double>");
 
 
-    /** @test Verify @ref flcn::Vec3ULL has `uint64_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Vec3ULL::ValueType, uint64_t> && "Vec3ULL must contain uint64_t elements");
-    static_assert(std::is_same_v<flcn::Vec3ULL, flcn::Vec3<uint64_t>> && "Vec3ULL must be an alias of Vec3<uint64_t>");
+    /** @test Verify @ref flcn::Vec3ull has `uint64_t` ValueType. */
+    static_assert(std::is_same_v<flcn::Vec3ull::ValueType, uint64_t> && "Vec3ull must contain uint64_t elements");
+    static_assert(std::is_same_v<flcn::Vec3ull, flcn::Vec3<uint64_t>> && "Vec3ull must be an alias of Vec3<uint64_t>");
 } // namespace
 
 /** @} */

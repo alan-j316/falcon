@@ -18,8 +18,6 @@
 
 namespace flcn
 {
-
-
     /**
      * @brief Construct a new vector by rearranging, duplicating, or isolating components of @p Vec.
      *
