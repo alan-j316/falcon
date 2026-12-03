@@ -195,7 +195,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedVec3<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the column vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the column vector.
          *
          * @param[in] vec The column vector to transform.
          *
@@ -229,7 +229,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedPoint3<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the point. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the point.
          *
          * @param[in] point The point to transform.
          *
@@ -278,7 +278,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedTransform4<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs The matrix to multiply.
          *
@@ -318,7 +318,7 @@ namespace flcn
          *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs The matrix to multiply.
          *

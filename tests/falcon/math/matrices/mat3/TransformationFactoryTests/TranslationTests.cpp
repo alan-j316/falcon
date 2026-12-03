@@ -62,7 +62,7 @@ namespace
         static_assert(TRANSLATION_MATV[2] == flcn::Vec3{ 4, 5, 1 });
 
         /// @test Verify that @ref Mat3 makeTranslation by 2D vector returns a valid 3D matrix at compile time.
-        constexpr auto TRANSLATION_MAT = flcn::Mat3<int>::makeTranslation(flcn::Vec2I{ 4, 5 });
+        constexpr auto TRANSLATION_MAT = flcn::Mat3<int>::makeTranslation(flcn::Vec2i{ 4, 5 });
         static_assert(TRANSLATION_MAT[0] == flcn::Vec3{ 1, 0, 0 });
         static_assert(TRANSLATION_MAT[1] == flcn::Vec3{ 0, 1, 0 });
         static_assert(TRANSLATION_MAT[2] == flcn::Vec3{ 4, 5, 1 });

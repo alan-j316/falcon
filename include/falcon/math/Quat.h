@@ -379,7 +379,7 @@ namespace flcn
          *
          * @note To obtain a component-wise boolean mask, use @ref eq.
          *
-         * @tparam U Numeric type of the RHS quaternion. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS quaternion.
          *
          * @param[in] rhs     The quaternion to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -406,7 +406,7 @@ namespace flcn
          *
          * @note To obtain a component-wise boolean mask, use @ref eq.
          *
-         * @tparam U Numeric type of the RHS quaternion. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS quaternion.
          *
          * @param[in] lhs     The quaternion to compare.
          * @param[in] rhs     The quaternion to compare against.
@@ -434,7 +434,7 @@ namespace flcn
          *
          * @note To obtain a component-wise boolean mask, use @ref neq.
          *
-         * @tparam U Numeric type of the RHS quaternion. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS quaternion.
          *
          * @param[in] rhs     The quaternion to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -461,7 +461,7 @@ namespace flcn
          *
          * @note To obtain a component-wise boolean mask, use @ref neq.
          *
-         * @tparam U Numeric type of the RHS quaternion. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS quaternion.
          *
          * @param[in] lhs     The quaternion to compare.
          * @param[in] rhs     The quaternion to compare against.
@@ -488,7 +488,7 @@ namespace flcn
          *
          * @note To obtain a single scalar result, use @ref allEq or @ref operator==.
          *
-         * @tparam U Numeric type of the RHS quaternion. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS quaternion.
          *
          * @param[in] rhs     The quaternion to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -512,7 +512,7 @@ namespace flcn
          * @brief Perform component-wise equality check between @p lhs and @p rhs quaternion.
          *        Compare each component pair and returns a boolean mask.
          *
-         * @tparam U Numeric type of the RHS quaternion. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS quaternion.
          *
          * @param[in] lhs     The quaternion to compare.
          * @param[in] rhs     The quaternion to compare against.
@@ -540,7 +540,7 @@ namespace flcn
          *
          * @note To obtain a single scalar result, use @ref anyNeq or @ref operator!=.
          *
-         * @tparam U Numeric type of the RHS quaternion. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS quaternion.
          *
          * @param[in] rhs     The quaternion to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -564,7 +564,7 @@ namespace flcn
          * @brief Perform component-wise inequality check between @p lhs quaternion and @p rhs quaternion.
          *        Compare each component pair and returns a boolean mask.
          *
-         * @tparam U Numeric type of the RHS quaternion. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS quaternion.
          *
          * @param[in] lhs     The quaternion to compare.
          * @param[in] rhs     The quaternion to compare against.
@@ -592,7 +592,7 @@ namespace flcn
          *
          * @note To obtain a single scalar result, use @ref allEq or @ref operator==.
          *
-         * @tparam U Numeric type of the RHS quaternion. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS quaternion.
          *
          * @param[in] rhs     The quaternion to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -615,7 +615,7 @@ namespace flcn
         /**
          * @brief Perform component-wise equality check between the vector part of @p lhs and @p rhs quaternion.
          *
-         * @tparam U Numeric type of the RHS quaternion. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS quaternion.
          *
          * @param[in] lhs     The quaternion to compare.
          * @param[in] rhs     The quaternion to compare against.
@@ -642,7 +642,7 @@ namespace flcn
          *
          * @note To obtain a single scalar result, use @ref allEq or @ref operator==.
          *
-         * @tparam U Numeric type of the RHS quaternion. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS quaternion.
          *
          * @param[in] rhs     The quaternion to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -665,7 +665,7 @@ namespace flcn
         /**
          * @brief Perform component-wise inequality check between the vector part of @p lhs and @p rhs quaternion.
          *
-         * @tparam U Numeric type of the RHS quaternion. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS quaternion.
          *
          * @param[in] lhs     The quaternion to compare.
          * @param[in] rhs     The quaternion to compare against.
@@ -691,7 +691,7 @@ namespace flcn
          *
          * @note To obtain a component-wise boolean mask, use @ref eq.
          *
-         * @tparam U Numeric type of the RHS quaternion. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS quaternion.
          *
          * @param[in] rhs The quaternion to compare against.
          *
@@ -707,7 +707,7 @@ namespace flcn
          *
          * @note To obtain a component-wise boolean mask, use @ref eq.
          *
-         * @tparam U Numeric type of the RHS quaternion. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS quaternion.
          *
          * @param[in] rhs The quaternion to compare against.
          *
@@ -858,7 +858,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedValue_t<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS quaternion. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS quaternion.
          *
          * @param[in] rhs The quaternion to compute the dot product with.
          *
@@ -877,7 +877,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedValue_t<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS quaternion. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS quaternion.
          *
          * @param[in] lhs The first quaternion to compute the dot product with.
          * @param[in] rhs The second quaternion to compute the dot product with.

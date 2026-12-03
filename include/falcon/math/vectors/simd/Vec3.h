@@ -538,7 +538,7 @@ namespace flcn::simd
          *
          * @note To obtain a component-wise boolean mask, use @ref neq.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] lhs The vector to compare.
          * @param[in] rhs The vector to compare against.
@@ -553,7 +553,7 @@ namespace flcn::simd
          *
          * @note To obtain a component-wise boolean mask, use @ref eq.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The vector to compare against.
          *
@@ -594,7 +594,7 @@ namespace flcn::simd
          * @brief Perform component-wise equality check between @p lhs and @p rhs vector.
          *        Compare each component pair and returns a boolean mask.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] lhs The vector to compare.
          * @param[in] rhs The vector to compare against.
@@ -938,7 +938,7 @@ namespace flcn::simd
          * @note Promotes the result to the wider type using @ref Vec3.
          * @note Both operands must be of the same numeric type.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The vector to subtract.
          *
@@ -979,7 +979,7 @@ namespace flcn::simd
          *
          * @warning The scalar value will be cast to the numeric type of the vector.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar The value to scale by.
          *
@@ -996,7 +996,7 @@ namespace flcn::simd
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          * @warning The scalar value will be cast to the numeric type of the vector.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar The value to scale by.
          *
@@ -1037,7 +1037,7 @@ namespace flcn::simd
          *
          * @warning The scalar value will be cast to the numeric type of the vector.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar The value to scale by.
          *
@@ -1056,7 +1056,7 @@ namespace flcn::simd
          *
          * @warning The scalar value will be cast to the numeric type of the vector.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar The value to scale by.
          *
@@ -1076,7 +1076,7 @@ namespace flcn::simd
          *
          * @warning The scalar value will be cast to the numeric type of the vector.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref flcn::StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar The value to divide the vector components by.
          *
@@ -1100,7 +1100,7 @@ namespace flcn::simd
          *
          * @warning The scalar value will be cast to the numeric type of the vector.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref flcn::StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar  The value to divide the vector components by.
          * @param[out] status The status flag to store the status of the current operation result.
@@ -1144,7 +1144,7 @@ namespace flcn::simd
         //          * @note Promotes the result to the wider type using @ref PromotedMat3<T, U>.
         //          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
         //          *
-        //          * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+        //          * @tparam U Numeric type of the RHS vector.
         //          *
         //          * @param[in] rhs The vector to compute the tensor product with.
         //          *
@@ -1916,8 +1916,8 @@ namespace flcn::simd
      * @note Promotes the result to the wider type using @ref PromotedVec3<T, S>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
-     * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
+     * @tparam S Numeric type of the scalar.
      *
      * @param[in] scalar The value to scale by.
      * @param[in] vec    The vector to scale[RHS].

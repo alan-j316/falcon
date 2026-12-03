@@ -41,7 +41,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat2<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 2x3 matrix on the left hand side.
      * @param[in] rhs The 3x2 matrix on the right hand side.
@@ -59,7 +59,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat2x3<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 2x3 matrix on the left hand side.
      * @param[in] rhs The 3D matrix on the right hand side.
@@ -77,7 +77,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat2x4<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 2x3 matrix on the left hand side.
      * @param[in] rhs The 3x4 matrix on the right hand side.
@@ -95,7 +95,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat2x3<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 2D matrix on the left hand side.
      * @param[in] rhs The 2x3 matrix on the right hand side.
@@ -122,7 +122,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat2<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 2x4 matrix on the left hand side.
      * @param[in] rhs The 4x2 matrix on the right hand side.
@@ -140,7 +140,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat2x3<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 2x4 matrix on the left hand side.
      * @param[in] rhs The 4x3 matrix on the right hand side.
@@ -158,7 +158,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat2x4<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 2x4 matrix on the left hand side.
      * @param[in] rhs The 4D matrix on the right hand side.
@@ -176,7 +176,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat2x4<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 2D matrix on the left hand side.
      * @param[in] rhs The 2x4 matrix on the right hand side.
@@ -202,7 +202,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat3x2<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 3x2 matrix on the left hand side.
      * @param[in] rhs The 2D matrix on the right hand side.
@@ -220,7 +220,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat3<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 3x2 matrix on the left hand side.
      * @param[in] rhs The 2x3 matrix on the right hand side.
@@ -238,7 +238,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat3x4<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 3x2 matrix on the left hand side.
      * @param[in] rhs The 2x4 matrix on the right hand side.
@@ -256,7 +256,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat3x2<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 3D matrix on the left hand side.
      * @param[in] rhs The 3x2 matrix on the right hand side.
@@ -282,7 +282,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat3x2<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 3x4 matrix on the left hand side.
      * @param[in] rhs The 4x2 matrix on the right hand side.
@@ -300,7 +300,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat3<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 3x4 matrix on the left hand side.
      * @param[in] rhs The 4x3 matrix on the right hand side.
@@ -318,7 +318,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat3x4<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 3x4 matrix on the left hand side.
      * @param[in] rhs The 4D matrix on the right hand side.
@@ -336,7 +336,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat3x4<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 3D matrix on the left hand side.
      * @param[in] rhs The 3x4 matrix on the right hand side.
@@ -362,7 +362,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat4x2<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 4x2 matrix on the left hand side.
      * @param[in] rhs The 2D matrix on the right hand side.
@@ -380,7 +380,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat4x3<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 4x2 matrix on the left hand side.
      * @param[in] rhs The 2x3 matrix on the right hand side.
@@ -398,7 +398,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat4<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 4x2 matrix on the left hand side.
      * @param[in] rhs The 2x4 matrix on the right hand side.
@@ -416,7 +416,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat4x2<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 4D matrix on the left hand side.
      * @param[in] rhs The 4x2 matrix on the right hand side.
@@ -442,7 +442,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat4x2<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 4x2 matrix on the left hand side.
      * @param[in] rhs The 3x2 matrix on the right hand side.
@@ -460,7 +460,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat4x3<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 4x3 matrix on the left hand side.
      * @param[in] rhs The 3D matrix on the right hand side.
@@ -478,7 +478,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat4<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 4x3 matrix on the left hand side.
      * @param[in] rhs The 3x4 matrix on the right hand side.
@@ -496,7 +496,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat4x3<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] lhs The 4D matrix on the left hand side.
      * @param[in] rhs The 4x3 matrix on the right hand side.

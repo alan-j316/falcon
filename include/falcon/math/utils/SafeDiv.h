@@ -34,8 +34,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec2<T, S>.
      * @note Operation is restricted to numeric types via @ref flcn::StrictArithmetic.
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref flcn::StrictArithmetic.
-     * @tparam S Numeric type of the scalar. Must satisfy @ref flcn::StrictArithmetic.
+     * @tparam T Numeric type of the vector.
+     * @tparam S Numeric type of the scalar.
      *
      * @param[in] vec The vector to divide.
      * @param[in] scalar The value to divide the vector components by.
@@ -58,8 +58,8 @@ namespace flcn
      * @note In the event of multiple failure conditions, data corruption (NaN) takes precedence over mathematical
      *       invalidity (Division by Zero) when reporting status.
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref flcn::StrictArithmetic.
-     * @tparam S Numeric type of the scalar. Must satisfy @ref flcn::StrictArithmetic.
+     * @tparam T Numeric type of the vector.
+     * @tparam S Numeric type of the scalar.
      *
      * @param[in] vec     The vector to divide.
      * @param[in] scalar  The value to divide the vector components by.
@@ -83,8 +83,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec3<T, S>.
      * @note Operation is restricted to numeric types via @ref flcn::StrictArithmetic.
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref flcn::StrictArithmetic.
-     * @tparam S Numeric type of the scalar. Must satisfy @ref flcn::StrictArithmetic.
+     * @tparam T Numeric type of the vector.
+     * @tparam S Numeric type of the scalar.
      *
      * @param[in] vec The vector to divide.
      * @param[in] scalar The value to divide the vector components by.
@@ -107,8 +107,8 @@ namespace flcn
      * @note In the event of multiple failure conditions, data corruption (NaN) takes precedence over mathematical
      *       invalidity (Division by Zero) when reporting status.
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref flcn::StrictArithmetic.
-     * @tparam S Numeric type of the scalar. Must satisfy @ref flcn::StrictArithmetic.
+     * @tparam T Numeric type of the vector.
+     * @tparam S Numeric type of the scalar.
      *
      * @param[in] vec     The vector to divide.
      * @param[in] scalar  The value to divide the vector components by.
@@ -134,8 +134,8 @@ namespace flcn
      * @note Returns a zero-vector if attempting to divide by zero (or below the epsilon threshold), or if any
      *       operand contains NaN.
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref flcn::StrictArithmetic.
-     * @tparam S Numeric type of the scalar. Must satisfy @ref flcn::StrictArithmetic.
+     * @tparam T Numeric type of the vector.
+     * @tparam S Numeric type of the scalar.
      *
      * @param[in] vec The vector to divide.
      * @param[in] scalar The value to divide the vector components by.
@@ -158,8 +158,8 @@ namespace flcn
      * @note In the event of multiple failure conditions, data corruption (NaN) takes precedence over mathematical
      *       invalidity (Division by Zero) when reporting status.
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref flcn::StrictArithmetic.
-     * @tparam S Numeric type of the scalar. Must satisfy @ref flcn::StrictArithmetic.
+     * @tparam T Numeric type of the vector.
+     * @tparam S Numeric type of the scalar.
      *
      * @param[in] vec     The vector to divide.
      * @param[in] scalar  The value to divide the vector components by.
@@ -188,8 +188,8 @@ namespace flcn
      *
      * @warning The scalar value will be cast to the numeric type of the vector.
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref flcn::StrictArithmetic.
-     * @tparam S Numeric type of the scalar. Must satisfy @ref flcn::StrictArithmetic.
+     * @tparam T Numeric type of the vector.
+     * @tparam S Numeric type of the scalar.
      *
      * @param[in] vec The vector to divide.
      * @param[in] scalar The value to divide the vector components by.
@@ -213,8 +213,8 @@ namespace flcn
      *
      * @warning The scalar value will be cast to the numeric type of the vector.
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref flcn::StrictArithmetic.
-     * @tparam S Numeric type of the scalar. Must satisfy @ref flcn::StrictArithmetic.
+     * @tparam T Numeric type of the vector.
+     * @tparam S Numeric type of the scalar.
      *
      * @param[in] vec     The vector to divide.
      * @param[in] scalar  The value to divide the vector components by.
@@ -240,8 +240,8 @@ namespace flcn
      *
      * @warning The scalar value will be cast to the numeric type of the vector.
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref flcn::StrictArithmetic.
-     * @tparam S Numeric type of the scalar. Must satisfy @ref flcn::StrictArithmetic.
+     * @tparam T Numeric type of the vector.
+     * @tparam S Numeric type of the scalar.
      *
      * @param[in] vec The vector to divide.
      * @param[in] scalar The value to divide the vector components by.
@@ -265,8 +265,8 @@ namespace flcn
      *
      * @warning The scalar value will be cast to the numeric type of the vector.
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref flcn::StrictArithmetic.
-     * @tparam S Numeric type of the scalar. Must satisfy @ref flcn::StrictArithmetic.
+     * @tparam T Numeric type of the vector.
+     * @tparam S Numeric type of the scalar.
      *
      * @param[in] vec     The vector to divide.
      * @param[in] scalar  The value to divide the vector components by.

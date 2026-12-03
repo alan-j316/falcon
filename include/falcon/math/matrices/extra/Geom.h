@@ -48,7 +48,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVector2<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the column vector. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the column vector.
      *
      * @param[in] mat The matrix to multiply.
      * @param[in] vec The column vector to multiply with.
@@ -66,7 +66,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec3<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] vec The row vector to multiply.
      * @param[in] mat The matrix to multiply with.
@@ -92,7 +92,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVector2<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the column vector. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the column vector.
      *
      * @param[in] mat The matrix to multiply.
      * @param[in] vec The column vector to multiply with.
@@ -110,7 +110,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec4<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] vec The row vector to multiply.
      * @param[in] mat The matrix to multiply with.
@@ -136,7 +136,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVector3<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the column vector. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the column vector.
      *
      * @param[in] mat The matrix to multiply.
      * @param[in] vec The column vector to multiply with.
@@ -154,7 +154,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec2<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] vec The row vector to multiply.
      * @param[in] mat The matrix to multiply with.
@@ -180,7 +180,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVector3<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the column vector. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the column vector.
      *
      * @param[in] mat The matrix to multiply.
      * @param[in] vec The column vector to multiply with.
@@ -198,7 +198,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec4<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] vec The row vector to multiply.
      * @param[in] mat The matrix to multiply with.
@@ -225,7 +225,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVector4<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the column vector. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the column vector.
      *
      * @param[in] mat The matrix to multiply.
      * @param[in] vec The column vector to multiply with.
@@ -243,7 +243,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec2<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the second matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the second matrix.
      *
      * @param[in] vec The row vector to multiply.
      * @param[in] mat The matrix to multiply with.
@@ -269,7 +269,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVector4<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the column vector. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the column vector.
      *
      * @param[in] mat The matrix to multiply.
      * @param[in] vec The column vector to multiply with.
@@ -287,7 +287,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVector3<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam U Numeric type of the column vector. Must satisfy @ref StrictArithmetic.
+     * @tparam U Numeric type of the column vector.
      *
      * @param[in] vec The row vector to multiply.
      * @param[in] mat The matrix to multiply with.

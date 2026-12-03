@@ -177,7 +177,7 @@ namespace flcn
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs     The matrix to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -201,7 +201,7 @@ namespace flcn
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] lhs     The matrix to compare.
          * @param[in] rhs     The matrix to compare against.
@@ -228,7 +228,7 @@ namespace flcn
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs     The matrix to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -253,7 +253,7 @@ namespace flcn
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] lhs     The matrix to compare.
          * @param[in] rhs     The matrix to compare against.
@@ -277,7 +277,7 @@ namespace flcn
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs The matrix to compare against.
          *
@@ -294,7 +294,7 @@ namespace flcn
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs The matrix to compare against.
          *
@@ -319,7 +319,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedMat2x3<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs The matrix to add.
          *
@@ -336,7 +336,7 @@ namespace flcn
          *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs The matrix to add.
          *
@@ -355,7 +355,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedMat2x3<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs The matrix to subtract.
          *
@@ -372,7 +372,7 @@ namespace flcn
          *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs The matrix to subtract.
          *
@@ -390,7 +390,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedMat2x3<T, S>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar The value to scale by.
          *
@@ -406,7 +406,7 @@ namespace flcn
          *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar The value to scale by.
          *
@@ -424,7 +424,7 @@ namespace flcn
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          * @note Performs assertion for division by zero in **Debug mode**.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar The value to scale by.
          *
@@ -441,7 +441,7 @@ namespace flcn
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          * @note Performs assertion for division by zero in **Debug mode**.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar The value to scale by.
          *
@@ -462,7 +462,7 @@ namespace flcn
          * @note Returns @p fallback if attempting to divide by zero (or below the epsilon threshold), or if any
          *       operand contains NaN.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar   The value to divide the matrix elements by.
          * @param[in] fallback The default matrix to return, when an invalid case is hit like a zero scalar
@@ -486,7 +486,7 @@ namespace flcn
          * @note Returns @p fallback if attempting to divide by zero (or below the epsilon threshold), or if any
          *       operand contains NaN.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] mat      The matrix to divide.
          * @param[in] scalar   The value to divide the matrix elements by.
@@ -515,7 +515,7 @@ namespace flcn
          * @note In the event of multiple failure conditions, data corruption (NaN) takes precedence over mathematical
          *       invalidity (Division by Zero) when reporting status.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar   The value to divide the matrix elements by.
          * @param[out] status  The status flag to store the status of the current operation result.
@@ -545,7 +545,7 @@ namespace flcn
          * @note In the event of multiple failure conditions, data corruption (NaN) takes precedence over mathematical
          *       invalidity (Division by Zero) when reporting status.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] mat      The matrix to divide.
          * @param[in] scalar   The value to divide the matrix elements by.
@@ -786,8 +786,8 @@ namespace flcn
      *
      * @note Promotes the result to the wider type using @ref PromotedMat2x3<T, S>.
      *
-     * @tparam T Numeric type of the matrix. Must satisfy @ref StrictArithmetic.
-     * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the matrix.
+     * @tparam S Numeric type of the scalar.
      *
      * @param[in] scalar The value to scale by.
      * @param[in] matrix The matrix to scale.

@@ -75,8 +75,8 @@ namespace flcn
      * @note This is the mandatory operation for L1/L2 distance calculations in unsigned
      *       spaces (e.g., screen coordinates or pixel buffers).
      *
-     * @tparam T Numeric type of the first operand. Must satisfy @ref Arithmetic.
-     * @tparam U Numeric type of the second operand. Must satisfy @ref Arithmetic.
+     * @tparam T Numeric type of the first operand.
+     * @tparam U Numeric type of the second operand.
      *
      * @param[in] lhs The first operand.
      * @param[in] rhs The second operand.
@@ -158,7 +158,7 @@ namespace flcn
      *
      * @note Wrapper around the `std::sqrt` function with Newton-Raphson approximation for compile time evaluation.
      *
-     * @tparam T Numeric type of the number. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the number.
      *
      * @param[in] num     The number to take the square root of.
      * @param[in] epsilon The precision required for the square-root.

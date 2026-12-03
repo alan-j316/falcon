@@ -35,11 +35,10 @@ namespace flcn
 
         /**
          * @brief Add a vector(direction) to this point.
-         *
          * @note Promotes the result to the wider type using @ref PromotedPoint3<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] vector The vector to add.
          *
@@ -52,11 +51,9 @@ namespace flcn
 
         /**
          * @brief Add a vector(direction) to this point in-place.
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
-         *
+         * @tparam U Numeric type of the RHS vector.
          * @param[in] vector The vector to add.
          *
          * @return A reference to the current Point3 instance (*this).
@@ -68,12 +65,10 @@ namespace flcn
 
         /**
          * @brief Subtract a point from this point yielding a direction.
-         *
          * @note Promotes the result to the wider type using @ref PromotedVec3<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS point. Must satisfy @ref StrictArithmetic.
-         *
+         * @tparam U Numeric type of the RHS point.
          * @param[in] rhs The point to subtract.
          *
          * @return A new @ref Vec3 representing a direction vector.
@@ -90,19 +85,19 @@ namespace flcn
     /// @addtogroup Template_Deduction_Guides
     /// @{
 
-    /** @brief Template deduction guide for Point3 */
+    /// @brief Template deduction guide for Point3(T, T, T).
     template <typename T>
         requires StrictArithmetic<T>
     Point3(T, T, T) -> Point3<T>;
 
 
-    /** @brief Template deduction guide for Point3 */
+    /// @brief Template deduction guide for Point3(T, U, V).
     template <typename T, typename U, typename V>
         requires StrictArithmetic<T> && StrictArithmetic<U> && StrictArithmetic<V>
     Point3(T, U, V) -> Point3<std::common_type_t<std::common_type_t<T, U>, V>>;
 
 
-    /** @brief Template deduction guide for Point3 */
+    /// @brief Template deduction guide for Point3(T).
     template <typename T>
         requires StrictArithmetic<T>
     Point3(T) -> Point3<T>;

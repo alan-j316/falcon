@@ -27,7 +27,7 @@ namespace flcn
      * @brief Check if any component of a vector is an IEEE 754 infinity.
      * @note Always returns false for integral types.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec The vector to evaluate for indefinite components.
      *
@@ -41,7 +41,7 @@ namespace flcn
      * @brief Check if any component of this vector is an IEEE NaN(Not-a-Number).
      * @note Always returns false for integral types.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec The vector to evaluate for indefinite components.
      *
@@ -55,7 +55,7 @@ namespace flcn
      * @brief Check if any component of a vector is an IEEE 754 infinity.
      * @note Always return false for integral types.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec The vector to evaluate for indefinite components.
      *
@@ -70,7 +70,7 @@ namespace flcn
      * @brief Check if any component of this vector is an IEEE NaN(Not-a-Number).
      * @note Always return false for integral types.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec The vector to evaluate for indefinite components.
      *
@@ -85,7 +85,7 @@ namespace flcn
      * @brief Check if any component of a vector is an IEEE 754 infinity.
      * @note Always return false for integral types.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec The vector to evaluate for indefinite components.
      *
@@ -100,7 +100,7 @@ namespace flcn
      * @brief Check if any component of this vector is an IEEE NaN(Not-a-Number).
      * @note Always return false for integral types.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec The vector to evaluate for NaN components.
      *
@@ -117,7 +117,7 @@ namespace flcn
      * @brief Check if any component of a vector is an IEEE 754 infinity.
      * @note Always return false for integral types.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec The vector to evaluate for indefinite components.
      *
@@ -131,7 +131,7 @@ namespace flcn
      * @brief Check if any component of this vector is an IEEE NaN(Not-a-Number).
      * @note Always return false for integral types.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec The vector to evaluate for indefinite components.
      *
@@ -146,7 +146,7 @@ namespace flcn
      * @brief Check if any component of a vector is an IEEE 754 infinity.
      * @note Always return false for integral types.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec The vector to evaluate for indefinite components.
      *
@@ -160,7 +160,7 @@ namespace flcn
      * @brief Check if any component of this vector is an IEEE NaN(Not-a-Number).
      * @note Always return false for integral types.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec The vector to evaluate for indefinite components.
      *

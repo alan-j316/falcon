@@ -203,7 +203,7 @@ namespace flcn
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs     The matrix to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -227,7 +227,7 @@ namespace flcn
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] lhs     The matrix to compare.
          * @param[in] rhs     The matrix to compare against.
@@ -253,7 +253,7 @@ namespace flcn
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs     The matrix to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -277,7 +277,7 @@ namespace flcn
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] lhs     The matrix to compare.
          * @param[in] rhs     The matrix to compare against.
@@ -301,7 +301,7 @@ namespace flcn
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs The matrix to compare against.
          *
@@ -318,7 +318,7 @@ namespace flcn
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs The matrix to compare against.
          *
@@ -343,7 +343,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedMat4<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs The matrix to add.
          *
@@ -360,7 +360,7 @@ namespace flcn
          *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs The matrix to add.
          *
@@ -378,7 +378,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedMat4<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs The matrix to subtract.
          *
@@ -395,7 +395,7 @@ namespace flcn
          *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs The matrix to subtract.
          *
@@ -413,7 +413,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedMat4<T, S>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar The value to scale by.
          *
@@ -429,7 +429,7 @@ namespace flcn
          *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar The value to scale by.
          *
@@ -469,7 +469,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedVec4<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the column vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the column vector.
          *
          * @param[in] vec The column vector to transform.
          *
@@ -517,7 +517,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedMat4<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs The matrix to multiply.
          *
@@ -556,7 +556,7 @@ namespace flcn
          *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS matrix. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS matrix.
          *
          * @param[in] rhs The matrix to multiply.
          *
@@ -580,7 +580,7 @@ namespace flcn
          * @brief Compute the element-wise division of this matrix by @p scalar and return a new matrix.
          *
          * @note Promotes the result to the wider type using @ref PromotedMat4<T, S>.
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          * @note Performs assertion for division by zero in **Debug mode**.
          *
          * @param[in] scalar The value to scale by.
@@ -598,7 +598,7 @@ namespace flcn
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          * @note Performs assertion for division by zero in **Debug mode**.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar The value to scale by.
          *
@@ -619,7 +619,7 @@ namespace flcn
          * @note Returns @p fallback if attempting to divide by zero (or below the epsilon threshold), or if any
          *       operand contains NaN.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar   The value to divide the matrix elements by.
          * @param[in] fallback The default matrix to return, when an invalid case is hit like a zero scalar or a NaN
@@ -643,7 +643,7 @@ namespace flcn
          * @note Returns @p fallback if attempting to divide by zero (or below the epsilon threshold), or if any
          *       operand contains NaN.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] mat      The matrix to divide.
          * @param[in] scalar   The value to divide the matrix elements by.
@@ -673,7 +673,7 @@ namespace flcn
          mathematical
          *       invalidity (Division by Zero) when reporting status.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar   The value to divide the matrix elements by.
          * @param[out] status  The status flag to store the status of the current operation result.
@@ -704,7 +704,7 @@ namespace flcn
          mathematical
          *       invalidity (Division by Zero) when reporting status.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] mat      The matrix to divide.
          * @param[in] scalar   The value to divide the matrix elements by.
@@ -1252,7 +1252,7 @@ namespace flcn
          *       Trigonometric results will be truncated, resulting in severe precision loss and potential zero-matrices
          *       for integral types.
          *
-         * @tparam U Numeric type of the angle. Must satisfy `std::floating_point`.
+         * @tparam U Numeric type of the angle.
          *
          * @param[in] angle The rotation angle in radians.
          *
@@ -1290,7 +1290,7 @@ namespace flcn
          *       Trigonometric results will be truncated, resulting in severe precision loss and potential zero-matrices
          *       for integral types.
          *
-         * @tparam U Numeric type of the angle. Must satisfy `std::floating_point`.
+         * @tparam U Numeric type of the angle.
          *
          * @param[in] angle  The rotation angle in radians.
          * @param[in] center The center of rotation.
@@ -1329,7 +1329,7 @@ namespace flcn
          *       Trigonometric results will be truncated, resulting in severe precision loss and potential zero-matrices
          *       for integral types.
          *
-         * @tparam U Numeric type of the angle. Must satisfy `std::floating_point`.
+         * @tparam U Numeric type of the angle.
          *
          * @param[in] angle The rotation angle in radians.
          *
@@ -1368,7 +1368,7 @@ namespace flcn
          *       Trigonometric results will be truncated, resulting in severe precision loss and potential zero-matrices
          *       for integral types.
          *
-         * @tparam U Numeric type of the angle. Must satisfy `std::floating_point`.
+         * @tparam U Numeric type of the angle.
          *
          * @param[in] angle  The rotation angle in radians.
          * @param[in] center The center of rotation.
@@ -1407,7 +1407,7 @@ namespace flcn
          *       Trigonometric results will be truncated, resulting in severe precision loss and potential zero-matrices
          *       for integral types.
          *
-         * @tparam U Numeric type of the angle. Must satisfy `std::floating_point`.
+         * @tparam U Numeric type of the angle.
          *
          * @param[in] angle The rotation angle in radians.
          *
@@ -1446,7 +1446,7 @@ namespace flcn
          *       Trigonometric results will be truncated, resulting in severe precision loss and potential zero-matrices
          *       for integral types.
          *
-         * @tparam U Numeric type of the angle. Must satisfy `std::floating_point`.
+         * @tparam U Numeric type of the angle.
          *
          * @param[in] angle  The rotation angle in radians.
          * @param[in] center The center of rotation.
@@ -1472,7 +1472,7 @@ namespace flcn
          *                              (\textbf{k} \times \textbf{v}) \sin{\theta}
          *            \f$
          *
-         * @tparam U Numeric type of the angle. Must satisfy `std::floating_point`.
+         * @tparam U Numeric type of the angle.
          *
          * @param[in] angle The rotation angle in radians.
          * @param[in] axis  The axis of rotation. Must be a unit vector.
@@ -1509,7 +1509,7 @@ namespace flcn
          *                              (\textbf{k} \times \textbf{v}) \sin{\theta}
          *            \f$
          *
-         * @tparam U Numeric type of the angle. Must satisfy `std::floating_point`.
+         * @tparam U Numeric type of the angle.
          *
          * @param[in] angle   The rotation angle in radians.
          * @param[in] axis    The axis of rotation. Must be a unit vector.
@@ -1550,7 +1550,7 @@ namespace flcn
         //  *                              (\textbf{k} \times \textbf{v}) \sin{\theta}
         //  *            \f$
         //  *
-        //  * @tparam U Numeric type of the angle. Must satisfy `std::floating_point`.
+        //  * @tparam U Numeric type of the angle.
         //  *
         //  * @param[in] angle The rotation angle in radians.
         //  * @param[in] axis  The axis of rotation. Must be a unit vector.
@@ -1906,7 +1906,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat4<T, S>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+     * @tparam S Numeric type of the scalar.
      *
      * @param[in] scalar The value to scale by.
      * @param[in] matrix The matrix to scale.
@@ -1947,8 +1947,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec4<T, S>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam T Numeric type of the row vector. Must satisfy @ref StrictArithmetic.
-     * @tparam S Numeric type of the transformation matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the row vector.
+     * @tparam S Numeric type of the transformation matrix.
      *
      * @param[in] vec    The row vector to transform.
      * @param[in] matrix The transformation matrix.
@@ -1980,8 +1980,8 @@ namespace flcn
      *
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam T Numeric type of the row vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the transformation matrix. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the row vector.
+     * @tparam U Numeric type of the transformation matrix.
      *
      * @param[in] vec    The row vector to transform.
      * @param[in] matrix The transformation matrix.

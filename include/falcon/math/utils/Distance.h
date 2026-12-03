@@ -34,8 +34,8 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -54,8 +54,8 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -74,8 +74,8 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -94,8 +94,8 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -116,8 +116,8 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -136,8 +136,8 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -156,8 +156,8 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -176,8 +176,8 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -199,8 +199,8 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -219,8 +219,8 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -239,8 +239,8 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -259,8 +259,8 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -286,7 +286,7 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -304,7 +304,7 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -322,7 +322,7 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -340,7 +340,7 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -360,7 +360,7 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -379,7 +379,7 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -398,7 +398,7 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.
@@ -416,7 +416,7 @@ namespace flcn
      * @note Mathematically, distance is a metric between points, not directional vectors.
      *       This operation treats both vectors as position vectors (coordinates in affine space).
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] lhs The first position vector.
      * @param[in] rhs The second position vector.

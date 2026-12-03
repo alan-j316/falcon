@@ -32,8 +32,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedValue_t<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first vector to compute the dot product with.
      * @param[in] rhs The second vector to compute the dot product with.
@@ -52,8 +52,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedValue_t<T, U>.
      * @note Operation is restricted to numeric types via @ref SignedStrictArithmetic.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref SignedStrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref SignedStrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first vector to compute the cross product with.
      * @param[in] rhs The second vector to compute the cross product with.
@@ -71,8 +71,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat2<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first vector to compute the tensor product with.
      * @param[in] rhs The second vector to compute the tensor product with.
@@ -94,8 +94,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedValue_t<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first vector to compute the dot product with.
      * @param[in] rhs The second vector to compute the dot product with.
@@ -117,8 +117,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec3<T, U>.
      * @note Operation is restricted to numeric types via @ref SignedStrictArithmetic.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref SignedStrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref SignedStrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The vector to compute the cross product with.
      * @param[in] rhs The vector to compute the cross product with.
@@ -136,8 +136,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat3<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first vector to compute the tensor product with.
      * @param[in] rhs The second vector to compute the tensor product with.
@@ -159,8 +159,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedValue_t<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first vector to compute the dot product with.
      * @param[in] rhs The second vector to compute the dot product with.
@@ -179,8 +179,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedMat4<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] lhs The first vector to compute the tensor product with.
      * @param[in] rhs The second vector to compute the tensor product with.
@@ -205,7 +205,7 @@ namespace flcn
      *
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] lhs The first vector to compute the dot product with.
      * @param[in] rhs The second vector to compute the dot product with.
@@ -222,7 +222,7 @@ namespace flcn
      *
      * @note Operation is restricted to signed numeric types via @ref SignedStrictArithmetic.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref SignedStrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] lhs The first vector to compute the cross product with.
      * @param[in] rhs The second vector to compute the cross product with.
@@ -242,7 +242,7 @@ namespace flcn
     //          *
     //          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
     //          *
-    //          * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+    //          * @tparam T Numeric type of the vectors.
     //          *
     //          * @param[in] lhs The first vector to compute the tensor product with.
     //          * @param[in] rhs The second vector to compute the tensor product with.
@@ -264,7 +264,7 @@ namespace flcn
      *
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] lhs The first vector to compute the dot product with.
      * @param[in] rhs The second vector to compute the dot product with.
@@ -284,7 +284,7 @@ namespace flcn
      *
      * @note Operation is restricted to numeric types via @ref SignedStrictArithmetic.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref SignedStrictArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] lhs The vector to compute the cross product with.
      * @param[in] rhs The vector to compute the cross product with.
@@ -303,7 +303,7 @@ namespace flcn
     //          * @note Promotes the result to the wider type using @ref PromotedMat3<T, U>.
     //          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
     //          *
-    //          * @tparam T Numeric type of the vectors. Must satisfy @ref StrictArithmetic.
+    //          * @tparam T Numeric type of the vectors.
     //          *
     //          * @param[in] lhs The first vector to compute the tensor product with.
     //          * @param[in] rhs The second vector to compute the tensor product with.

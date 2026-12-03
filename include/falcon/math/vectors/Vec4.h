@@ -365,7 +365,7 @@ namespace flcn
          *
          * @note To obtain a component-wise boolean mask, use @ref eq.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs     The vector to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -388,7 +388,7 @@ namespace flcn
          *
          * @note To obtain a component-wise boolean mask, use @ref eq.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] lhs     The vector to compare.
          * @param[in] rhs     The vector to compare against.
@@ -412,7 +412,7 @@ namespace flcn
          *
          * @note To obtain a component-wise boolean mask, use @ref neq.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs     The vector to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -435,7 +435,7 @@ namespace flcn
          *
          * @note To obtain a component-wise boolean mask, use @ref neq.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] lhs     The vector to compare.
          * @param[in] rhs     The vector to compare against.
@@ -458,7 +458,7 @@ namespace flcn
          *
          * @note To obtain a component-wise boolean mask, use @ref eq.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The vector to compare against.
          *
@@ -474,7 +474,7 @@ namespace flcn
          *
          * @note To obtain a component-wise boolean mask, use @ref eq.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The vector to compare against.
          *
@@ -491,7 +491,7 @@ namespace flcn
          *
          * @note To obtain a single scalar result, use @ref allEq or @ref operator==.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs     The vector to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -511,7 +511,7 @@ namespace flcn
          * @brief Perform component-wise equality check between @p lhs and @p rhs vector.
          *        Compare each component pair and returns a boolean mask.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] lhs     The vector to compare.
          * @param[in] rhs     The vector to compare against.
@@ -535,7 +535,7 @@ namespace flcn
          *
          * @note To obtain a single scalar result, use @ref anyNeq or @ref operator!=.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs     The vector to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -555,7 +555,7 @@ namespace flcn
          * @brief Perform component-wise inequality check between @p lhs vector and @p rhs vector.
          *        Compare each component pair and returns a boolean mask.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref Arithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] lhs     The vector to compare.
          * @param[in] rhs     The vector to compare against.
@@ -585,7 +585,7 @@ namespace flcn
          * @brief Perform component-wise greater-than comparison between this vector and @p rhs vector.
          *        Compare each component pair and returns a boolean mask.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The vector to compare against.
          *
@@ -601,7 +601,7 @@ namespace flcn
          * @brief Perform component-wise greater-than comparison between @p lhs vector and @p rhs vector.
          *        Compare each component pair and returns a boolean mask.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in]  lhs The vector to compare.
          * @param[in]  rhs The vector to compare against.
@@ -618,7 +618,7 @@ namespace flcn
          * @brief Perform component-wise greater-than-or-equal comparison between this vector and @p rhs vector.
          *        Compare each component pair and returns a boolean mask.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The vector to compare against.
          *
@@ -634,7 +634,7 @@ namespace flcn
          * @brief Perform component-wise greater-than-or-equal comparison between @p lhs vector and @p rhs vector.
          *        Compare each component pair and returns a boolean mask.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in]  lhs The vector to compare.
          * @param[in]  rhs The vector to compare against.
@@ -654,7 +654,7 @@ namespace flcn
          * @note On MSVC, constexpr comparisons involving NaN may return incorrect results due to compiler-level
          *       constant folding bugs. Runtime execution remains IEEE 754 compliant under /fp:strict.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The vector to compare against.
          *
@@ -673,7 +673,7 @@ namespace flcn
          * @note On MSVC, constexpr comparisons involving NaN may return incorrect results due to compiler-level
          *       constant folding bugs. Runtime execution remains IEEE 754 compliant under /fp:strict
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in]  lhs The vector to compare.
          * @param[in]  rhs The vector to compare against.
@@ -693,7 +693,7 @@ namespace flcn
          * @note On MSVC, constexpr comparisons involving NaN may return incorrect results due to compiler-level
          *       constant folding bugs. Runtime execution remains IEEE 754 compliant under /fp:strict
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The vector to compare against.
          *
@@ -712,7 +712,7 @@ namespace flcn
          * @note On MSVC, constexpr comparisons involving NaN may return incorrect results due to compiler-level
          *       constant folding bugs. Runtime execution remains IEEE 754 compliant under /fp:strict
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in]  lhs The vector to compare.
          * @param[in]  rhs The vector to compare against.
@@ -854,7 +854,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedVec4<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The vector to add.
          *
@@ -871,7 +871,7 @@ namespace flcn
          *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The vector to add.
          *
@@ -889,7 +889,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedVec4<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The vector to subtract.
          *
@@ -906,7 +906,7 @@ namespace flcn
          *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The vector to subtract.
          *
@@ -935,7 +935,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedVec4<T, S>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar The value to scale by.
          *
@@ -951,7 +951,7 @@ namespace flcn
          *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar The value to scale by.
          *
@@ -996,7 +996,7 @@ namespace flcn
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          * @note Performs assertion for division by zero in **Debug mode**.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar The value to scale by.
          *
@@ -1013,7 +1013,7 @@ namespace flcn
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          * @note Performs assertion for division by zero in **Debug mode**.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar The value to scale by.
          *
@@ -1034,7 +1034,7 @@ namespace flcn
          * @note Returns a zero-vector if attempting to divide by zero (or below the epsilon threshold), or if any
          *       operand contains NaN.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref flcn::StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar The value to divide the vector components by.
          *
@@ -1057,7 +1057,7 @@ namespace flcn
          * @note In the event of multiple failure conditions, data corruption (NaN) takes precedence over mathematical
          *       invalidity (Division by Zero) when reporting status.
          *
-         * @tparam S Numeric type of the scalar. Must satisfy @ref flcn::StrictArithmetic.
+         * @tparam S Numeric type of the scalar.
          *
          * @param[in] scalar  The value to divide the vector components by.
          * @param[out] status The status flag to store the status of the current operation result.
@@ -1086,7 +1086,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedValue_t<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The vector to compute the dot product with.
          *
@@ -1105,7 +1105,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedMat4<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The vector to compute the tensor product with.
          *
@@ -1184,7 +1184,7 @@ namespace flcn
          * @note Mathematically, distance is a metric between points, not directional vectors.
          *       This operation treats both vectors as position vectors (coordinates in affine space).
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The target position vector.
          *
@@ -1203,7 +1203,7 @@ namespace flcn
          * @note Mathematically, distance is a metric between points, not directional vectors.
          *       This operation treats both vectors as position vectors (coordinates in affine space).
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The target position vector.
          *
@@ -1222,7 +1222,7 @@ namespace flcn
          * @note Mathematically, distance is a metric between points, not directional vectors.
          *       This operation treats both vectors as position vectors (coordinates in affine space).
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The target position vector.
          *
@@ -1242,7 +1242,7 @@ namespace flcn
          * @note Mathematically, distance is a metric between points, not directional vectors.
          *       This operation treats both vectors as position vectors (coordinates in affine space).
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The target position vector.
          *
@@ -1331,7 +1331,7 @@ namespace flcn
          * @note If @p onto is normalized, use @ref projectNorm as it is a faster implementation for unit vectors.
          * @note Performs assertion for division by zero, resulting from zero-length vector, in **Debug mode**.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] onto The vector to project onto.
          *
@@ -1352,7 +1352,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedVec4<T, U>.
          * @note Only use this method if @p onto is normalized. If not, use @ref project.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] onto The vector to project onto.
          *
@@ -1376,7 +1376,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedFloatVec4<T, U>.
          * @note If @p onto is normalized, use @ref safeProjectNorm as it is a faster implementation for unit vectors.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] onto The vector to project onto.
          *
@@ -1399,7 +1399,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedVec4<T, U>.
          * @note Only use this method if @p onto is normalized. If not, use @ref safeProject.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] onto The vector to project onto.
          *
@@ -1425,7 +1425,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedFloatVec4<T, U>.
          * @note If @p onto is normalized, use @ref tryProjectNorm as it is a faster implementation for unit vectors.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] onto    The vector to project onto.
          * @param[out] status The status flag to store the status of the current operation result.
@@ -1452,7 +1452,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedVec4<T, U>.
          * @note Only use this method if @p onto is normalized. If not, use @ref tryProject.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] onto    The vector to project onto.
          * @param[out] status The status flag to store the status of the current operation result.
@@ -1476,7 +1476,7 @@ namespace flcn
          * @note If @p from is normalized, use @ref rejectNorm as it is a faster implementation for unit vectors.
          * @note Performs assertion for division by zero, resulting from zero-length vector, in **Debug mode**.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] from The vector to reject from.
          *
@@ -1495,7 +1495,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedVec4<T, U>.
          * @note Only use this method if @p from is normalized. If not, use @ref reject.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] from The vector to reject from.
          *
@@ -1516,7 +1516,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedFloatVec4<T, U>.
          * @note If @p from is normalized, use @ref safeRejectNorm as it is a faster implementation for unit vectors.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] from The vector to reject from.
          *
@@ -1537,7 +1537,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedVec4<T, U>.
          * @note Only use this method if @p from is normalized. If not, use @ref safeReject.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] from The vector to reject from.
          *
@@ -1558,7 +1558,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedFloatVec4<T, U>.
          * @note If @p from is normalized, use @ref tryRejectNorm as it is a faster implementation for unit vectors.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] from    The vector to reject from
          * @param[out] status The status flag to store the status of the current operation result.
@@ -1586,7 +1586,7 @@ namespace flcn
          * @note Promotes the result to the wider type using @ref PromotedVec4<T, U>.
          * @note Only use this method if @p from is normalized. If not, use @ref tryReject.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] from    The vector to reject from
          * @param[out] status The status flag to store the status of the current operation result.
@@ -1878,7 +1878,7 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec4<T, S>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
-     * @tparam S Numeric type of the scalar. Must satisfy @ref StrictArithmetic.
+     * @tparam S Numeric type of the scalar.
      *
      * @param[in] scalar The value to scale by.
      * @param[in] vector The vector to scale[RHS].

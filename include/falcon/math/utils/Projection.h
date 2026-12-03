@@ -41,8 +41,8 @@ namespace flcn
      * @note If @p onto is normalized, use @ref projectNorm as it is a faster implementation for unit vectors.
      * @note Performs assertion for division by zero, resulting from zero-length vector, in **Debug mode**.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to project.
      * @param[in] onto The vector to project onto.
@@ -62,8 +62,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedFloatVec2<T, U>.
      * @note Only use this method if @p onto is normalized. If not, use @ref project.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to project.
      * @param[in] onto The vector to project onto.
@@ -86,8 +86,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedFloatVec2<T, U>.
      * @note If @p onto is normalized, use @ref safeProjectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to project.
      * @param[in] onto The vector to project onto.
@@ -109,8 +109,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec2<T, U>.
      * @note Only use this method if @p onto is normalized. If not, use @ref safeProject.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to project.
      * @param[in] onto The vector to project onto.
@@ -135,8 +135,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedFloatVec2<T, U>.
      * @note If @p onto is normalized, use @ref tryProjectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec     The vector to project.
      * @param[in] onto    The vector to project onto.
@@ -164,8 +164,8 @@ namespace flcn
      *       corresponding floating-point representation via @ref Magnitude.
      * @note Only use this method if @p onto is normalized. If not, use @ref tryProject.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec     The vector to project.
      * @param[in] onto    The vector to project onto.
@@ -187,8 +187,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedFloatVec2<T, U>.
      * @note If @p from is normalized, use @ref rejectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to be rejected.
      * @param[in] from The vector to reject from.
@@ -206,8 +206,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec2<T, U>.
      * @note Only use this method if @p from is normalized. If not, use @ref reject.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to be rejected.
      * @param[in] from The vector to reject from.
@@ -227,8 +227,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedFloatVec2<T, U>.
      * @note If @p from is normalized, use @ref safeRejectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to reject.
      * @param[in] from The vector to reject from.
@@ -248,8 +248,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec2<T, U>.
      * @note Only use this method if @p from is normalized. If not, use @ref safeReject.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to reject.
      * @param[in] from The vector to reject from.
@@ -271,8 +271,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedFloatVec2<T, U>.
      * @note If @p from is normalized, use @ref tryRejectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec     The vector to reject.
      * @param[in] from    The vector to reject from.
@@ -295,8 +295,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec2<T, U>.
      * @note Only use this method if @p from is normalized. If not, use @ref tryReject.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec     The vector to reject.
      * @param[in] from    The vector to reject from.
@@ -323,8 +323,8 @@ namespace flcn
      * @note If @p onto is normalized, use @ref projectNorm as it is a faster implementation for unit vectors.
      * @note Performs assertion for division by zero, resulting from zero-length vector, in **Debug mode**.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to project.
      * @param[in] onto The vector to project onto.
@@ -344,8 +344,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedFloatVec3<T, U>.
      * @note Only use this method if @p onto is normalized. If not, use @ref project.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to project.
      * @param[in] onto The vector to project onto.
@@ -368,8 +368,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedFloatVec3<T, U>.
      * @note If @p onto is normalized, use @ref safeProjectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to project.
      * @param[in] onto The vector to project onto.
@@ -391,8 +391,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec3<T, U>.
      * @note Only use this method if @p onto is normalized. If not, use @ref safeProject.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to project.
      * @param[in] onto The vector to project onto.
@@ -417,8 +417,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedFloatVec3<T, U>.
      * @note If @p onto is normalized, use @ref tryProjectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec     The vector to project.
      * @param[in] onto    The vector to project onto.
@@ -446,8 +446,8 @@ namespace flcn
      *       corresponding floating-point representation via @ref Magnitude.
      * @note Only use this method if @p onto is normalized. If not, use @ref tryProject.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec     The vector to project.
      * @param[in] onto    The vector to project onto.
@@ -469,8 +469,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedFloatVec3<T, U>.
      * @note If @p from is normalized, use @ref rejectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to be rejected.
      * @param[in] from The vector to reject from.
@@ -488,8 +488,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec3<T, U>.
      * @note Only use this method if @p from is normalized. If not, use @ref reject.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to be rejected.
      * @param[in] from The vector to reject from.
@@ -509,8 +509,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedFloatVec3<T, U>.
      * @note If @p from is normalized, use @ref safeRejectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to reject.
      * @param[in] from The vector to reject from.
@@ -530,8 +530,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec3<T, U>.
      * @note Only use this method if @p from is normalized. If not, use @ref safeReject.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to reject.
      * @param[in] from The vector to reject from.
@@ -553,8 +553,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedFloatVec3<T, U>.
      * @note If @p from is normalized, use @ref tryRejectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec     The vector to reject.
      * @param[in] from    The vector to reject from.
@@ -577,8 +577,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec3<T, U>.
      * @note Only use this method if @p from is normalized. If not, use @ref tryReject.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec     The vector to reject.
      * @param[in] from    The vector to reject from.
@@ -606,8 +606,8 @@ namespace flcn
      * @note If @p onto is normalized, use @ref projectNorm as it is a faster implementation for unit vectors.
      * @note Performs assertion for division by zero, resulting from zero-length vector, in **Debug mode**.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to project.
      * @param[in] onto The vector to project onto.
@@ -627,8 +627,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedFloatVec4<T, U>.
      * @note Only use this method if @p onto is normalized. If not, use @ref project.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to project.
      * @param[in] onto The vector to project onto.
@@ -651,8 +651,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedFloatVec4<T, U>.
      * @note If @p onto is normalized, use @ref safeProjectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to project.
      * @param[in] onto The vector to project onto.
@@ -674,8 +674,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec4<T, U>.
      * @note Only use this method if @p onto is normalized. If not, use @ref safeProject.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to project.
      * @param[in] onto The vector to project onto.
@@ -700,8 +700,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedFloatVec4<T, U>.
      * @note If @p onto is normalized, use @ref tryProjectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec     The vector to project.
      * @param[in] onto    The vector to project onto.
@@ -729,8 +729,8 @@ namespace flcn
      *       corresponding floating-point representation via @ref Magnitude.
      * @note Only use this method if @p onto is normalized. If not, use @ref tryProject.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec     The vector to project.
      * @param[in] onto    The vector to project onto.
@@ -752,8 +752,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedFloatVec4<T, U>.
      * @note If @p from is normalized, use @ref rejectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to be rejected.
      * @param[in] from The vector to reject from.
@@ -771,8 +771,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec4<T, U>.
      * @note Only use this method if @p from is normalized. If not, use @ref reject.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to be rejected.
      * @param[in] from The vector to reject from.
@@ -792,8 +792,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedFloatVec4<T, U>.
      * @note If @p from is normalized, use @ref safeRejectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to reject.
      * @param[in] from The vector to reject from.
@@ -813,8 +813,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec4<T, U>.
      * @note Only use this method if @p from is normalized. If not, use @ref safeReject.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec  The vector to reject.
      * @param[in] from The vector to reject from.
@@ -836,8 +836,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedFloatVec4<T, U>.
      * @note If @p from is normalized, use @ref tryRejectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec     The vector to reject.
      * @param[in] from    The vector to reject from.
@@ -860,8 +860,8 @@ namespace flcn
      * @note Promotes the result to the wider type using @ref PromotedVec4<T, U>.
      * @note Only use this method if @p from is normalized. If not, use @ref tryReject.
      *
-     * @tparam T Numeric type of the LHS vector. Must satisfy @ref StrictArithmetic.
-     * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the LHS vector.
+     * @tparam U Numeric type of the RHS vector.
      *
      * @param[in] vec     The vector to reject.
      * @param[in] from    The vector to reject from.
@@ -890,7 +890,7 @@ namespace flcn
      *          \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{b}\|^2} \mathbf{b}
      *        \f$
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @note If @p onto is normalized, use @ref projectNorm as it is a faster implementation for unit vectors.
      * @note Performs assertion for division by zero, resulting from zero-length vector, in **Debug mode**.
@@ -912,7 +912,7 @@ namespace flcn
      *
      * @note Only use this method if @p onto is normalized. If not, use @ref project.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec  The vector to project.
      * @param[in] onto The vector to project onto.
@@ -934,7 +934,7 @@ namespace flcn
      *       epsilon, or if either vector contains NaN components, projection is bypassed.
      * @note If @p onto is normalized, use @ref safeProjectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec  The vector to project.
      * @param[in] onto The vector to project onto.
@@ -955,7 +955,7 @@ namespace flcn
      * @note This is a safe operation. If either vector contains NaN components, projection is bypassed.
      * @note Only use this method if @p onto is normalized. If not, use @ref safeProject.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec  The vector to project.
      * @param[in] onto The vector to project onto.
@@ -979,7 +979,7 @@ namespace flcn
      *       epsilon, or if either vector contains NaN components, projection is bypassed.
      * @note If @p onto is normalized, use @ref tryProjectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec     The vector to project.
      * @param[in] onto    The vector to project onto.
@@ -1004,7 +1004,7 @@ namespace flcn
      * @note This is a safe operation. If either vector contains NaN components, projection is bypassed.
      * @note Only use this method if @p onto is normalized. If not, use @ref tryProject.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec     The vector to project.
      * @param[in] onto    The vector to project onto.
@@ -1025,7 +1025,7 @@ namespace flcn
      *
      * @note If @p from is normalized, use @ref rejectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec  The vector to be rejected.
      * @param[in] from The vector to reject from.
@@ -1042,7 +1042,7 @@ namespace flcn
      *
      * @note Only use this method if @p from is normalized. If not, use @ref reject.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec The vector to be rejected.
      * @param[in] from   The vector to reject from.
@@ -1061,7 +1061,7 @@ namespace flcn
      *       epsilon, or if either vector contains NaN components, rejection is bypassed.
      * @note If @p from is normalized, use @ref safeRejectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec  The vector to reject.
      * @param[in] from The vector to reject from.
@@ -1080,7 +1080,7 @@ namespace flcn
      * @note This is a safe operation. If either vector contains NaN components, rejection is bypassed.
      * @note Only use this method if @p from is normalized. If not, use @ref safeReject.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec  The vector to reject.
      * @param[in] from The vector to reject from.
@@ -1101,7 +1101,7 @@ namespace flcn
      *       epsilon, or if either vector contains NaN components, rejection is bypassed.
      * @note If @p from is normalized, use @ref tryRejectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec     The vector to reject.
      * @param[in] from    The vector to reject from.
@@ -1123,7 +1123,7 @@ namespace flcn
      * @note This is a safe operation. If either vector contains NaN components, rejection is bypassed.
      * @note Only use this method if @p from is normalized. If not, use @ref tryReject.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec     The vector to reject.
      * @param[in] from    The vector to reject from.
@@ -1147,7 +1147,7 @@ namespace flcn
      *          \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{b}\|^2} \mathbf{b}
      *        \f$
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @note If @p onto is normalized, use @ref projectNorm as it is a faster implementation for unit vectors.
      * @note Performs assertion for division by zero, resulting from zero-length vector, in **Debug mode**.
@@ -1169,7 +1169,7 @@ namespace flcn
      *
      * @note Only use this method if @p onto is normalized. If not, use @ref project.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec  The vector to project.
      * @param[in] onto The vector to project onto.
@@ -1191,7 +1191,7 @@ namespace flcn
      *       epsilon, or if either vector contains NaN components, projection is bypassed.
      * @note If @p onto is normalized, use @ref safeProjectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec  The vector to project.
      * @param[in] onto The vector to project onto.
@@ -1212,7 +1212,7 @@ namespace flcn
      * @note This is a safe operation. If either vector contains NaN components, projection is bypassed.
      * @note Only use this method if @p onto is normalized. If not, use @ref safeProject.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec  The vector to project.
      * @param[in] onto The vector to project onto.
@@ -1236,7 +1236,7 @@ namespace flcn
      *       epsilon, or if either vector contains NaN components, projection is bypassed.
      * @note If @p onto is normalized, use @ref tryProjectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec     The vector to project.
      * @param[in] onto    The vector to project onto.
@@ -1261,7 +1261,7 @@ namespace flcn
      * @note This is a safe operation. If either vector contains NaN components, projection is bypassed.
      * @note Only use this method if @p onto is normalized. If not, use @ref tryProject.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec     The vector to project.
      * @param[in] onto    The vector to project onto.
@@ -1282,7 +1282,7 @@ namespace flcn
      *
      * @note If @p from is normalized, use @ref rejectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec  The vector to be rejected.
      * @param[in] from The vector to reject from.
@@ -1299,7 +1299,7 @@ namespace flcn
      *
      * @note Only use this method if @p from is normalized. If not, use @ref reject.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec The vector to be rejected.
      * @param[in] from   The vector to reject from.
@@ -1318,7 +1318,7 @@ namespace flcn
      *       epsilon, or if either vector contains NaN components, rejection is bypassed.
      * @note If @p from is normalized, use @ref safeRejectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec  The vector to reject.
      * @param[in] from The vector to reject from.
@@ -1337,7 +1337,7 @@ namespace flcn
      * @note This is a safe operation. If either vector contains NaN components, rejection is bypassed.
      * @note Only use this method if @p from is normalized. If not, use @ref safeReject.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec  The vector to reject.
      * @param[in] from The vector to reject from.
@@ -1358,7 +1358,7 @@ namespace flcn
      *       epsilon, or if either vector contains NaN components, rejection is bypassed.
      * @note If @p from is normalized, use @ref tryRejectNorm as it is a faster implementation for unit vectors.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec     The vector to reject.
      * @param[in] from    The vector to reject from.
@@ -1380,7 +1380,7 @@ namespace flcn
      * @note This is a safe operation. If either vector contains NaN components, rejection is bypassed.
      * @note Only use this method if @p from is normalized. If not, use @ref tryReject.
      *
-     * @tparam T Numeric type of the vectors. Must satisfy @ref FPArithmetic.
+     * @tparam T Numeric type of the vectors.
      *
      * @param[in] vec     The vector to reject.
      * @param[in] from    The vector to reject from.

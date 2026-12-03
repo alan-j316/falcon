@@ -35,7 +35,7 @@ namespace flcn
      * @note To avoid precision loss, integral types are promoted to their
      *       corresponding floating-point representation via @ref Magnitude.
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the magnitude of.
      *
@@ -49,7 +49,7 @@ namespace flcn
      * @brief Compute the magnitude square (Euclidean Norm) of @p Vec.
      *        \f$ \|\mathbf{v}\| = \mathbf{v} \cdot \mathbf{v} \f$
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the magnitude of.
      *
@@ -63,7 +63,7 @@ namespace flcn
      * @brief Compute the Manhattan length (L1 Norm) of @p Vec.
      *        \f$ \|\mathbf{v}\|_1 = |x| + |y| \f$
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the taxicab norm of.
      *
@@ -77,7 +77,7 @@ namespace flcn
      * @brief Compute the Chebyshev length (L∞ Norm) of @p Vec.
      *        \f$ \|\mathbf{v}\|_{\infty} = max(|x|, |y|) \f$
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the taxicab norm of.
      *
@@ -97,7 +97,7 @@ namespace flcn
      * @note To avoid precision loss, integral types are promoted to their
      *       corresponding floating-point representation via @ref Magnitude.
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the magnitude of.
      *
@@ -111,7 +111,7 @@ namespace flcn
      * @brief Compute the magnitude square (Euclidean Norm) of this vector.
      *        \f$ \|\mathbf{v}\| = \mathbf{v} \cdot \mathbf{v} \f$
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the magnitude of.
      *
@@ -125,7 +125,7 @@ namespace flcn
      * @brief Compute the Manhattan length (L1 Norm) of @p Vec.
      *        \f$ \|\mathbf{v}\|_1 = |x| + |y| + |z| \f$
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the taxicab norm of.
      *
@@ -139,7 +139,7 @@ namespace flcn
      * @brief Compute the Chebyshev length (L∞ Norm) of @p Vec.
      *        \f$ \|\mathbf{v}\|_{\infty} = max(|x|, |y|, |z|) \f$
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the taxicab norm of.
      *
@@ -159,7 +159,7 @@ namespace flcn
      * @note To avoid precision loss, integral types are promoted to their
      *       corresponding floating-point representation via @ref Magnitude.
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the magnitude of.
      *
@@ -173,7 +173,7 @@ namespace flcn
      * @brief Compute the magnitude square (Euclidean Norm) of @p Vec.
      *        \f$ \|\mathbf{v}\| = \mathbf{v} \cdot \mathbf{v} \f$
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the magnitude of.
      *
@@ -187,7 +187,7 @@ namespace flcn
      * @brief Compute the Manhattan length (L1 Norm) of @p Vec.
      *        \f$ \|\mathbf{v}\|_1 = |x| + |y| + |z| + |w| \f$
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the taxicab norm of.
      *
@@ -200,7 +200,7 @@ namespace flcn
      * @brief Compute the Chebyshev length (L∞ Norm) of @p Vec.
      *        \f$ \|\mathbf{v}\|_{\infty} = max(|x|, |y|, |z|, |w|) \f$
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the taxicab norm of.
      *
@@ -224,7 +224,7 @@ namespace flcn
      * @note To avoid precision loss, integral types are promoted to their
      *       corresponding floating-point representation via @ref Magnitude.
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the magnitude of.
      *
@@ -240,7 +240,7 @@ namespace flcn
      * @brief Compute the magnitude square (Euclidean Norm) of @p Vec.
      *        \f$ \|\mathbf{v}\| = \mathbf{v} \cdot \mathbf{v} \f$
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the magnitude of.
      *
@@ -254,7 +254,7 @@ namespace flcn
      * @brief Compute the Manhattan length (L1 Norm) of @p Vec.
      *        \f$ \|\mathbf{v}\|_1 = |x| + |y| \f$
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the taxicab norm of.
      *
@@ -268,7 +268,7 @@ namespace flcn
      * @brief Compute the Chebyshev length (L∞ Norm) of @p Vec.
      *        \f$ \|\mathbf{v}\|_{\infty} = max(|x|, |y|) \f$
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the taxicab norm of.
      *
@@ -288,7 +288,7 @@ namespace flcn
      * @note To avoid precision loss, integral types are promoted to their
      *       corresponding floating-point representation via @ref Magnitude.
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the magnitude of.
      *
@@ -302,7 +302,7 @@ namespace flcn
      * @brief Compute the magnitude square (Euclidean Norm) of this vector.
      *        \f$ \|\mathbf{v}\| = \mathbf{v} \cdot \mathbf{v} \f$
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the magnitude of.
      *
@@ -316,7 +316,7 @@ namespace flcn
      * @brief Compute the Manhattan length (L1 Norm) of @p Vec.
      *        \f$ \|\mathbf{v}\|_1 = |x| + |y| + |z| \f$
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the taxicab norm of.
      *
@@ -330,7 +330,7 @@ namespace flcn
      * @brief Compute the Chebyshev length (L∞ Norm) of @p Vec.
      *        \f$ \|\mathbf{v}\|_{\infty} = max(|x|, |y|, |z|) \f$
      *
-     * @tparam T Numeric type of the vector. Must satisfy @ref StrictArithmetic.
+     * @tparam T Numeric type of the vector.
      *
      * @param[in] vec The vector to compute the taxicab norm of.
      *
