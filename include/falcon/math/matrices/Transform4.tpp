@@ -67,7 +67,7 @@ namespace flcn
      *************************************/
 
     template <StrictArithmetic T>
-    FALCON_INLINE constexpr Vec3<T>& Transform4<T>::operator[](std::size_t col) noexcept
+    FALCON_INLINE constexpr Vec3<T>& Transform4<T>::operator[](size_t col) noexcept
     {
         FALCON_ASSERT_MSG(col < COLUMNS, flcn::messages::assertion::MAT_OUT_OF_BOUNDS_ACCESS);
         return *reinterpret_cast<Vec3<T>*>(&(this->_data[col]));
@@ -75,7 +75,7 @@ namespace flcn
 
 
     template <StrictArithmetic T>
-    FALCON_INLINE constexpr auto Transform4<T>::operator[](std::size_t col) const noexcept
+    FALCON_INLINE constexpr auto Transform4<T>::operator[](size_t col) const noexcept
     {
         FALCON_ASSERT_MSG(col < COLUMNS, flcn::messages::assertion::MAT_OUT_OF_BOUNDS_ACCESS);
         if (std::is_constant_evaluated())
@@ -90,7 +90,7 @@ namespace flcn
 
 
     template <StrictArithmetic T>
-    FALCON_INLINE constexpr T& Transform4<T>::operator()(std::size_t row, std::size_t col) noexcept
+    FALCON_INLINE constexpr T& Transform4<T>::operator()(size_t row, size_t col) noexcept
     {
         FALCON_ASSERT_MSG(col < COLUMNS && row < ROWS, flcn::messages::assertion::MAT_OUT_OF_BOUNDS_ACCESS);
         return this->_data[col][row];
@@ -98,7 +98,7 @@ namespace flcn
 
 
     template <StrictArithmetic T>
-    FALCON_INLINE constexpr const T& Transform4<T>::operator()(std::size_t row, std::size_t col) const noexcept
+    FALCON_INLINE constexpr const T& Transform4<T>::operator()(size_t row, size_t col) const noexcept
     {
         FALCON_ASSERT_MSG(col < COLUMNS && row < ROWS, flcn::messages::assertion::MAT_OUT_OF_BOUNDS_ACCESS);
         return this->_data[col][row];

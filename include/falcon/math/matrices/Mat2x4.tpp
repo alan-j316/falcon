@@ -69,28 +69,28 @@ namespace flcn
      *************************************/
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr Vec2<T>& Mat2x4<T>::operator[](const std::size_t col) noexcept
+    FALCON_INLINE constexpr Vec2<T>& Mat2x4<T>::operator[](const size_t col) noexcept
     {
         FALCON_ASSERT_MSG(col < COLUMNS, flcn::messages::assertion::MAT_OUT_OF_BOUNDS_ACCESS);
         return _data[col];
     }
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr const Vec2<T>& Mat2x4<T>::operator[](const std::size_t col) const noexcept
+    FALCON_INLINE constexpr const Vec2<T>& Mat2x4<T>::operator[](const size_t col) const noexcept
     {
         FALCON_ASSERT_MSG(col < COLUMNS, flcn::messages::assertion::MAT_OUT_OF_BOUNDS_ACCESS);
         return _data[col];
     }
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr T& Mat2x4<T>::operator()(const std::size_t row, const std::size_t col) noexcept
+    FALCON_INLINE constexpr T& Mat2x4<T>::operator()(const size_t row, const size_t col) noexcept
     {
         FALCON_ASSERT_MSG(col < COLUMNS && row < ROWS, flcn::messages::assertion::MAT_OUT_OF_BOUNDS_ACCESS);
         return _data[col][row];
     }
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr const T& Mat2x4<T>::operator()(const std::size_t row, const std::size_t col) const noexcept
+    FALCON_INLINE constexpr const T& Mat2x4<T>::operator()(const size_t row, const size_t col) const noexcept
     {
         FALCON_ASSERT_MSG(col < COLUMNS && row < ROWS, flcn::messages::assertion::MAT_OUT_OF_BOUNDS_ACCESS);
         return _data[col][row];

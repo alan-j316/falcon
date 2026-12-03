@@ -46,8 +46,8 @@ namespace flcn
 
         using ValueType = T; ///< The numeric type of the matrix elements.
 
-        static constexpr std::size_t COLUMNS = 3; ///< Matrix column count.
-        static constexpr std::size_t ROWS    = 4; ///< Matrix row count.
+        static constexpr size_t COLUMNS = 3; ///< Matrix column count.
+        static constexpr size_t ROWS    = 4; ///< Matrix row count.
 
         /** @} */
 
@@ -130,7 +130,7 @@ namespace flcn
          *
          * @return A reference to the column vector.
          */
-        [[nodiscard]] constexpr Vec4<T>& operator[](std::size_t col) noexcept;
+        [[nodiscard]] constexpr Vec4<T>& operator[](size_t col) noexcept;
 
 
         /**
@@ -142,7 +142,7 @@ namespace flcn
          *
          * @return A const reference to the column vector.
          */
-        [[nodiscard]] constexpr const Vec4<T>& operator[](std::size_t col) const noexcept;
+        [[nodiscard]] constexpr const Vec4<T>& operator[](size_t col) const noexcept;
 
 
         /**
@@ -155,7 +155,7 @@ namespace flcn
          *
          * @return A reference to the element at row, col.
          */
-        [[nodiscard]] constexpr T& operator()(std::size_t row, std::size_t col) noexcept;
+        [[nodiscard]] constexpr T& operator()(size_t row, size_t col) noexcept;
 
 
         /**
@@ -168,7 +168,7 @@ namespace flcn
          *
          * @return A const reference to the element at row, col.
          */
-        [[nodiscard]] constexpr const T& operator()(std::size_t row, std::size_t col) const noexcept;
+        [[nodiscard]] constexpr const T& operator()(size_t row, size_t col) const noexcept;
 
         /** @} */
 

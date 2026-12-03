@@ -225,14 +225,14 @@ namespace flcn
      **************************************/
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr T& Vec4<T>::operator[](const std::size_t idx) noexcept
+    FALCON_INLINE constexpr T& Vec4<T>::operator[](const size_t idx) noexcept
     {
         FALCON_ASSERT_MSG(idx < DIMENSION, flcn::messages::assertion::VEC_OUT_OF_BOUNDS_ACCESS);
         return _data[idx];
     }
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr const T& Vec4<T>::operator[](const std::size_t idx) const noexcept
+    FALCON_INLINE constexpr const T& Vec4<T>::operator[](const size_t idx) const noexcept
     {
         FALCON_ASSERT_MSG(idx < DIMENSION, flcn::messages::assertion::VEC_OUT_OF_BOUNDS_ACCESS);
         return _data[idx];
@@ -246,10 +246,10 @@ namespace flcn
      **************************************/
 
     template <Arithmetic T>
-    template <std::size_t... Indices>
+    template <size_t... Indices>
     FALCON_INLINE constexpr auto Vec4<T>::swizzle() const noexcept
     {
-        constexpr std::size_t swizzleDimension = sizeof...(Indices);
+        constexpr size_t swizzleDimension = sizeof...(Indices);
 
         static_assert(((Indices < DIMENSION) && ...), "Index out of bounds!");
         static_assert(swizzleDimension > 0 && swizzleDimension <= constants::MAX_VECTOR_SWIZZLE_DIMENSION &&

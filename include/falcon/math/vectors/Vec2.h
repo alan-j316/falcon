@@ -41,7 +41,7 @@ namespace flcn
         /// @{
 
         using ValueType                        = T; ///< The numeric type of the vector components.
-        static constexpr std::size_t DIMENSION = 2; ///< The number of components of the vector.
+        static constexpr size_t DIMENSION = 2; ///< The number of components of the vector.
 
         /// @}
 
@@ -201,7 +201,7 @@ namespace flcn
          *
          * @return A reference to the vector component.
          */
-        constexpr T& operator[](std::size_t idx) noexcept;
+        constexpr T& operator[](size_t idx) noexcept;
 
 
         /**
@@ -212,7 +212,7 @@ namespace flcn
          *
          * @return A copy of the vector component.
          */
-        constexpr const T& operator[](std::size_t idx) const noexcept;
+        constexpr const T& operator[](size_t idx) const noexcept;
 
         /// @}
 
@@ -233,7 +233,7 @@ namespace flcn
          * @return A new vector containing the requested components or the component if @p Indices is 1.
          *         The dimension of the returned vector perfectly matches the number of indices provided.
          */
-        template <std::size_t... Indices>
+        template <size_t... Indices>
         [[nodiscard("Swizzling returns a new vector and does not mutate the original.")]]
         constexpr auto swizzle() const noexcept;
 

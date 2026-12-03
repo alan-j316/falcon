@@ -127,8 +127,8 @@ TYPED_TEST(Vec4MinTests, ReturnsMinimumComponentVector) { EXPECT_VEC_EQ(this->ex
 
 TEST(Vec4MinTests, InfVector_ReturnsMinimumComponent)
 {
-    const flcn::Vec4F vecA(1.0f, flcn::constants::INFINITY_F, flcn::constants::INFINITY_F, flcn::constants::INFINITY_F);
-    const flcn::Vec4F vecB(flcn::constants::INFINITY_F, -flcn::constants::INFINITY_F, flcn::constants::INFINITY_F,
+    const flcn::Vec4f vecA(1.0f, flcn::constants::INFINITY_F, flcn::constants::INFINITY_F, flcn::constants::INFINITY_F);
+    const flcn::Vec4f vecB(flcn::constants::INFINITY_F, -flcn::constants::INFINITY_F, flcn::constants::INFINITY_F,
                            -4.0f);
 
     EXPECT_VEC_CONTAINS(vecA.min(vecB), 1.0f, -flcn::constants::INFINITY_F, flcn::constants::INFINITY_F, -4.0f);
@@ -144,8 +144,8 @@ TYPED_TEST(Vec4MaxTests, ReturnsMinimumComponentVector) { EXPECT_VEC_EQ(this->ex
 
 TEST(Vec4MaxTests, InfVector_ReturnsMinimumComponent)
 {
-    const flcn::Vec4F vecA(1.0f, flcn::constants::INFINITY_F, flcn::constants::INFINITY_F, flcn::constants::INFINITY_F);
-    const flcn::Vec4F vecB(flcn::constants::INFINITY_F, -flcn::constants::INFINITY_F, flcn::constants::INFINITY_F,
+    const flcn::Vec4f vecA(1.0f, flcn::constants::INFINITY_F, flcn::constants::INFINITY_F, flcn::constants::INFINITY_F);
+    const flcn::Vec4f vecB(flcn::constants::INFINITY_F, -flcn::constants::INFINITY_F, flcn::constants::INFINITY_F,
                            -4.0f);
 
     EXPECT_VEC_CONTAINS(vecA.max(vecB), flcn::constants::INFINITY_F, flcn::constants::INFINITY_F,

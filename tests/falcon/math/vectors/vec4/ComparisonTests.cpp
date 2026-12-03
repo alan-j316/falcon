@@ -42,7 +42,7 @@ namespace
     protected:
         flcn::Vec4<T> _vecA;
         flcn::Vec4<T> _vecB;
-        flcn::Vec4B _expectedGT, _expectedGTE, _expectedLT,
+        flcn::Vec4b _expectedGT, _expectedGTE, _expectedLT,
             _expectedLTE; // GT-> Greater Than, GTE-> Greater Than or Equal, LT -> Less than, LTE -> Less than or equal
 
         void SetUp() override

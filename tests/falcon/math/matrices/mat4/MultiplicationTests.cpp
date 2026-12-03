@@ -435,9 +435,9 @@ TYPED_TEST(Mat4VectorFractionalMultiplicationTests, ColumnVector_ReturnsATransfo
 TEST(Mat4VectorMultiplicationTests, IdentityMatrixTimesColumnVector_ReturnsOriginalColumnVector)
 {
     const flcn::Mat4<float> iMatrix = flcn::Mat4<float>::identity();
-    const flcn::Vec4F vec{ 2.0f, 1.0f, 2.5f, 12.5f };
+    const flcn::Vec4f vec{ 2.0f, 1.0f, 2.5f, 12.5f };
 
-    const flcn::Vec4F transformedVector = iMatrix * vec;
+    const flcn::Vec4f transformedVector = iMatrix * vec;
 
     EXPECT_VEC_EQ(vec, transformedVector);
 }
@@ -446,7 +446,7 @@ TEST(Mat4VectorMultiplicationTests, IdentityMatrixTimesColumnVector_ReturnsOrigi
 TEST(Mat4VectorMultiplicationTests, ColumnVector_MixedType_PromotesType)
 {
     const flcn::Mat4 mat{ 1.0, 2.0, 3.0, 4.0 };
-    const flcn::Vec4I vec{ 2, 1, 3, 4 };
+    const flcn::Vec4i vec{ 2, 1, 3, 4 };
 
     [[maybe_unused]] const auto transformedVector = mat * vec;
     static_assert(std::is_same_v<decltype(transformedVector)::ValueType, double>);
@@ -477,9 +477,9 @@ TYPED_TEST(Mat4VectorFractionalMultiplicationTests, RowFloatVector_ReturnsARowVe
 TEST(Mat4VectorMultiplicationTests, RowVectorTimesIdentityMatrix_ReturnsOriginalVector)
 {
     const flcn::Mat4<float> iMatrix = flcn::Mat4<float>::identity();
-    const flcn::Vec4F vec{ 2.0f, 1.0f, 2.5f, 12.5f };
+    const flcn::Vec4f vec{ 2.0f, 1.0f, 2.5f, 12.5f };
 
-    const flcn::Vec4F transformedVector = vec * iMatrix;
+    const flcn::Vec4f transformedVector = vec * iMatrix;
 
     EXPECT_VEC_EQ(vec, transformedVector);
 }
@@ -489,7 +489,7 @@ TEST(Mat4VectorMultiplicationTests, RowVectorTimesIdentityMatrix_ReturnsOriginal
 TEST(Mat4VectorMultiplicationTests, RowVector_MixedType_PromotesType)
 {
     const flcn::Mat4 mat{ 1.0, 2.0, 3.0, 4.0 };
-    const flcn::Vec4I vec{ 2, 1, 3, 4 };
+    const flcn::Vec4i vec{ 2, 1, 3, 4 };
 
     [[maybe_unused]] const auto transformedVector = vec * mat;
     static_assert(std::is_same_v<decltype(transformedVector)::ValueType, double>);
@@ -514,7 +514,7 @@ TYPED_TEST(Mat4VectorMultiplicationTests, TimesEqualOperator_RowVector_ReturnsAT
 TEST(Mat4VectorMultiplicationTests, TimesEqualOperator_RowVector_IdentityMatrix_ReturnsOriginalRowVector)
 {
     const flcn::Mat4<float> iMatrix = flcn::Mat4<float>::identity();
-    flcn::Vec4F vec{ 2.0f, 1.0f, 3.0f, 12.0f };
+    flcn::Vec4f vec{ 2.0f, 1.0f, 3.0f, 12.0f };
 
     vec *= iMatrix;
 
@@ -525,7 +525,7 @@ TEST(Mat4VectorMultiplicationTests, TimesEqualOperator_RowVector_IdentityMatrix_
 TEST(Mat4VectorMultiplicationTests, TimesEqualOperator_MixedType_DoesNotPromoteType)
 {
     const flcn::Mat4<double> iMatrix = flcn::Mat4<double>::identity();
-    [[maybe_unused]] flcn::Vec4I vec{ 2, 1, 5, 4 };
+    [[maybe_unused]] flcn::Vec4i vec{ 2, 1, 5, 4 };
 
     (void) (vec *= iMatrix);
     static_assert(std::is_same_v<decltype(vec)::ValueType, int>);

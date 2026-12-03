@@ -41,7 +41,7 @@ namespace flcn
         /// @name Members
         /// @{
         using ValueType                        = T; ///< The numeric type of the vector components.
-        static constexpr std::size_t DIMENSION = 3; ///< The number of components of the vector.
+        static constexpr size_t DIMENSION = 3; ///< The number of components of the vector.
 
         /// @}
 
@@ -249,7 +249,7 @@ namespace flcn
          *
          * @return A reference to the vector component.
          */
-        constexpr T& operator[](std::size_t idx) noexcept;
+        constexpr T& operator[](size_t idx) noexcept;
 
 
         /**
@@ -260,7 +260,7 @@ namespace flcn
          *
          * @return A copy of the vector component.
          */
-        constexpr const T& operator[](std::size_t idx) const noexcept;
+        constexpr const T& operator[](size_t idx) const noexcept;
 
         /// @}
 
@@ -281,7 +281,7 @@ namespace flcn
          * @return A new vector containing the requested components or the component if @p Indices is 1.
          *         The dimension of the returned vector perfectly matches the number of indices provided.
          */
-        template <std::size_t... Indices>
+        template <size_t... Indices>
         [[nodiscard("Swizzling returns a new vector and does not mutate the original.")]]
         constexpr auto swizzle() const noexcept;
 
@@ -1701,6 +1701,7 @@ namespace flcn
         /// @}
 
     private:
+        /// @name Members
         std::array<T, DIMENSION> _data;
 
         /// simd::Vec3 is declared as friend to enable @ref toSimd to directly load on to the buffer
@@ -1744,10 +1745,9 @@ namespace flcn
     using Vec3i   = Vec3<int32_t>;  ///< Signed Int (32-bit) vector
     using Vec3u   = Vec3<uint32_t>; ///< Unsigned Int (32-bit) vector
     using Vec3f   = Vec3<float>;    ///< Single Precision Floating Point (32-bit) vector
-    using Vec3ll  = Vec3<int64_t>;  ///< Signed Long Long (64-bit) vector
+    using Vec3ll  = Vec3<int64_t>;  ///< Signed long-long (64-bit) vector
     using Vec3d   = Vec3<double>;   ///< Double Precision Floating Point (64-bit) vector
-    using Vec3ull = Vec3<uint64_t>; ///< Unsigned Long Long (64-bit) vector
-
+    using Vec3ull = Vec3<uint64_t>; ///< Unsigned long-long (64-bit) vector
 
     /// @}
 
