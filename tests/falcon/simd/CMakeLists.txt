@@ -1,6 +1,5 @@
 add_library(FalconSIMDTestSetup INTERFACE
         include/CommonSetup.h
-        include/DoxygenGroups.h
         include/SIMDTestSetup.h
         include/utils/FloatEquals.h
         include/utils/TypeUtils.h

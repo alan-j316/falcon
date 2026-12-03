@@ -30,7 +30,6 @@ add_library(${FALCON_SIMD_TARGET_NAME} INTERFACE
         utils/SimdTraits.h
 
         FalconSimd.h
-        DoxygenGroups.h
 )
 
 target_compile_features(${FALCON_SIMD_TARGET_NAME} INTERFACE cxx_std_20)
