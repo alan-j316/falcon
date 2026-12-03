@@ -8,7 +8,6 @@ add_library(${FALCON_CORE_TARGET_NAME} INTERFACE
         Conversions.h
         Conversions.tpp
         Preprocessors.h
-        DoxygenGroups.h
         Bitwise.h
         Math.h
         Math.tpp

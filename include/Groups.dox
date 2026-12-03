@@ -22,7 +22,6 @@
  * @brief High-level vectors, points, matrices, quaternions, and geometric utilities.
  * @{
  *   @defgroup Falcon_Math_Vectors                Vectors & Points
- *   @defgroup Falcon_Math_Vectors                Geometric Type Alias
  *   @defgroup Falcon_Math_Matrices               Matrices & Transforms
  *   @defgroup Falcon_Math_Quaternions            Quaternions
  *   @defgroup Falcon_Math_Functions              Free-Function Math Utilities

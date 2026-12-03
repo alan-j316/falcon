@@ -182,6 +182,7 @@ namespace flcn
     }
 
 
+
     /***************************************
      *          STORAGE ACCESSORS          *
      ***************************************/
@@ -197,16 +198,6 @@ namespace flcn
 
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr const T* Vec2<T>::ptr(const Vec2& vec) noexcept
-    { return vec.ptr(); }
-
-
-    template <Arithmetic T>
-    FALCON_INLINE constexpr T* Vec2<T>::ptr(Vec2& vec) noexcept
-    { return vec.ptr(); }
-
-
-    template <Arithmetic T>
     FALCON_INLINE constexpr T* Vec2<T>::operator*() noexcept
     { return ptr(); }
 
@@ -214,6 +205,7 @@ namespace flcn
     template <Arithmetic T>
     FALCON_INLINE constexpr const T* Vec2<T>::operator*() const noexcept
     { return ptr(); }
+
 
 
     /***************************************

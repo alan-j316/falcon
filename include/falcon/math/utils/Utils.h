@@ -16,6 +16,7 @@
 #include "GeometricProducts.h"
 #include "Interpolation.h"
 #include "Magnitude.h"
+#include "Memory.h"
 #include "Normalization.h"
 #include "Projection.h"
 #include "Swizzle.h"

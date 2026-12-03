@@ -1807,14 +1807,14 @@ namespace flcn::simd
     /// @addtogroup Falcon_Template_Alias
     /// @{
 
-    using Vec3b   = Vec3<int8_t>;   ///< Signed Byte (8-bit) vector
-    using Vec3ub  = Vec3<uint8_t>;  ///< Unsigned Byte (8-bit) vector
-    using Vec3i   = Vec3<int32_t>;  ///< Signed Int (32-bit) vector
-    using Vec3u   = Vec3<uint32_t>; ///< Unsigned Int (32-bit) vector
-    using Vec3f   = Vec3<float>;    ///< Single Precision Floating Point (32-bit) vector
-    using Vec3ll  = Vec3<int64_t>;  ///< Signed long-long (64-bit) vector
-    using Vec3d   = Vec3<double>;   ///< Double Precision Floating Point (64-bit) vector
-    using Vec3ull = Vec3<uint64_t>; ///< Unsigned long-long (64-bit) vector
+    using Vec3b   = Vec3<int8_t>;   ///< Signed Byte (8-bit) 3D(Simd) vector
+    using Vec3ub  = Vec3<uint8_t>;  ///< Unsigned Byte (8-bit) 3D(Simd) vector
+    using Vec3i   = Vec3<int32_t>;  ///< Signed Int (32-bit) 3D(Simd) vector
+    using Vec3u   = Vec3<uint32_t>; ///< Unsigned Int (32-bit) 3D(Simd) vector
+    using Vec3f   = Vec3<float>;    ///< Single Precision Floating Point (32-bit) 3D(Simd) vector
+    using Vec3ll  = Vec3<int64_t>;  ///< Signed long-long (64-bit) 3D(Simd) vector
+    using Vec3d   = Vec3<double>;   ///< Double Precision Floating Point (64-bit) 3D(Simd) vector
+    using Vec3ull = Vec3<uint64_t>; ///< Unsigned long-long (64-bit) 3D(Simd) vector
 
     /// @}
 

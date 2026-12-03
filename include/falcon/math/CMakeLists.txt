@@ -58,6 +58,8 @@ add_library(${FALCON_MATH_TARGET_NAME} INTERFACE
         utils/GeometricProducts.tpp
         utils/Magnitude.h
         utils/Magnitude.tpp
+        utils/Memory.h
+        utils/Memory.tpp
         utils/SafeDiv.h
         utils/SafeDiv.tpp
         utils/Swizzle.h

@@ -303,6 +303,8 @@ namespace flcn::simd
          * @warning @p pBuffer must be aligned to 16-byte boundary.
          *          If you want to store unaligned memory use @ref storeUnaligned.
          *
+         * @param[out] pBuffer The buffer to store the vector's data elements to.
+         *
          * @code
          * // DO
          * auto cvec2 = vec2.toVec2();
@@ -315,43 +317,8 @@ namespace flcn::simd
          * // DON'T
          * auto ptr = *(vec2.toVec2());
          * @endcode
-         *
-         * @relatedalso store(Vec2<T>, T*)
-         * @relatedalso storeUnaligned(T*)
-         * @relatedalso storeUnaligned(Vec2<T>, T*)
          */
         constexpr void store(T* pBuffer) const noexcept;
-
-
-        /**
-         * @brief Store the values of @p vec to @p pBuffer.
-         * @note  Since we cannot return a pointer to a buffer, due to lifetime limitation
-         *        of pointer allocated on the callstack of @ref store,
-         *        use either @ref store or storeUnaligned.
-         *        Alternatively, convert to a Vec2 using @ref toVec2 and then use *cvec or cvec.ptr().
-         *        *But you shouldn't make the Vec2 instance a temporary.*
-         * @note The buffer must be of an adequate size to store the contents.
-         * @warning @p pBuffer must be aligned to 16-byte boundary.
-         *          If you want to store unaligned memory use @ref storeUnaligned.
-         *
-         * @code
-         * // DO
-         * auto cvec2 = vec2.toVec2();
-         * auto ptr = *cvec2();
-         *
-         * // OR
-         * alignas(16) float data[2];
-         * vec2.store(data);
-         *
-         * // DON'T
-         * auto ptr = *(vec2.toVec2());
-         * @endcode
-         *
-         * @relatedalso store(T*)
-         * @relatedalso storeUnaligned(T*)
-         * @relatedalso storeUnaligned(Vec2<T>, T*)
-         */
-        static constexpr void store(const Vec2& vec, T* pBuffer) noexcept;
 
 
         /**
@@ -364,6 +331,8 @@ namespace flcn::simd
          * @note The buffer must be of an adequate size to store the contents.
          * @note No memory alignment necessary.
          *
+         * @param[out] pBuffer The buffer to store the vector's data elements to.
+         *
          * @code
          * // DO
          * auto cvec2 = vec2.toVec2();
@@ -376,42 +345,8 @@ namespace flcn::simd
          * // DON'T
          * auto ptr = *(vec2.toVec2());
          * @endcode
-         *
-         * @relatedalso store(T*)
-         * @relatedalso store(Vec2<T>, T*)
-         * @relatedalso storeUnaligned(Vec2<T>, T*)
          */
         constexpr void storeUnaligned(T* pBuffer) const noexcept;
-
-
-        /**
-         * @brief Store the values of @p vec to @p pBuffer.
-         * @note  Since we cannot return a pointer to a buffer, due to lifetime limitation
-         *        of pointer allocated on the callstack of @ref storeUnaligned,
-         *        use either @ref store or storeUnaligned.
-         *        Alternatively, convert to a Vec2 using @ref toVec2 and then use *cvec or cvec.ptr().
-         *        *But you shouldn't make the Vec2 instance a temporary.*
-         * @note The buffer must be of an adequate size to store the contents.
-         * @note No memory alignment necessary.
-         *
-         * @code
-         * // DO
-         * auto cvec2 = vec2.toVec2();
-         * auto ptr = *cvec2();
-         *
-         * // OR
-         * float data[2];
-         * vec2.storeUnaligned(data);
-         *
-         * // DON'T
-         * auto ptr = *(vec2.toVec2());
-         * @endcode
-         *
-         * @relatedalso store(T*)
-         * @relatedalso store(Vec2<T>, T*)
-         * @relatedalso storeUnaligned(T*)
-         */
-        static constexpr void storeUnaligned(const Vec2& vec, T* pBuffer) noexcept;
 
         /// @}
 

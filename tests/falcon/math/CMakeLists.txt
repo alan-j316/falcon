@@ -10,6 +10,7 @@ add_library(FalconMathTestSetup INTERFACE
         include/BoundsTestFixture.h
         include/GeometricProductTestFixture.h
         include/MagnitudeTestFixture.h
+        include/MemoryTestFixture.h
         include/DistanceTestFixture.h
         include/ExtraTestFixture.h
         include/SwizzleTestFixture.h

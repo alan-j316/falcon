@@ -250,12 +250,6 @@ namespace flcn
         /// @brief Get the internal storage of the vector as a pointer (non-const).
         [[nodiscard]] constexpr T* ptr() noexcept;
 
-        /// @brief Get the internal storage of @p vec as a pointer.
-        [[nodiscard]] static constexpr const T* ptr(const Vec2& vec) noexcept;
-
-        /// @brief Get the internal storage of @p vec as a pointer.
-        [[nodiscard]] static constexpr T* ptr(Vec2& vec) noexcept;
-
         /// @brief Get the internal storage of @p vec as a pointer (non-const).
         [[nodiscard]] constexpr T* operator*() noexcept;
 

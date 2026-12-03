@@ -6,6 +6,7 @@ add_executable(
         NormalizationTests.cpp
         GeometricProductTests.cpp
         MagnitudeTests.cpp
+        MemoryTests.cpp
         ExtraTests.cpp
         SwizzleTests.cpp
 

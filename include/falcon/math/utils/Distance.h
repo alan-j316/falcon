@@ -10,8 +10,11 @@
  */
 
 
-#include "falcon/math/Mat"
-#include "falcon/math/Vec"
+#include "falcon/math/vectors/Vec2.h"
+#include "falcon/math/vectors/Vec3.h"
+#include "falcon/math/vectors/Vec4.h"
+#include "falcon/math/vectors/simd/Vec2.h"
+#include "falcon/math/vectors/simd/Vec3.h"
 
 
 /**

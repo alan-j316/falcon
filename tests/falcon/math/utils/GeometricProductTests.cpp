@@ -16,6 +16,9 @@
 
 #include "VecUtilsSetup.h"
 #include "utils/MatrixUtils.h"
+#include <falcon/math/matrices/Mat2.h>
+#include <falcon/math/matrices/Mat3.h>
+#include <falcon/math/matrices/Mat4.h>
 
 #include "GeometricProductTestFixture.h"
 
@@ -189,7 +192,6 @@ TYPED_TEST(Vec3DotProductTests, StaticWrapper_Dot_NonOrthogonalVectorsReturnNonZ
 TYPED_TEST(Vec3CrossProductTests, StaticWrapper_Cross_TwoNonParallelVectorsReturnsNewProduct)
 {
     const flcn::Vec3 crossProduct = flcn::cross(this->_vecA, this->_vecB);
-
     EXPECT_VEC_EQ(this->_expectedCrossProduct, crossProduct);
 }
 
