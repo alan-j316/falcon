@@ -194,18 +194,18 @@ INSTANTIATE_TEST_SUITE_P(Vec4MixTests, Vec4MixParameterizedTests,
 
 struct SimdVec2MixParams
 {
-    flcn::simd::Vec2F a;
-    flcn::simd::Vec2F b;
+    flcn::simd::Vec2f a;
+    flcn::simd::Vec2f b;
     float factor;
-    flcn::simd::Vec2F expected;
+    flcn::simd::Vec2f expected;
 };
 
 struct SimdVec3MixParams
 {
-    flcn::simd::Vec3F a;
-    flcn::simd::Vec3F b;
+    flcn::simd::Vec3f a;
+    flcn::simd::Vec3f b;
     float factor;
-    flcn::simd::Vec3F expected;
+    flcn::simd::Vec3f expected;
 };
 
 

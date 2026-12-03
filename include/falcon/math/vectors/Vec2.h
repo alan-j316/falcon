@@ -1036,7 +1036,6 @@ namespace flcn
          *       This operation treats both vectors as position vectors (coordinates in affine space).
          *
          * @tparam U Numeric type of the RHS vector.
-         *
          * @param[in] rhs The target position vector.
          *
          * @return The Euclidean distance promoted as the promoted floating-point type.
@@ -1054,7 +1053,6 @@ namespace flcn
          *       This operation treats both vectors as position vectors (coordinates in affine space).
          *
          * @tparam U Numeric type of the RHS vector.
-         *
          * @param[in] rhs The target position vector.
          *
          * @return The squared Euclidean distance.
@@ -1609,7 +1607,7 @@ namespace flcn
     /// |                            NON-MEMBER FUNCTIONS                                       |
     /// +---------------------------------------------------------------------------------------+
 
-    /// @name Arithmetic Operations
+    /// @addtogroup Falcon_Non_Member_Algebra
     /// @{
 
     /**
@@ -1632,22 +1630,23 @@ namespace flcn
 
 
 
-    /// @name Aliases
+    /// @addtogroup Falcon_Template_Alias
+    /// @{
 
-    using Vec2b   = Vec2<int8_t>;   ///< Signed Byte (8-bit) vector
-    using Vec2ub  = Vec2<uint8_t>;  ///< Unsigned Byte (8-bit) vector
-    using Vec2i   = Vec2<int32_t>;  ///< Signed Int (32-bit) vector
-    using Vec2u   = Vec2<uint32_t>; ///< Unsigned Int (32-bit) vector
-    using Vec2f   = Vec2<float>;    ///< Single Precision Floating Point (32-bit) vector
-    using Vec2ll  = Vec2<int64_t>;  ///< Signed long-long (64-bit) vector
-    using Vec2d   = Vec2<double>;   ///< Double Precision Floating Point (64-bit) vector
-    using Vec2ull = Vec2<uint64_t>; ///< Unsigned long-long (64-bit) vector
+    using Vec2b   = Vec2<int8_t>;   ///< Signed Byte (8-bit) 2D vector
+    using Vec2ub  = Vec2<uint8_t>;  ///< Unsigned Byte (8-bit) 2D vector
+    using Vec2i   = Vec2<int32_t>;  ///< Signed Int (32-bit) 2D vector
+    using Vec2u   = Vec2<uint32_t>; ///< Unsigned Int (32-bit) 2D vector
+    using Vec2f   = Vec2<float>;    ///< Single Precision Floating Point (32-bit) 2D vector
+    using Vec2ll  = Vec2<int64_t>;  ///< Signed long-long (64-bit) 2D vector
+    using Vec2d   = Vec2<double>;   ///< Double Precision Floating Point (64-bit) 2D vector
+    using Vec2ull = Vec2<uint64_t>; ///< Unsigned long-long (64-bit) 2D vector
 
     /// @}
 
 
 
-    /// @addtogroup Template_Deduction_Guides
+    /// @addtogroup Falcon_Template_Deduction_Guides
     /// @{
 
     /// @brief Template deduction guide for Vec2(T, T).

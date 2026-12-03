@@ -23,46 +23,46 @@
 /** @test Verify that flcn::simd::Vec2[] are alias wrappers for integral and floating-point 2D vector. */
 namespace
 {
-    /** @test Verify @ref flcn::simd::Vec2B has `int8_t` ValueType. */
-    static_assert(std::is_same_v<flcn::simd::Vec2B::ValueType, int8_t> && "Vec2B must contain int8_t elements");
-    static_assert(std::is_same_v<flcn::simd::Vec2B, flcn::simd::Vec2<int8_t>> && "Vec2B must be an alias of Vec2<int8_t>");
+    /** @test Verify @ref flcn::simd::Vec2b has `int8_t` ValueType. */
+    static_assert(std::is_same_v<flcn::simd::Vec2b::ValueType, int8_t> && "Vec2b must contain int8_t elements");
+    static_assert(std::is_same_v<flcn::simd::Vec2b, flcn::simd::Vec2<int8_t>> && "Vec2b must be an alias of Vec2<int8_t>");
 
 
-    /** @test Verify @ref flcn::simd::Vec2UB has `uint8_t` ValueType. */
-    static_assert(std::is_same_v<flcn::simd::Vec2UB::ValueType, uint8_t> && "Vec2UB must contain uint8_t elements");
-    static_assert(std::is_same_v<flcn::simd::Vec2UB, flcn::simd::Vec2<uint8_t>> && "Vec2UB must be an alias of Vec2<uint8_t>");
+    /** @test Verify @ref flcn::simd::Vec2ub has `uint8_t` ValueType. */
+    static_assert(std::is_same_v<flcn::simd::Vec2ub::ValueType, uint8_t> && "Vec2ub must contain uint8_t elements");
+    static_assert(std::is_same_v<flcn::simd::Vec2ub, flcn::simd::Vec2<uint8_t>> && "Vec2ub must be an alias of Vec2<uint8_t>");
 
 
     /** @test Verify @ref flcn::simd::Vec2I has `int32_t` ValueType. */
-    static_assert(std::is_same_v<flcn::simd::Vec2I::ValueType, int32_t> && "Vec2I must contain int32_t elements");
-    static_assert(std::is_same_v<flcn::simd::Vec2I, flcn::simd::Vec2<int32_t>> && "Vec2I must be an alias of Vec2<int32_t>");
+    static_assert(std::is_same_v<flcn::simd::Vec2i::ValueType, int32_t> && "Vec2I must contain int32_t elements");
+    static_assert(std::is_same_v<flcn::simd::Vec2i, flcn::simd::Vec2<int32_t>> && "Vec2I must be an alias of Vec2<int32_t>");
 
 
-    /** @test Verify @ref flcn::simd::Vec2U has `uint32_t` ValueType. */
-    static_assert(std::is_same_v<flcn::simd::Vec2U::ValueType, uint32_t> && "Vec2U must contain uint32_t elements");
-    static_assert(std::is_same_v<flcn::simd::Vec2U, flcn::simd::Vec2<uint32_t>> && "Vec2U must be an alias of Vec2<uint32_t>");
+    /** @test Verify @ref flcn::simd::Vec2u has `uint32_t` ValueType. */
+    static_assert(std::is_same_v<flcn::simd::Vec2u::ValueType, uint32_t> && "Vec2u must contain uint32_t elements");
+    static_assert(std::is_same_v<flcn::simd::Vec2u, flcn::simd::Vec2<uint32_t>> && "Vec2u must be an alias of Vec2<uint32_t>");
 
 
-    /** @test Verify @ref flcn::simd::Vec2F has `float` ValueType. */
-    static_assert(std::is_same_v<flcn::simd::Vec2F::ValueType, float> &&
-                  "Vec2F must contain single precision floating point elements");
-    static_assert(std::is_same_v<flcn::simd::Vec2F, flcn::simd::Vec2<float>> && "Vec2F must be an alias of Vec2<float>");
+    /** @test Verify @ref flcn::simd::Vec2f has `float` ValueType. */
+    static_assert(std::is_same_v<flcn::simd::Vec2f::ValueType, float> &&
+                  "Vec2f must contain single precision floating point elements");
+    static_assert(std::is_same_v<flcn::simd::Vec2f, flcn::simd::Vec2<float>> && "Vec2f must be an alias of Vec2<float>");
 
 
-    /** @test Verify @ref flcn::simd::Vec2LL has `int64t` ValueType. */
-    static_assert(std::is_same_v<flcn::simd::Vec2LL::ValueType, int64_t> && "Vec2LL must contain int64_t elements");
-    static_assert(std::is_same_v<flcn::simd::Vec2LL, flcn::simd::Vec2<int64_t>> && "Vec2LL must be an alias of Vec2<int64_t>");
+    /** @test Verify @ref flcn::simd::Vec2ll has `int64t` ValueType. */
+    static_assert(std::is_same_v<flcn::simd::Vec2ll::ValueType, int64_t> && "Vec2ll must contain int64_t elements");
+    static_assert(std::is_same_v<flcn::simd::Vec2ll, flcn::simd::Vec2<int64_t>> && "Vec2ll must be an alias of Vec2<int64_t>");
 
 
-    /** @test Verify @ref flcn::simd::Vec2D has `double` ValueType. */
-    static_assert(std::is_same_v<flcn::simd::Vec2D::ValueType, double> &&
-                  "Vec2D must contain double precision floating point elements");
-    static_assert(std::is_same_v<flcn::simd::Vec2D, flcn::simd::Vec2<double>> && "Vec2D must be an alias of Vec2<double>");
+    /** @test Verify @ref flcn::simd::Vec2d has `double` ValueType. */
+    static_assert(std::is_same_v<flcn::simd::Vec2d::ValueType, double> &&
+                  "Vec2d must contain double precision floating point elements");
+    static_assert(std::is_same_v<flcn::simd::Vec2d, flcn::simd::Vec2<double>> && "Vec2d must be an alias of Vec2<double>");
 
 
-    /** @test Verify @ref flcn::simd::Vec2ULL has `uint64_t` ValueType. */
-    static_assert(std::is_same_v<flcn::simd::Vec2ULL::ValueType, uint64_t> && "Vec2ULL must contain uint64_t elements");
-    static_assert(std::is_same_v<flcn::simd::Vec2ULL, flcn::simd::Vec2<uint64_t>> && "Vec2ULL must be an alias of Vec2<uint64_t>");
+    /** @test Verify @ref flcn::simd::Vec2ull has `uint64_t` ValueType. */
+    static_assert(std::is_same_v<flcn::simd::Vec2ull::ValueType, uint64_t> && "Vec2ull must contain uint64_t elements");
+    static_assert(std::is_same_v<flcn::simd::Vec2ull, flcn::simd::Vec2<uint64_t>> && "Vec2ull must be an alias of Vec2<uint64_t>");
 } // namespace
 
 /** @} */

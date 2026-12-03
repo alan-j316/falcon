@@ -57,6 +57,7 @@ namespace flcn::simd
     } // namespace internal
 
 
+    /// @ingroup Falcon_Math_Vectors
     template <Arithmetic T>
     struct alignas(sizeof(T) > 4 ? 32 : 16) Vec3
     {
@@ -68,36 +69,31 @@ namespace flcn::simd
 
 
     public:
-        /**
-         * @addtogroup Falcon_Vec3_Members
-         * @{
-         */
-        using ValueType = T; ///< The numeric type of the vector components.
-
+        /// @name Members
+        /// @{
+        using ValueType                   = T; ///< The numeric type of the vector components.
         static constexpr size_t DIMENSION = 3; ///< The number of components of the vector.
 
-        /** @} */
+        /// @}
 
 
-        /**
-         * @addtogroup Falcon_Vec3_Init
-         * @{
-         */
+        /// @name Constructors
+        /// @{
 
         /**
          * @brief Initialize an uninitialized @ref Vec3 instance.
+         * @note Use value-initialization (`{}`) or the static helper
+         *       @ref flcn::simd::Vec3<T>::ZERO() to guarantee a zeroed vector.
          *
          * @warning The components are left uninitialized (containing garbage data)
          *          to maximize SIMD optimization and maintain triviality.
          *
-         * @note Use value-initialization (`{}`) or the static helper
-         *       @ref flcn::simd::Vec3<T>::ZERO() to guarantee a zeroed vector.
          */
         Vec3() = default;
 
+
         /**
          * @brief Initialize @ref Vec3 with a single value broadcast across its components.
-         *
          * @param[in] val The value to use broadcast across all vector components.
          */
         [[nodiscard]] explicit constexpr Vec3(T val) noexcept;
@@ -142,19 +138,17 @@ namespace flcn::simd
          * @brief Initialize @ref Vec3 from another @ref Vec3 of a different type.
          *
          * @tparam U Numeric type of the source vector.
-         *
          * @param[in] other The source vector to be converted.
          */
         template <Arithmetic U>
         [[nodiscard]] explicit constexpr Vec3(const Vec3<U>& other) noexcept;
 
-        /** @} */
+        /// @}
 
 
-        /**
-         * @addtogroup Falcon_Vec3_Access
-         * @{
-         */
+
+        /// @name Accessors
+        /// @{
 
         /**
          * @brief Access the element at the first location.
@@ -286,7 +280,6 @@ namespace flcn::simd
         /**
          * @brief Access the element at the specified location.
          *        Provide read-write access to the element.
-         *
          * @note Performs bounds checking in **DEBUG MODE**.
          *
          * @param[in] idx The index of the vector component.
@@ -298,7 +291,6 @@ namespace flcn::simd
 
         /**
          * @brief Access the element at the specified location.
-         *
          * @note Performs bounds checking in **DEBUG MODE**.
          *
          * @param[in] idx The index of the vector component.
@@ -322,24 +314,22 @@ namespace flcn::simd
         template <size_t Index>
         constexpr void set(T value) noexcept;
 
-        /** @} */
+        /// @}
 
 
-        /**
-         * @addtogroup Falcon_Vec3_Swizzle
-         * @{
-         */
+
+        /// @name Swizzling
+        /// @{
 
         /**
          * @brief Construct a new vector by rearranging, duplicating, or isolating components of this vector.
-         *
          * @note Bounds checking for the provided indices is strictly enforced at compile-time.
          *       Providing an out-of-bounds index will result in a compilation error, guaranteeing zero runtime
          *       overhead.
          *
          * @tparam Indices The component indices used to construct the new vector.
-         *                 See @ref flcn::axis, @ref flcn::colors, and @ref flcn::stp for available swizzle
-         aliases.
+         *                 See @ref flcn::axis, @ref flcn::colors, and @ref flcn::stp
+         *                 for available swizzle aliases.
          *
          * @return A new vector containing the requested components or the component if @p Indices is 1.
          *         The dimension of the returned vector perfectly matches the number of indices provided.
@@ -348,14 +338,12 @@ namespace flcn::simd
         [[nodiscard("Swizzling returns a new vector and does not mutate the original.")]]
         constexpr auto swizzle() const noexcept;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Vec3_Ptr
-         * @{
-         */
+        /// @name Memory
+        /// @{
         // TODO: Update docs
         /**
          * @brief Store the values of this vector to @p pBuffer.
@@ -365,7 +353,6 @@ namespace flcn::simd
          *        Alternatively, convert to a Vec3 using @ref toVec3 and then use *cvec or cvec.ptr().
          *        *But you shouldn't make the Vec3 instance a temporary.*
          * @note The buffer must be of an adequate size to store the contents.
-         *
          * @warning @p pBuffer must be aligned to 16-byte boundary.
          *          If you want to store unaligned memory use @ref storeUnaligned.
          * @warning @p pBuffer must be a pointer to a data-structure that is 4 elements wide(e.g: float[4]).
@@ -398,7 +385,6 @@ namespace flcn::simd
          *        Alternatively, convert to a Vec3 using @ref toVec3 and then use *cvec or cvec.ptr().
          *        *But you shouldn't make the Vec3 instance a temporary.*
          * @note The buffer must be of an adequate size to store the contents.
-         *
          * @warning @p pBuffer must be aligned to 16-byte boundary.
          *          If you want to store unaligned memory use @ref storeUnaligned.
          * @warning @p pBuffer must be a pointer to a data-structure that is 4 elements wide(e.g: float[4]).
@@ -431,7 +417,6 @@ namespace flcn::simd
          *        Alternatively, convert to a Vec3 using @ref toVec3 and then use *cvec or cvec.ptr().
          *        *But you shouldn't make the Vec3 instance a temporary.*
          * @note The buffer must be of an adequate size to store the contents.
-         *
          * @note No memory alignment necessary.
          * @warning @p pBuffer must be a pointer to a data-structure that is 4 elements wide(e.g: float[4]).
          *
@@ -463,7 +448,6 @@ namespace flcn::simd
          *        Alternatively, convert to a Vec3 using @ref toVec3 and then use *cvec or cvec.ptr().
          *        *But you shouldn't make the Vec3 instance a temporary.*
          * @note The buffer must be of an adequate size to store the contents.
-         *
          * @note No memory alignment necessary.
          * @warning @p pBuffer must be a pointer to a data-structure that is 4 elements wide(e.g: float[4]).
          *
@@ -486,18 +470,15 @@ namespace flcn::simd
          */
         static constexpr void storeUnaligned(const Vec3& vec, T* pBuffer) noexcept;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Vec3_Equality
-         * @{
-         */
+        /// @name Equality Operations
+        /// @{
 
         /**
          * @brief Compare all components of this vector with @p rhs vector for equality.
-         *
          * @note To obtain a component-wise boolean mask, use @ref eq.
          *
          * @param[in] rhs The vector to compare against.
@@ -509,7 +490,6 @@ namespace flcn::simd
 
         /**
          * @brief Compare all components of @p lhs vector with @p rhs vector for equality.
-         *
          * @note To obtain a component-wise boolean mask, use @ref eq.
          *
          * @param[in] lhs The vector to compare.
@@ -522,9 +502,7 @@ namespace flcn::simd
 
         /**
          * @brief Compare all components of this vector with @p rhs vector for inequality.
-         *
          * @note To obtain a component-wise boolean mask, use @ref neq.
-         *
          *
          * @param[in] rhs The vector to compare against.
          *
@@ -535,10 +513,7 @@ namespace flcn::simd
 
         /**
          * @brief Compare all components of @p lhs vector with @p rhs vector for inequality.
-         *
          * @note To obtain a component-wise boolean mask, use @ref neq.
-         *
-         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] lhs The vector to compare.
          * @param[in] rhs The vector to compare against.
@@ -550,10 +525,7 @@ namespace flcn::simd
 
         /**
          * @copybrief allEq(const Vec3&, double) const
-         *
          * @note To obtain a component-wise boolean mask, use @ref eq.
-         *
-         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The vector to compare against.
          *
@@ -564,7 +536,6 @@ namespace flcn::simd
 
         /**
          * @copybrief anyNeq(const Vec3&, double) const
-         *
          * @note To obtain a component-wise boolean mask, use @ref eq.
          *
          * @param[in] rhs The vector to compare against.
@@ -577,7 +548,6 @@ namespace flcn::simd
         /**
          * @brief Perform component-wise equality check between this vector and @p rhs vector.
          *        Compare each component pair and returns a boolean mask.
-         *
          * @note To obtain a single scalar result, use @ref allEq or @ref operator==.
          *
          * @param[in] rhs The vector to compare against.
@@ -594,8 +564,6 @@ namespace flcn::simd
          * @brief Perform component-wise equality check between @p lhs and @p rhs vector.
          *        Compare each component pair and returns a boolean mask.
          *
-         * @tparam U Numeric type of the RHS vector.
-         *
          * @param[in] lhs The vector to compare.
          * @param[in] rhs The vector to compare against.
          *
@@ -610,7 +578,6 @@ namespace flcn::simd
         /**
          * @brief Perform component-wise inequality check between this vector and @p rhs vector.
          *        Compare each component pair and returns a boolean mask.
-         *
          * @note To obtain a single scalar result, use @ref anyNeq or @ref operator!=.
          *
          * @param[in] rhs The vector to compare against.
@@ -637,7 +604,8 @@ namespace flcn::simd
          */
         [[nodiscard]] static constexpr Vec3<Mask_t<T>> neq(const Vec3& lhs, const Vec3& rhs) noexcept;
 
-        /** @} */
+        /// @}
+
 
         // TODO: Add near equals
         // TODO: Add tests create conversion.
@@ -645,19 +613,16 @@ namespace flcn::simd
         { return { static_cast<bool>(x()), static_cast<bool>(y()), static_cast<bool>(z()) }; }
 
 
-        /**
-         * @addtogroup Falcon_Vec2_Comparison
-         * @{
-         */
+        /// @name Comparisons Operations
+        /// @{
 
         /**
          * @brief Perform component-wise greater-than comparison between this vector and @p rhs vector.
          *        Compare each component pair and returns a boolean mask.
-         *
-         * @param[in] rhs The vector to compare against.
-         *
          * @note Use @ref toBool to convert mask vector to a boolean vector.
          * @note For direct comparisons use @ref flcn::TrueMask<T> or flcn::FalseMask<T>.
+         *
+         * @param[in] rhs The vector to compare against.
          *
          * @return A @ref Mask_t(unsigned integral) Vec3 with `true` represented by 111...111 and `false` by 000...000.
          */
@@ -668,12 +633,11 @@ namespace flcn::simd
         /**
          * @brief Perform component-wise greater-than comparison between @p lhs vector and @p rhs vector.
          *        Compare each component pair and returns a boolean mask.
+         * @note Use @ref toBool to convert mask vector to a boolean vector.
+         * @note For direct comparisons use @ref flcn::TrueMask<T> or flcn::FalseMask<T>.
          *
          * @param[in]  lhs The vector to compare.
          * @param[in]  rhs The vector to compare against.
-         *
-         * @note Use @ref toBool to convert mask vector to a boolean vector.
-         * @note For direct comparisons use @ref flcn::TrueMask<T> or flcn::FalseMask<T>.
          *
          * @return A @ref Mask_t(unsigned integral) Vec3 with `true` represented by 111...111 and `false` by 000...000.
          */
@@ -684,11 +648,10 @@ namespace flcn::simd
         /**
          * @brief Perform component-wise greater-than-or-equal comparison between this vector and @p rhs
          *        vector. Compare each component pair and returns a boolean mask.
-         *
-         * @param[in] rhs The vector to compare against.
-         *
          * @note Use @ref toBool to convert mask vector to a boolean vector.
          * @note For direct comparisons use @ref flcn::TrueMask<T> or flcn::FalseMask<T>.
+         *
+         * @param[in] rhs The vector to compare against.
          *
          * @return A @ref Mask_t(unsigned integral) Vec3 with `true` represented by 111...111 and `false` by 000...000.
          */
@@ -699,12 +662,11 @@ namespace flcn::simd
         /**
          * @brief Perform component-wise greater-than-or-equal comparison between @p lhs vector and @p rhs
          *        vector. Compare each component pair and returns a boolean mask.
+         * @note Use @ref toBool to convert mask vector to a boolean vector.
+         * @note For direct comparisons use @ref flcn::TrueMask<T> or flcn::FalseMask<T>.
          *
          * @param[in]  lhs The vector to compare.
          * @param[in]  rhs The vector to compare against.
-         *
-         * @note Use @ref toBool to convert mask vector to a boolean vector.
-         * @note For direct comparisons use @ref flcn::TrueMask<T> or flcn::FalseMask<T>.
          *
          * @return A @ref Mask_t(unsigned integral) Vec3 with `true` represented by 111...111 and `false` by 000...000.
          */
@@ -715,15 +677,13 @@ namespace flcn::simd
         /**
          * @brief Perform component-wise less-than comparison between this vector and @p rhs vector.
          *        Compare each component pair and returns a boolean mask.
-         *
          * @note On MSVC, constexpr comparisons involving NaN may return incorrect results due to
          *       compiler-level constant folding bugs.
          *       Runtime execution remains IEEE 754 compliant under /fp:strict.
-         *
-         * @param[in] rhs The vector to compare against.
-         *
          * @note Use @ref toBool to convert mask vector to a boolean vector.
          * @note For direct comparisons use @ref flcn::TrueMask<T> or flcn::FalseMask<T>.
+         *
+         * @param[in] rhs The vector to compare against.
          *
          * @return A @ref Mask_t(unsigned integral) Vec3 with `true` represented by 111...111 and `false` by 000...000.
          */
@@ -734,16 +694,14 @@ namespace flcn::simd
         /**
          * @brief Perform component-wise less-than comparison between @p lhs vector and @p rhs vector.
          *        Compare each component pair and returns a boolean mask.
-         *
          * @note On MSVC, constexpr comparisons involving NaN may return incorrect results due to
          *       compiler-level constant folding bugs.
          *       Runtime execution remains IEEE 754 compliant under /fp:strict.
+         * @note Use @ref toBool to convert mask vector to a boolean vector.
+         * @note For direct comparisons use @ref flcn::TrueMask<T> or flcn::FalseMask<T>.
          *
          * @param[in]  lhs The vector to compare.
          * @param[in]  rhs The vector to compare against.
-         *
-         * @note Use @ref toBool to convert mask vector to a boolean vector.
-         * @note For direct comparisons use @ref flcn::TrueMask<T> or flcn::FalseMask<T>.
          *
          * @return A @ref Mask_t(unsigned integral) Vec3 with `true` represented by 111...111 and `false` by 000...000.
          */
@@ -754,15 +712,13 @@ namespace flcn::simd
         /**
          * @brief Perform component-wise less-than-or-equal comparison between this vector and @p rhs vector.
          *        Compares each component pair and returns a boolean mask.
-         *
+         * @note Use @ref toBool to convert mask vector to a boolean vector.
+         * @note For direct comparisons use @ref flcn::TrueMask<T> or flcn::FalseMask<T>.
          * @note On MSVC, constexpr comparisons involving NaN may return incorrect results due to
          *       compiler-level constant folding bugs.
          *       Runtime execution remains IEEE 754 compliant under /fp:strict.
          *
          * @param[in] rhs The vector to compare against.
-         *
-         * @note Use @ref toBool to convert mask vector to a boolean vector.
-         * @note For direct comparisons use @ref flcn::TrueMask<T> or flcn::FalseMask<T>.
          *
          * @return A @ref Mask_t(unsigned integral) Vec3 with `true` represented by 111...111 and `false` by 000...000.
          */
@@ -773,16 +729,15 @@ namespace flcn::simd
         /**
          * @brief Perform component-wise less-than-or-equal comparison between @p lhs vector and @p rhs
          *        vector. Compares each component pair and returns a boolean mask.
+         * @note Use @ref toBool to convert mask vector to a boolean vector.
+         * @note For direct comparisons use @ref flcn::TrueMask<T> or flcn::FalseMask<T>.
          *
          * @note On MSVC, constexpr comparisons involving NaN may return incorrect results due to
          *       compiler-level constant folding bugs.
          *       Runtime execution remains IEEE 754 compliant under /fp:strict.
          *
-         * @param[in]  lhs The vector to compare.
-         * @param[in]  rhs The vector to compare against.
-         *
-         * @note Use @ref toBool to convert mask vector to a boolean vector.
-         * @note For direct comparisons use @ref flcn::TrueMask<T> or flcn::FalseMask<T>.
+         * @param[in] lhs The vector to compare.
+         * @param[in] rhs The vector to compare against.
          *
          * @return A @ref Mask_t(unsigned integral) Vec3 with `true` represented by 111...111 and `false` by 000...000.
          */
@@ -820,19 +775,17 @@ namespace flcn::simd
             requires StrictArithmetic<T>;
 #endif
 
-        /** @} */
+        /// @}
+
+
+
+        /// @name Bitwise Operations
+        /// @{
 
         // TODO: add bitwise to all operators
-        //
-        //         /**
-        //          * @addtogroup Falcon_Vec3_Bitwise
-        //          * @{
-        //          */
-        //
         //         /**
         //          * @brief Perform component-wise logical AND between this vector and @p rhs vector.
         //          *        Compute the conjunction between each component pair.
-        //          *
         //          * @note Only available for @ref bVec3 and vectors with `bool` ValueType.
         //          *
         //          * @param[in] rhs The vector to combine with.
@@ -846,7 +799,6 @@ namespace flcn::simd
         //         /**
         //          * @brief Perform an in-place component-wise logical AND between this vector and @p rhs vector.
         //          *        Compute the conjunction between each component pair in-place and update the calling vector.
-        //          *
         //          * @note Only available for @ref bVec3 and vectors with `bool` ValueType.
         //          *
         //          * @param[in] rhs The vector to combine with.
@@ -860,7 +812,6 @@ namespace flcn::simd
         //         /**
         //          * @brief Perform component-wise logical OR between this vector and @p rhs vector.
         //          *        Compute the disjunction between each component pair.
-        //          *
         //          * @note Only available for @ref bVec3 and vectors with `bool` ValueType.
         //          *
         //          * @param[in] rhs The vector to combine with.
@@ -874,7 +825,6 @@ namespace flcn::simd
         //         /**
         //          * @brief Perform an in-place component-wise logical OR between this vector and @p rhs vector.
         //          *        Compute the disjunction between each component pair in-place and update the calling vector.
-        //          *
         //          * @note Only available for @ref bVec3 and vectors with `bool` ValueType.
         //          *
         //          * @param[in] rhs The vector to combine with.
@@ -888,7 +838,6 @@ namespace flcn::simd
         //         /**
         //          * @brief Apply a component-wise logical NOT on this vector.
         //          *        Invert each boolean component and returns a new @ref Vec3<bool>.
-        //          *
         //          * @note Only available for @ref bVec3 and vectors with `bool` ValueType.
         //          *
         //          * @return A @ref Vec3<bool> with inverted values.
@@ -896,16 +845,14 @@ namespace flcn::simd
         //         [[nodiscard]] constexpr Vec3 operator!() const noexcept
         //             requires std::is_same_v<T, bool>;
         //
-        //         /** @} */
+        /// @}
 
-        /**
-         * @addtogroup Falcon_Vec3_Arithmetic
-         * @{
-         */
 
+
+        /// @name Arithmetic Operations
+        /// @{
         /**
          * @brief Compute the component-wise sum of this vector with @p rhs vector and return a new vector.
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          * @note Both operands must be of the same numeric type.
          *
@@ -919,9 +866,8 @@ namespace flcn::simd
 
         /**
          * @brief Compute the component-wise sum of this vector with @p rhs vector in-place.
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
-         *@note Both operands must be of the same numeric type.
+         * @note Both operands must be of the same numeric type.
          *
          * @param[in] rhs The vector to add.
          *
@@ -934,11 +880,8 @@ namespace flcn::simd
         /**
          * @brief Compute the component-wise difference between this vector and @p rhs vector and return a
          *        new vector.
-         *
          * @note Promotes the result to the wider type using @ref Vec3.
          * @note Both operands must be of the same numeric type.
-         *
-         * @tparam U Numeric type of the RHS vector.
          *
          * @param[in] rhs The vector to subtract.
          *
@@ -950,7 +893,6 @@ namespace flcn::simd
 
         /**
          * @brief Compute the component-wise difference between this vector and @p rhs vector in-place.
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          * @note Both operands must be of the same numeric type.
          *
@@ -964,7 +906,6 @@ namespace flcn::simd
 
         /**
          * @brief Negate each component of this vector and return a new @ref Vec3<T>.
-         *
          * @note Operation is restricted to numeric types via @ref SignedStrictArithmetic.
          *
          * @return A new @ref flcn::simd::Vec3 with negated components.
@@ -976,11 +917,9 @@ namespace flcn::simd
         /**
          * @brief Compute the component-wise product between this vector and @p scalar and
          *        return a new vector.
-         *
          * @warning The scalar value will be cast to the numeric type of the vector.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar The value to scale by.
          *
          * @return A new @ref Vec3 scaled by @p scalar.
@@ -992,12 +931,10 @@ namespace flcn::simd
 
         /**
          * @brief Compute the component-wise product between this vector and @p scalar in-place.
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          * @warning The scalar value will be cast to the numeric type of the vector.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar The value to scale by.
          *
          * @return A reference to this vector (*this).
@@ -1031,14 +968,11 @@ namespace flcn::simd
 
         /**
          * @brief Compute the component-wise division of this vector by @p scalar and return a new vector.
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          * @note Performs assertion for division by zero in **Debug mode**.
-         *
          * @warning The scalar value will be cast to the numeric type of the vector.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar The value to scale by.
          *
          * @return A new @ref Vec3 scaled by @p scalar.
@@ -1050,14 +984,11 @@ namespace flcn::simd
 
         /**
          * @brief Compute the component-wise division of this vector by @p scalar in-place.
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          * @note Performs assertion for division by zero in **Debug mode**.
-         *
          * @warning The scalar value will be cast to the numeric type of the vector.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar The value to scale by.
          *
          * @return A reference to this vector (*this).
@@ -1069,15 +1000,12 @@ namespace flcn::simd
 
         /**
          * @brief Compute the component-wise division of this vector by @p scalar and return a new vector.
-         *
          * @note If @p scalar is zero (or below the epsilon threshold) or this vector contains NaN
          *       components, returns a zero vector.
          * @note Operation is restricted to numeric types via @ref flcn::StrictArithmetic.
-         *
          * @warning The scalar value will be cast to the numeric type of the vector.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar The value to divide the vector components by.
          *
          * @return A new @ref Vec3 resulting from the division or a zero-vector if the @p scalar is below the
@@ -1091,7 +1019,6 @@ namespace flcn::simd
         /**
          * @brief Compute the component-wise division of this vector by @p scalar, return a new vector,
          *        and updates @p status to reflect the result of the operation.
-         *
          * @note If @p scalar is zero (or below the epsilon threshold) or this vector contains NaN
          *       components, returns a zero vector.
          * @note Operation is restricted to numeric types via @ref flcn::StrictArithmetic.
@@ -1101,7 +1028,6 @@ namespace flcn::simd
          * @warning The scalar value will be cast to the numeric type of the vector.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar  The value to divide the vector components by.
          * @param[out] status The status flag to store the status of the current operation result.
          *                    For details on status codes see @ref OperationStatus.
@@ -1113,19 +1039,16 @@ namespace flcn::simd
         [[nodiscard]] constexpr Vec3 tryDiv(S scalar, OperationStatus& status) const noexcept
             requires StrictArithmetic<T>;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Vec3_Product
-         * @{
-         */
+        /// @name Geometric Products
+        /// @{
 
         /**
          * @brief Compute the dot product with another vector.
          *        \f$ \mathbf{a} \cdot \mathbf{b} = \sum_{i=1}^{3} a_i b_i \f$
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @param[in] rhs The vector to compute the dot product with.
@@ -1140,7 +1063,6 @@ namespace flcn::simd
         //         /**
         //          * @brief Compute the tensor product with another vector.
         //          *        \f$ \mathbf{u} \otimes \mathbf{v} = u v^\top \f$
-        //          *
         //          * @note Promotes the result to the wider type using @ref PromotedMat3<T, U>.
         //          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
         //          *
@@ -1163,7 +1085,6 @@ namespace flcn::simd
          *           \mathbf{a}\times\mathbf{b} =
          *           \begin{bmatrix} a_y b_z - a_z b_y \\ a_z b_x - a_x b_z \\ a_x b_y - a_y b_x \end {bmatrix}
          *       \f$
-         *
          * @note Operation is restricted to numeric types via @ref SignedStrictArithmetic.
          *
          * @param[in] rhs The vector to compute the cross product with.
@@ -1173,18 +1094,16 @@ namespace flcn::simd
         [[nodiscard]] constexpr Vec3 cross(const Vec3& rhs) const noexcept
             requires SignedStrictArithmetic<T>;
 
-        /** @} */
+        /// @}
 
 
-        /**
-         * @addtogroup Falcon_Vec3_Mag
-         * @{
-         */
+
+        /// @name Magnitude/Length
+        /// @{
 
         /**
          * @brief Compute the magnitude (Euclidean Norm) of this vector.
          *        \f$ \|\mathbf{v}\| = \sqrt{\mathbf{v} \cdot \mathbf{v}} \f$
-         *
          * @note To avoid precision loss, integral types are promoted to their
          *       corresponding floating-point representation via @ref Magnitude.
          *
@@ -1223,19 +1142,16 @@ namespace flcn::simd
         [[nodiscard]] constexpr T chebyshevNorm() const noexcept
             requires StrictArithmetic<T>;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Vec3_Dist
-         * @{
-         */
+        /// @name Distance
+        /// @{
 
         /**
          * @brief Compute the Euclidean (L2) distance between this vector and the @p rhs vector.
          *        \f$ d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2} \f$
-         *
          * @note Mathematically, distance is a metric between points, not directional vectors.
          *       This operation treats both vectors as position vectors (coordinates in affine space).
          *
@@ -1250,7 +1166,6 @@ namespace flcn::simd
         /**
          * @brief Compute the squared Euclidean (L2) distance between this vector and the @p rhs vector.
          *        \f$ d = (x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2 \f$
-         *
          * @note Mathematically, distance is a metric between points, not directional vectors.
          *       This operation treats both vectors as position vectors (coordinates in affine space).
          *
@@ -1265,7 +1180,6 @@ namespace flcn::simd
         /**
          * @brief Compute the Manhattan (L1) distance between this vector and the @p rhs vector.
          *        \f$ d = |x_1 - x_2| + |y_1 - y_2| + |z_1 - z_2| \f$
-         *
          * @note Mathematically, distance is a metric between points, not directional vectors.
          *       This operation treats both vectors as position vectors (coordinates in affine space)
          *
@@ -1280,7 +1194,6 @@ namespace flcn::simd
         /**
          * @brief Compute the Chebyshev (L∞) distance between this vector and the @p rhs vector.
          *        \f$ d = \max{(|x_2 - x_1|, |y_2 - y_1|, |z_2 - z_1|)} \f$
-         *
          * @note Mathematically, distance is a metric between points, not directional vectors.
          *       This operation treats both vectors as position vectors (coordinates in affine space).
          *
@@ -1291,19 +1204,16 @@ namespace flcn::simd
         [[nodiscard]] constexpr T chebyshevDist(const Vec3& rhs) const noexcept
             requires StrictArithmetic<T>;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Vec3_Normalize
-         * @{
-         */
+        /// @name Normalization
+        /// @{
 
         /**
          * @brief Compute the normalized (unit) form of this vector.
          *        \f$ \mathbf{\hat{v}} = \frac{\mathbf{v}}{\|\mathbf{v}\|} \f$
-         *
          * @note Restricted to floating point types via @ref FPArithmetic.
          * @note Performs assertion for division by zero, resulting from zero-length vector, in **Debug mode**.
          *
@@ -1316,14 +1226,12 @@ namespace flcn::simd
         /**
          * @brief Compute the normalized (unit) form of this vector.
          *        \f$ \mathbf{\hat{v}} = \frac{\mathbf{v}}{\|\mathbf{v}\|} \f$
-         *
          * @note This is a safe operation. If the vector's magnitude falls below the internal
          *       epsilon, or if it contains NaN components, division by zero is bypassed.
          * @note Restricted to floating point types via @ref FPArithmetic.
          *
          * @return A @ref flcn::simd::Vec3 with a magnitude of 1.0, or a zero-vector if the original
-         magnitude is below the
-         *         epsilon threshold or if this vector has NaN(Not-a-Number) component(s).
+         *         magnitude is below the epsilon threshold or if this vector has NaN(Not-a-Number) component(s).
          */
         [[nodiscard]] constexpr Vec3 safeNormalize() const noexcept
             requires FPArithmetic<T>;
@@ -1333,7 +1241,6 @@ namespace flcn::simd
          * @brief Compute the normalized (unit) form of this vector and
          *        set @p status to the normalization operation result.
          *        \f$ \mathbf{\hat{v}} = \frac{\mathbf{v}}{\|\mathbf{v}\|} \f$
-         *
          * @note This is a safe operation. If the vector's magnitude falls below the internal
          *       epsilon, or if it contains NaN components, division by zero is bypassed.
          * @note Restricted to floating point types via @ref FPArithmetic.
@@ -1348,17 +1255,15 @@ namespace flcn::simd
         [[nodiscard]] constexpr Vec3 tryNormalize(OperationStatus& status) const noexcept
             requires FPArithmetic<T>;
 
-        /** @} */
+        /// @}
 
 
-        /**
-         * @addtogroup Falcon_Vec3_Proj
-         * @{
-         */
 
-        /// API NOTE: While projections are can be allowed on all numeric types, it will cause imprecision
-        ///           with non-floating point types due to rounding in division, so they are restricted to only
-        ///           floating point types.
+        /// @name Projection
+        /// @note While projections are can be allowed on all numeric types, it will cause imprecision
+        ///       with non-floating point types due to rounding in division, so they are restricted to only
+        ///       floating point types.
+        /// @{
 
         /**
          * @brief Project this vector onto the @p onto vector.
@@ -1383,7 +1288,6 @@ namespace flcn::simd
          *        \f$
          *            \text{proj}_{\mathbf{b}} \mathbf{a} = (\mathbf{a} \cdot \mathbf{b}) \mathbf{\hat{b}}
          *        \f$
-         *
          * @note Operation constrained to floating point types via @ref FPArithmetic.
          * @note Only use this method if @p onto is normalized. If not, use @ref project.
          *
@@ -1401,7 +1305,6 @@ namespace flcn::simd
          *          \text{proj}_{\mathbf{b}} \mathbf{a} =
          *          \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{b}\|^2} \mathbf{b}
          *        \f$
-         *
          * @note Operation constrained to floating point types via @ref FPArithmetic.
          * @note This is a safe operation. If the @p onto vector's magnitude falls below the internal
          *       epsilon, or if either vector contains NaN components, projection is bypassed.
@@ -1421,7 +1324,6 @@ namespace flcn::simd
          *        \f$
          *            \text{proj}_{\mathbf{b}} \mathbf{a} = (\mathbf{a} \cdot \mathbf{b}) \mathbf{\hat{b}}
          *        \f$
-         *
          * @note Operation constrained to floating point types via @ref FPArithmetic.
          * @note This is a safe operation. If either vector contains NaN components, projection is bypassed.
          * @note Only use this method if @p onto is normalized. If not, use @ref safeProject.
@@ -1442,7 +1344,6 @@ namespace flcn::simd
          *          \text{proj}_{\mathbf{b}} \mathbf{a} =
          *          \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{b}\|^2} \mathbf{b}
          *        \f$
-         *
          * @note Operation constrained to floating point types via @ref FPArithmetic.
          * @note This is a safe operation. If the @p onto vector's magnitude falls below the internal
          *       epsilon, or if either vector contains NaN components, projection is bypassed.
@@ -1465,7 +1366,6 @@ namespace flcn::simd
          *        \f$
          *            \text{proj}_{\mathbf{b}} \mathbf{a} = (\mathbf{a} \cdot \mathbf{b}) \mathbf{\hat{b}}
          *        \f$
-         *
          * @note Operation constrained to floating point types via @ref FPArithmetic.
          * @note This is a safe operation. If either vector contains NaN components, projection is bypassed.
          * @note Only use this method if @p onto is normalized. If not, use @ref tryProject.
@@ -1484,7 +1384,6 @@ namespace flcn::simd
         /**
          * @brief Reject this vector from the @p from vector.
          *        \f$ \text{rej}_{\mathbf{b}} \mathbf{a} = \mathbf{a} - \text{proj}_{\mathbf{b}} \mathbf{a} \f$
-         *
          * @note Operation constrained to floating point types via @ref FPArithmetic.
          * @note If @p from is normalized, use @ref rejectNorm as it is a faster implementation for unit vectors.
          * @note Performs assertion for division by zero, resulting from zero-length vector, in **Debug mode**.
@@ -1500,7 +1399,6 @@ namespace flcn::simd
         /**
          * @brief Reject this vector from the **unit** @p from vector.
          *        \f$ \text{rej}_{\mathbf{b}} \mathbf{a} = \mathbf{a} - \text{proj}_{\mathbf{b}} \mathbf{a} \f$
-         *
          * @note Operation constrained to floating point types via @ref FPArithmetic.
          * @note Only use this method if @p from is normalized. If not, use @ref reject.
          *
@@ -1515,7 +1413,6 @@ namespace flcn::simd
         /**
          * @brief Reject this vector from the @p from vector.
          *        \f$ \text{rej}_{\mathbf{b}} \mathbf{a} = \mathbf{a} - \text{proj}_{\mathbf{b}} \mathbf{a} \f$
-         *
          * @note Operation constrained to floating point types via @ref FPArithmetic.
          * @note This is a safe operation. If the @p from vector's magnitude falls below the internal
          *       epsilon, or if either vector contains NaN components, rejection is bypassed.
@@ -1533,7 +1430,6 @@ namespace flcn::simd
         /**
          * @brief Reject this vector from the **unit** @p from vector.
          *        \f$ \text{rej}_{\mathbf{b}} \mathbf{a} = \mathbf{a} - \text{proj}_{\mathbf{b}} \mathbf{a} \f$
-         *
          * @note Operation constrained to floating point types via @ref FPArithmetic.
          * @note This is a safe operation. If either vector contains NaN components, rejection is bypassed.
          * @note Only use this method if @p from is normalized. If not, use @ref safeReject.
@@ -1550,7 +1446,6 @@ namespace flcn::simd
         /**
          * @brief Reject this vector from the @p from vector and set @p status to the result of rejection operation.
          *        \f$ \text{rej}_{\mathbf{b}} \mathbf{a} = \mathbf{a} - \text{proj}_{\mathbf{b}} \mathbf{a} \f$
-         *
          * @note Operation constrained to floating point types via @ref FPArithmetic.
          * @note This is a safe operation. If the @p from vector's magnitude falls below the internal
          *       epsilon, or if either vector contains NaN components, rejection is bypassed.
@@ -1571,7 +1466,6 @@ namespace flcn::simd
          * @brief Reject this vector from the **unit** @p from vector and set @p status to the result of
          *        rejection operation.
          *        \f$ \text{rej}_{\mathbf{b}} \mathbf{a} = \mathbf{a} - \text{proj}_{\mathbf{b}} \mathbf{a} \f$
-         *
          * @note Operation constrained to floating point types via @ref FPArithmetic.
          * @note This is a safe operation. If either vector contains NaN components, rejection is bypassed.
          * @note Only use this method if @p from is normalized. If not, use @ref tryReject.
@@ -1586,18 +1480,15 @@ namespace flcn::simd
         [[nodiscard]] constexpr Vec3 tryRejectNorm(const Vec3& from, OperationStatus& status) const noexcept
             requires FPArithmetic<T>;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Vec3_Utils
-         * @{
-         */
+        /// @name Utilities
+        /// @{
 
         /**
          * @brief Check if any component of this vector is an IEEE 754 infinity.
-         *
          * @note Always return false for integral types.
          *
          * @return True if at least one component is positive or negative infinity.
@@ -1607,7 +1498,6 @@ namespace flcn::simd
 
         /**
          * @brief Check if any component of this vector is an IEEE NaN(Not-a-Number).
-         *
          * @note Always return false for integral types.
          *
          * @return True if at least one component is NaN.
@@ -1640,21 +1530,20 @@ namespace flcn::simd
          * @note Factor must be between 0.0f and 1.0f and must be a float.
          *
          * @tparam F The numeric type of factor. Must satisfy `std::floating_point_v`.
-         *
          * @param vec The other vector.
          * @param factor The mix factor.
+         *
          * @return A 2D vector with interpolated values between @p vecA and @p vecB.
          */
         template <std::floating_point F>
         [[nodiscard]] constexpr Vec3 mix(const Vec3& vec, F factor) const noexcept;
 
-        /** @} */
+        /// @}
 
 
-        /**
-         * @addtogroup Falcon_Vec3_Log
-         * @{
-         */
+
+        /// @name Logging
+        /// @{
 
         /**
          * @brief Write the vector to an output stream.
@@ -1682,18 +1571,13 @@ namespace flcn::simd
             return os;
         }
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Vec3_Const
-         * @{
-         */
+        /// @name Constants
+        /// @{
 
-        /// +---------------------------------------------------------------------------------------+
-        /// |                                CONSTANTS                                              |
-        /// +---------------------------------------------------------------------------------------+
         // NOLINTBEGIN
 
         /**
@@ -1714,7 +1598,6 @@ namespace flcn::simd
 
         /**
          * @brief A 3D vector with all components set to positive infinity.
-         *
          * @note Constrained to floating point types.
          */
         static constexpr Vec3 inf()
@@ -1724,7 +1607,6 @@ namespace flcn::simd
 
         /**
          * @brief A 3D vector with all components set to negative infinity.
-         *
          * @note Constrained to floating point types.
          */
         static constexpr Vec3 infNeg()
@@ -1734,7 +1616,6 @@ namespace flcn::simd
 
         /**
          * @brief A 3D vector with all components set to Not-A-Number (NaN).
-         *
          * @note Constrained to floating point types.
          */
         static constexpr Vec3 qnan()
@@ -1744,7 +1625,6 @@ namespace flcn::simd
 
         /**
          * @brief A 3D unit vector aligned with the positive X-axis (1, 0, 0).
-         *
          * @note Constrained to signed types.
          */
         static constexpr Vec3 right()
@@ -1754,7 +1634,6 @@ namespace flcn::simd
 
         /**
          * @brief A 3D unit vector aligned with the negative X-axis (-1, 0, 0).
-         *
          * @note Constrained to signed types.
          */
         static constexpr Vec3 left()
@@ -1764,7 +1643,6 @@ namespace flcn::simd
 
         /**
          * @brief A 3D unit vector aligned with the positive Y-axis (0, 1, 0).
-         *
          * @note Constrained to signed types.
          */
         static constexpr Vec3 up()
@@ -1774,7 +1652,6 @@ namespace flcn::simd
 
         /**
          * @brief A 3D unit vector aligned with the negative Y-axis (0, -1, 0).
-         *
          * @note Constrained to signed types.
          */
         static constexpr Vec3 down()
@@ -1785,7 +1662,6 @@ namespace flcn::simd
 #ifdef FALCON_LEFT_HANDED
         /**
          * @brief A 3D unit vector aligned with the positive Z-axis (0, 0, 1).
-         *
          * @note Left Handed Coordinate System.
          * @note Constrained to signed types.
          */
@@ -1796,7 +1672,6 @@ namespace flcn::simd
 
         /**
          * @brief A 3D unit vector aligned with the negative Z-axis (0, 0, -1).
-         *
          * @note Left Handed Coordinate System.
          * @note Constrained to signed types.
          */
@@ -1806,7 +1681,6 @@ namespace flcn::simd
 #else
         /**
          * @brief A 3D unit vector aligned with the negative Z-axis (0, 0, -1).
-         *
          * @note Right Handed Coordinate System.
          * @note Constrained to signed types.
          */
@@ -1817,7 +1691,6 @@ namespace flcn::simd
 
         /**
          * @brief A 3D unit vector aligned with the positive Z-axis (0, 0, 1).
-         *
          * @note Right Handed Coordinate System
          * @note Constrained to signed types.
          */
@@ -1828,16 +1701,17 @@ namespace flcn::simd
 #endif
 
         // NOLINTEND
-        /** @} */
+
+        /// @}
 
     private:
+        /// @name Members
         internal::Vec3SimdStore<T>::Type _data;
 
 
 
-        /// +---------------------------------------------------------------------------------------+
-        /// |                             MUTATION PROXY                                            |
-        /// +---------------------------------------------------------------------------------------+
+        /// @name Indexable Proxy
+        /// @{
 
         /// Proxy that enables indexing for Vec2 indexing since Simd128 doesn't support indexed write.
         class IndexableProxy
@@ -1897,6 +1771,7 @@ namespace flcn::simd
         private:
             Vec3& _vec;
         };
+        /// @}
     };
 
 
@@ -1904,10 +1779,8 @@ namespace flcn::simd
     /// |                            NON-MEMBER FUNCTIONS                                       |
     /// +---------------------------------------------------------------------------------------+
 
-    /**
-     * @addtogroup Falcon_Vec3_Arithmetic
-     * @{
-     */
+    /// @addtogroup Falcon_Non_Member_Algebra
+    /// @{
 
     /**
      * @brief Scale the vector by a scalar value.
@@ -1927,43 +1800,45 @@ namespace flcn::simd
     template <StrictArithmetic T, StrictArithmetic S>
     [[nodiscard]] constexpr Vec3<T> operator*(S scalar, const Vec3<T>& vec) noexcept;
 
-    /** @} */
-
-
-    /**
-     * @addtogroup Falcon_Vec3_Alias
-     * @{
-     */
-
-    /*************************************
-     *             ALIASES               *
-     *************************************/
-
-    using Vec3B   = Vec3<int8_t>;   ///< Signed Byte (8-bit) vector
-    using Vec3UB  = Vec3<uint8_t>;  ///< Unsigned Byte (8-bit) vector
-    using Vec3I   = Vec3<int32_t>;  ///< Signed Int (32-bit) vector
-    using Vec3U   = Vec3<uint32_t>; ///< Unsigned Int (32-bit) vector
-    using Vec3F   = Vec3<float>;    ///< Single Precision Floating Point (32-bit) vector
-    using Vec3LL  = Vec3<int64_t>;  ///< Signed Long Long (64-bit) vector
-    using Vec3D   = Vec3<double>;   ///< Double Precision Floating Point (64-bit) vector
-    using Vec3ULL = Vec3<uint64_t>; ///< Unsigned Long Long (64-bit) vector
-
-    /** @} */
+    /// @}
 
 
 
-    /** @brief Template deduction guide for Vec3. */
+    /// @addtogroup Falcon_Template_Alias
+    /// @{
+
+    using Vec3b   = Vec3<int8_t>;   ///< Signed Byte (8-bit) vector
+    using Vec3ub  = Vec3<uint8_t>;  ///< Unsigned Byte (8-bit) vector
+    using Vec3i   = Vec3<int32_t>;  ///< Signed Int (32-bit) vector
+    using Vec3u   = Vec3<uint32_t>; ///< Unsigned Int (32-bit) vector
+    using Vec3f   = Vec3<float>;    ///< Single Precision Floating Point (32-bit) vector
+    using Vec3ll  = Vec3<int64_t>;  ///< Signed long-long (64-bit) vector
+    using Vec3d   = Vec3<double>;   ///< Double Precision Floating Point (64-bit) vector
+    using Vec3ull = Vec3<uint64_t>; ///< Unsigned long-long (64-bit) vector
+
+    /// @}
+
+
+
+    /// @addtogroup Falcon_Template_Deduction_Guides
+    /// @{
+
+    /** @brief Template deduction guide for Vec3(T, T, T). */
     template <typename T>
         requires Arithmetic<T>
     Vec3(T, T, T) -> Vec3<T>;
 
+    /** @brief Template deduction guide for Vec3(Vec2<T>, T). */
     template <typename T>
         requires Arithmetic<T>
     Vec3(Vec2<T>, T) -> Vec3<T>;
 
+    /** @brief Template deduction guide for Vec3(T, Vec2<T>). */
     template <typename T>
         requires Arithmetic<T>
     Vec3(T, Vec2<T>) -> Vec3<T>;
+
+    /// @}
 
 } // namespace flcn::simd
 

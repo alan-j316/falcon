@@ -176,8 +176,8 @@ TYPED_TEST(SimdVec2MinTests, StaticWrapper_ReturnsMinimumComponentVector)
 
 TEST(SimdVec2MinTests, StaticWrapper_InfVector_ReturnsMinimumComponent)
 {
-    const flcn::simd::Vec2F vecA(1.0f, flcn::constants::INFINITY_F);
-    const flcn::simd::Vec2F vecB(flcn::constants::INFINITY_F, -flcn::constants::INFINITY_F);
+    const flcn::simd::Vec2f vecA(1.0f, flcn::constants::INFINITY_F);
+    const flcn::simd::Vec2f vecB(flcn::constants::INFINITY_F, -flcn::constants::INFINITY_F);
 
     EXPECT_VEC_CONTAINS(flcn::min(vecA, vecB), 1.0f, -flcn::constants::INFINITY_F);
 }
@@ -189,8 +189,8 @@ TYPED_TEST(SimdVec2MaxTests, StaticWrapper_ReturnsMinimumComponentVector)
 
 TEST(SimdVec2MaxTests, StaticWrapper_InfVector_ReturnsMinimumComponent)
 {
-    const flcn::simd::Vec2F vecA(1.0f, flcn::constants::INFINITY_F);
-    const flcn::simd::Vec2F vecB(flcn::constants::INFINITY_F, -flcn::constants::INFINITY_F);
+    const flcn::simd::Vec2f vecA(1.0f, flcn::constants::INFINITY_F);
+    const flcn::simd::Vec2f vecB(flcn::constants::INFINITY_F, -flcn::constants::INFINITY_F);
 
     EXPECT_VEC_CONTAINS(flcn::max(vecA, vecB), flcn::constants::INFINITY_F, flcn::constants::INFINITY_F);
 }
@@ -204,8 +204,8 @@ TYPED_TEST(SimdVec3MinTests, StaticWrapper_ReturnsMinimumComponentVector)
 
 TEST(SimdVec3MinTests, StaticWrapper_InfVector_ReturnsMinimumComponent)
 {
-    const flcn::simd::Vec3F vecA(1.0f, flcn::constants::INFINITY_F, flcn::constants::INFINITY_F);
-    const flcn::simd::Vec3F vecB(flcn::constants::INFINITY_F, -flcn::constants::INFINITY_F, flcn::constants::INFINITY_F);
+    const flcn::simd::Vec3f vecA(1.0f, flcn::constants::INFINITY_F, flcn::constants::INFINITY_F);
+    const flcn::simd::Vec3f vecB(flcn::constants::INFINITY_F, -flcn::constants::INFINITY_F, flcn::constants::INFINITY_F);
 
     EXPECT_VEC_CONTAINS(flcn::min(vecA, vecB), 1.0f, -flcn::constants::INFINITY_F, flcn::constants::INFINITY_F);
 }
@@ -217,8 +217,8 @@ TYPED_TEST(SimdVec3MaxTests, StaticWrapper_ReturnsMinimumComponentVector)
 
 TEST(SimdVec3MaxTests, StaticWrapper_InfVector_ReturnsMinimumComponent)
 {
-    const flcn::simd::Vec3F vecA(1.0f, flcn::constants::INFINITY_F, flcn::constants::INFINITY_F);
-    const flcn::simd::Vec3F vecB(flcn::constants::INFINITY_F, -flcn::constants::INFINITY_F, flcn::constants::INFINITY_F);
+    const flcn::simd::Vec3f vecA(1.0f, flcn::constants::INFINITY_F, flcn::constants::INFINITY_F);
+    const flcn::simd::Vec3f vecB(flcn::constants::INFINITY_F, -flcn::constants::INFINITY_F, flcn::constants::INFINITY_F);
 
     EXPECT_VEC_CONTAINS(flcn::max(vecA, vecB), flcn::constants::INFINITY_F, flcn::constants::INFINITY_F,
                         flcn::constants::INFINITY_F);

@@ -78,20 +78,20 @@ namespace flcn
     };
 
 
-    /// @addtogroup Template_Deduction_Guides
+    /// @addtogroup Falcon_Template_Deduction_Guides
     /// @{
 
-    /** @brief Template deduction guide for Point2. */
+    /** @brief Template deduction guide for Point2(T, T). */
     template <typename T>
         requires StrictArithmetic<T>
     Point2(T, T) -> Point2<T>;
 
-    /** @brief Template deduction guide for Point2. */
+    /** @brief Template deduction guide for Point2(T, U). */
     template <typename T, typename U>
         requires StrictArithmetic<T> && StrictArithmetic<U>
     Point2(T, U) -> Point2<std::common_type_t<T, U>>;
 
-    /** @brief Template deduction guide for Point2. */
+    /** @brief Template deduction guide for Point2(T). */
     template <typename T>
         requires StrictArithmetic<T>
     Point2(T) -> Point2<T>;

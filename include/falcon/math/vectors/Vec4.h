@@ -1713,7 +1713,7 @@ namespace flcn
     /// |                            NON-MEMBER FUNCTIONS                                       |
     /// +---------------------------------------------------------------------------------------+
 
-    /// @name Arithmetic Operations
+    /// @addtogroup Falcon_Non_Member_Algebra
     /// @{
 
     /**
@@ -1736,22 +1736,23 @@ namespace flcn
 
 
 
-    /// @name Aliases
+    /// @addtogroup Falcon_Template_Alias
+    /// @{
 
-    using Vec4b   = Vec4<int8_t>;   ///< Signed Byte (8-bit) vector
-    using Vec4ub  = Vec4<uint8_t>;  ///< Unsigned Byte (8-bit) vector
-    using Vec4i   = Vec4<int32_t>;  ///< Signed Int (32-bit) vector
-    using Vec4u   = Vec4<uint32_t>; ///< Unsigned Int (32-bit) vector
-    using Vec4f   = Vec4<float>;    ///< Single Precision Floating Point (32-bit) vector
-    using Vec4ll  = Vec4<int64_t>;  ///< Signed long-long (64-bit) vector
-    using Vec4d   = Vec4<double>;   ///< Double Precision Floating Point (64-bit) vector
-    using Vec4ull = Vec4<uint64_t>; ///< Unsigned long-long (64-bit) vector
+    using Vec4b   = Vec4<int8_t>;   ///< Signed Byte (8-bit) 4D vector
+    using Vec4ub  = Vec4<uint8_t>;  ///< Unsigned Byte (8-bit) 4D vector
+    using Vec4i   = Vec4<int32_t>;  ///< Signed Int (32-bit) 4D vector
+    using Vec4u   = Vec4<uint32_t>; ///< Unsigned Int (32-bit) 4D vector
+    using Vec4f   = Vec4<float>;    ///< Single Precision Floating Point (32-bit) 4D vector
+    using Vec4ll  = Vec4<int64_t>;  ///< Signed long-long (64-bit) 4D vector
+    using Vec4d   = Vec4<double>;   ///< Double Precision Floating Point (64-bit) 4D vector
+    using Vec4ull = Vec4<uint64_t>; ///< Unsigned long-long (64-bit) 4D vector
 
     /// @}
 
 
 
-    /// @addtogroup Template_Deduction_Guides
+    /// @addtogroup Falcon_Template_Deduction_Guides
     /// @{
 
     /** @brief Template deduction guide for Vec4(T, T, T, T). */
