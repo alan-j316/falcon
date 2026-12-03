@@ -109,6 +109,7 @@ inline void logAssertion(const char* condition, const char* message, const char*
     #define FALCON_ASSERT_MSG(condition, message) ((void) 0)
 #endif
 
+
 /**
  * @def FALCON_ASSERT(condition)
  * @brief Asserts a condition is `true`, breaking into the debugger if `false`.

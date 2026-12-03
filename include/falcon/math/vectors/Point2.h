@@ -16,35 +16,27 @@
 
 namespace flcn
 {
+    /// @ingroup Falcon_Math_Vectors
     template <StrictArithmetic T>
     struct Point2: Vec2<T>
     {
 
-        /**
-         * @addtogroup Falcon_Point2_Init
-         * @{
-         */
+        /// @name Constructors @{
 
-        /// @brief @ref flcn::Vec2 CTORs
         using Vec2<T>::Vec2;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Point2_Arithmetic
-         * @{
-         */
-
+        /// @name Arithmetic
+        /// @{
         /**
          * @brief Add a vector(direction) to this point.
-         *
          * @note Promotes the result to the wider type using @ref PromotedPoint2<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
-         *
+         * @tparam U Numeric type of the RHS vector.
          * @param[in] vector The vector to add.
          *
          * @return A new @ref Point2 representing a translated point.
@@ -56,11 +48,9 @@ namespace flcn
 
         /**
          * @brief Add a vector(direction) to this point in-place.
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS vector. Must satisfy @ref StrictArithmetic.
-         *
+         * @tparam U Numeric type of the RHS vector.
          * @param[in] vector The vector to add.
          *
          * @return A reference to the current Point2 instance (*this).
@@ -72,12 +62,10 @@ namespace flcn
 
         /**
          * @brief Subtract a point from this point yielding a direction.
-         *
          * @note Promotes the result to the wider type using @ref PromotedVec2<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
-         * @tparam U Numeric type of the RHS point. Must satisfy @ref StrictArithmetic.
-         *
+         * @tparam U Numeric type of the RHS point.
          * @param[in] rhs The point to subtract.
          *
          * @return A new @ref Vec2 representing a direction vector.
@@ -86,23 +74,29 @@ namespace flcn
             requires StrictSignedness<T, U>
         [[nodiscard]] constexpr PromotedVec2<T, U> operator-(const Point2<U>& rhs) const noexcept;
 
-        /** @} */
+        /// @}
     };
 
 
+    /// @addtogroup Template_Deduction_Guides
+    /// @{
 
-    /** @brief Template deduction guide for Point2 */
+    /** @brief Template deduction guide for Point2. */
     template <typename T>
         requires StrictArithmetic<T>
     Point2(T, T) -> Point2<T>;
 
+    /** @brief Template deduction guide for Point2. */
     template <typename T, typename U>
         requires StrictArithmetic<T> && StrictArithmetic<U>
     Point2(T, U) -> Point2<std::common_type_t<T, U>>;
 
+    /** @brief Template deduction guide for Point2. */
     template <typename T>
         requires StrictArithmetic<T>
     Point2(T) -> Point2<T>;
+
+    /// @}
 
 } // namespace flcn
 

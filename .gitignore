@@ -437,7 +437,7 @@ build/
 vendors/
 
 # Doxygen
-docs/html/
+docs/generated/
 
 # CLion
 .idea/
