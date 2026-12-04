@@ -56,12 +56,10 @@ namespace flcn
         requires StrictSignedness<T, U>
     [[nodiscard]] constexpr Magnitude<PromotedValue_t<T, U>> dist(const Vec2<T>& lhs, const Vec2<U>& rhs) noexcept;
 
-
     /// @overload
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
     [[nodiscard]] constexpr Magnitude<PromotedValue_t<T, U>> dist(const Vec3<T>& lhs, const Vec3<U>& rhs) noexcept;
-
 
     /// @overload
     template <StrictArithmetic T, StrictArithmetic U>

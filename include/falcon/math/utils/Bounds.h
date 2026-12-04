@@ -30,52 +30,24 @@ namespace flcn
      * @tparam T The numeric type of the vectors. Must satisfy @ref Arithmetic.
      * @param vecA The first vector.
      * @param vecB The second vector.
-     * @return A 2D vector with the minimum components of the two.
+     * @return A vector with the minimum components of the two.
      */
     template <Arithmetic T>
     [[nodiscard]] constexpr Vec2<T> min(const Vec2<T>& vecA, const Vec2<T>& vecB) noexcept;
 
-
-    /**
-     * @brief Select the minimum components from each vector.
-     * @tparam T The numeric type of the vectors. Must satisfy @ref Arithmetic.
-     * @param vecA The first vector.
-     * @param vecB The second vector.
-     * @return A 3D vector with the minimum components of the two.
-     */
+    /// @overload
     template <Arithmetic T>
     [[nodiscard]] constexpr Vec3<T> min(const Vec3<T>& vecA, const Vec3<T>& vecB) noexcept;
 
-
-    /**
-     * @brief Select the minimum components from each vector.
-     * @tparam T The numeric type of the vectors. Must satisfy @ref Arithmetic.
-     * @param vecA The first vector.
-     * @param vecB The second vector.
-     * @return A 4D vector with the minimum components of the two.
-     */
+    /// @overload
     template <Arithmetic T>
     [[nodiscard]] constexpr Vec4<T> min(const Vec4<T>& vecA, const Vec4<T>& vecB) noexcept;
 
-
-    /**
-     * @brief Select the minimum components from each vector.
-     * @tparam T The numeric type of the vectors. Must satisfy @ref Arithmetic.
-     * @param vecA The first vector.
-     * @param vecB The second vector.
-     * @return A 2D vector with the minimum components of the two.
-     */
+    /// @overload
     template <Arithmetic T>
     [[nodiscard]] constexpr simd::Vec2<T> min(const simd::Vec2<T>& vecA, const simd::Vec2<T>& vecB) noexcept;
 
-
-    /**
-     * @brief Select the minimum components from each vector.
-     * @tparam T The numeric type of the vectors. Must satisfy @ref Arithmetic.
-     * @param vecA The first vector.
-     * @param vecB The second vector.
-     * @return A 3D vector with the minimum components of the two.
-     */
+    /// @overload
     template <Arithmetic T>
     [[nodiscard]] constexpr simd::Vec3<T> min(const simd::Vec3<T>& vecA, const simd::Vec3<T>& vecB) noexcept;
 
@@ -85,52 +57,24 @@ namespace flcn
      * @tparam T The numeric type of the vectors. Must satisfy @ref Arithmetic.
      * @param vecA The first vector.
      * @param vecB The second vector.
-     * @return A 2D vector with the maximum components of the two.
+     * @return A vector with the maximum components of the two.
      */
     template <Arithmetic T>
     [[nodiscard]] constexpr Vec2<T> max(const Vec2<T>& vecA, const Vec2<T>& vecB) noexcept;
 
-
-    /**
-     * @brief Select the maximum components from each vector.
-     * @tparam T The numeric type of the vectors. Must satisfy @ref Arithmetic.
-     * @param vecA The first vector.
-     * @param vecB The second vector.
-     * @return A 3D vector with the maximum components of the two.
-     */
+    /// @overload
     template <Arithmetic T>
     [[nodiscard]] constexpr Vec3<T> max(const Vec3<T>& vecA, const Vec3<T>& vecB) noexcept;
 
-
-    /**
-     * @brief Select the maximum components from each vector.
-     * @tparam T The numeric type of the vectors. Must satisfy @ref Arithmetic.
-     * @param vecA The first vector.
-     * @param vecB The second vector.
-     * @return A 4D vector with the maximum components of the two.
-     */
+    /// @overload
     template <Arithmetic T>
     [[nodiscard]] constexpr Vec4<T> max(const Vec4<T>& vecA, const Vec4<T>& vecB) noexcept;
 
-
-    /**
-     * @brief Select the maximum components from each vector.
-     * @tparam T The numeric type of the vectors. Must satisfy @ref Arithmetic.
-     * @param vecA The first vector.
-     * @param vecB The second vector.
-     * @return A 2D vector with the maximum components of the two.
-     */
+    /// @overload
     template <Arithmetic T>
     [[nodiscard]] constexpr simd::Vec2<T> max(const simd::Vec2<T>& vecA, const simd::Vec2<T>& vecB) noexcept;
 
-
-    /**
-     * @brief Select the maximum components from each vector.
-     * @tparam T The numeric type of the vectors. Must satisfy @ref Arithmetic.
-     * @param vecA The first vector.
-     * @param vecB The second vector.
-     * @return A 3D vector with the maximum components of the two.
-     */
+    /// @overload
     template <Arithmetic T>
     [[nodiscard]] constexpr simd::Vec3<T> max(const simd::Vec3<T>& vecA, const simd::Vec3<T>& vecB) noexcept;
 
