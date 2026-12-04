@@ -128,7 +128,7 @@ namespace flcn
     template <StrictArithmetic T>
     [[nodiscard]] constexpr T distSq(const simd::Vec3<T>& lhs, const simd::Vec3<T>& rhs) noexcept;
 
-    /// @} Euclidean Distance
+    /** @} Euclidean Distance */
 
 
     /**
@@ -189,7 +189,7 @@ namespace flcn
     template <StrictArithmetic T>
     [[nodiscard]] constexpr T manhattanDist(const simd::Vec3<T>& lhs, const simd::Vec3<T>& rhs) noexcept;
 
-    /// @} Manhattan Distance
+    /** @} Manhattan Distance */
 
 
 
@@ -251,7 +251,7 @@ namespace flcn
     template <StrictArithmetic T>
     [[nodiscard]] constexpr T chebyshevDist(const simd::Vec3<T>& lhs, const simd::Vec3<T>& rhs) noexcept;
 
-    /// @} Chebyshev Distance
+    /** @} Chebyshev Distance */
 
     /// @} Falcon_Math_Functions
 
