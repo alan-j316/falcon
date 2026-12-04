@@ -21,7 +21,6 @@
 
 namespace flcn
 {
-
     /// @addtogroup Falcon_Math_Functions
     /// @{
 
