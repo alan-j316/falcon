@@ -24,159 +24,72 @@
 
 namespace flcn
 {
-    /// +---------------------------------------------------------------------------------------+
-    /// |                            VEC2, VEC3, VEC4 (SCALAR)                                  |
-    /// +---------------------------------------------------------------------------------------+
+    /// @addtogroup Falcon_Math_Functions
+    /// @{
+
+    /// @name Infinity and NaN Checkers
+    /// @note The checks will always return for types(Vectors, Matrices, Quaternions) with integral value types.
+    /// @{
 
     /**
      * @brief Check if any component of a vector is an IEEE 754 infinity.
-     * @note Always returns false for integral types.
      *
      * @tparam T Numeric type of the vectors.
-     *
      * @param[in] vec The vector to evaluate for indefinite components.
      *
      * @return True if at least one component is positive or negative infinity.
      */
-    template<StrictArithmetic T>
+    template <StrictArithmetic T>
     [[nodiscard]] static constexpr bool hasInf(const Vec2<T>& vec) noexcept;
 
-
-    /**
-     * @brief Check if any component of this vector is an IEEE NaN(Not-a-Number).
-     * @note Always returns false for integral types.
-     *
-     * @tparam T Numeric type of the vectors.
-     *
-     * @param[in] vec The vector to evaluate for indefinite components.
-     *
-     * @return True if at least one component is NaN.
-     */
-    template<StrictArithmetic T>
-    [[nodiscard]] static constexpr bool hasNaN(const Vec2<T>& vec) noexcept;
-
-
-    /**
-     * @brief Check if any component of a vector is an IEEE 754 infinity.
-     * @note Always return false for integral types.
-     *
-     * @tparam T Numeric type of the vectors.
-     *
-     * @param[in] vec The vector to evaluate for indefinite components.
-     *
-     * @return True if at least one component is positive or negative infinity.
-     */
-    template<StrictArithmetic T>
+    /// @overload
+    template <StrictArithmetic T>
     [[nodiscard]] static constexpr bool hasInf(const Vec3<T>& vec) noexcept;
 
-
-
-    /**
-     * @brief Check if any component of this vector is an IEEE NaN(Not-a-Number).
-     * @note Always return false for integral types.
-     *
-     * @tparam T Numeric type of the vectors.
-     *
-     * @param[in] vec The vector to evaluate for indefinite components.
-     *
-     * @return True if at least one component is NaN.
-     */
-    template<StrictArithmetic T>
-    [[nodiscard]] static constexpr bool hasNaN(const Vec3<T>& vec) noexcept;
-
-
-
-    /**
-     * @brief Check if any component of a vector is an IEEE 754 infinity.
-     * @note Always return false for integral types.
-     *
-     * @tparam T Numeric type of the vectors.
-     *
-     * @param[in] vec The vector to evaluate for indefinite components.
-     *
-     * @return True if at least one component is positive or negative infinity.
-     */
-    template<StrictArithmetic T>
+    /// @overload
+    template <StrictArithmetic T>
     [[nodiscard]] static constexpr bool hasInf(const Vec4<T>& vec) noexcept;
 
-
-
-    /**
-     * @brief Check if any component of this vector is an IEEE NaN(Not-a-Number).
-     * @note Always return false for integral types.
-     *
-     * @tparam T Numeric type of the vectors.
-     *
-     * @param[in] vec The vector to evaluate for NaN components.
-     *
-     * @return True if at least one component is NaN.
-     */
-    template<StrictArithmetic T>
-    [[nodiscard]] static constexpr bool hasNaN(const Vec4<T>& vec) noexcept;
-
-    /// +---------------------------------------------------------------------------------------+
-    /// |                             VEC2, VEC3, VEC4 (SIMD)                                   |
-    /// +---------------------------------------------------------------------------------------+
-
-    /**
-     * @brief Check if any component of a vector is an IEEE 754 infinity.
-     * @note Always return false for integral types.
-     *
-     * @tparam T Numeric type of the vectors.
-     *
-     * @param[in] vec The vector to evaluate for indefinite components.
-     *
-     * @return True if at least one component is positive or negative infinity.
-     */
-    template<StrictArithmetic T>
+    /// @overload
+    template <StrictArithmetic T>
     [[nodiscard]] static constexpr bool hasInf(const simd::Vec2<T>& vec) noexcept;
 
-
-    /**
-     * @brief Check if any component of this vector is an IEEE NaN(Not-a-Number).
-     * @note Always return false for integral types.
-     *
-     * @tparam T Numeric type of the vectors.
-     *
-     * @param[in] vec The vector to evaluate for indefinite components.
-     *
-     * @return True if at least one component is NaN.
-     */
-    template<StrictArithmetic T>
-    [[nodiscard]] static constexpr bool hasNaN(const simd::Vec2<T>& vec) noexcept;
-
-
-
-    /**
-     * @brief Check if any component of a vector is an IEEE 754 infinity.
-     * @note Always return false for integral types.
-     *
-     * @tparam T Numeric type of the vectors.
-     *
-     * @param[in] vec The vector to evaluate for indefinite components.
-     *
-     * @return True if at least one component is positive or negative infinity.
-     */
-    template<StrictArithmetic T>
+    /// @overload
+    template <StrictArithmetic T>
     [[nodiscard]] static constexpr bool hasInf(const simd::Vec3<T>& vec) noexcept;
 
 
     /**
      * @brief Check if any component of this vector is an IEEE NaN(Not-a-Number).
-     * @note Always return false for integral types.
      *
      * @tparam T Numeric type of the vectors.
-     *
      * @param[in] vec The vector to evaluate for indefinite components.
      *
      * @return True if at least one component is NaN.
      */
-    template<StrictArithmetic T>
+    template <StrictArithmetic T>
+    [[nodiscard]] static constexpr bool hasNaN(const Vec2<T>& vec) noexcept;
+
+    /// @overload
+    template <StrictArithmetic T>
+    [[nodiscard]] static constexpr bool hasNaN(const Vec3<T>& vec) noexcept;
+
+    /// @overload
+    template <StrictArithmetic T>
+    [[nodiscard]] static constexpr bool hasNaN(const Vec4<T>& vec) noexcept;
+
+    /// @overload
+    template <StrictArithmetic T>
+    [[nodiscard]] static constexpr bool hasNaN(const simd::Vec2<T>& vec) noexcept;
+
+    /// @overload
+    template <StrictArithmetic T>
     [[nodiscard]] static constexpr bool hasNaN(const simd::Vec3<T>& vec) noexcept;
 
+    /// @} Infinity and NaN Checkers
+
+    /// @} Falcon_Math_Functions
+
 } // namespace flcn
-
-
-/** @} */
 
 #include "Extra.tpp"
