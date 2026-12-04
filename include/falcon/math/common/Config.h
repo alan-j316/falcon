@@ -4,28 +4,25 @@
  * @author Alan Abraham P Kochumon
  * @date Created on: March 16, 2026
  *
- * @brief Global configuration for FALCON library.
+ * @brief Global configuration for Falcon library.
  *
  * @copyright Copyright (c) 2026 Alan Abraham P Kochumon
  */
 
 
 
-#include <falcon/core/traits/MathTraits.h>
-
 #include <concepts>
 #include <falcon/core/Preprocessors.h>
+#include <falcon/core/traits/MathTraits.h>
 
 namespace flcn
 {
-
-    /**
-     * @addtogroup Falcon_Math_Config
-     * @{
-     */
-
+    /// @ingroup Falcon_Core_Config
+    /// Configuration for Falcon Math Library.
     struct Config
     {
+        /// @name Precision
+        /// @{
         /** @brief Standard precision for logging and debugging. */
         static constexpr unsigned int LOG_PRECISION = 4;
 
@@ -40,13 +37,11 @@ namespace flcn
          */
         static inline bool useFullPrecision = false;
 
+        /// @} Precision
 
 
-        /***********************************!***
-         *                                    *
-         *            CUSTOM EPSILON          *
-         *                                    *
-         **************************************/
+        /// @name Epsilon
+        /// @{
 
         /** @brief The smallest positive value such that 1.0 + EPSILON != 1.0 for 32-bit floats. */
         static constexpr double FLOAT_EPSILON = 1e-5;
@@ -70,6 +65,8 @@ namespace flcn
         template <typename T>
             requires std::floating_point<T>
         static constexpr double EPSILON_SQUARE = std::is_same_v<T, double> ? 1e-24 : 1e-10;
+
+        /// @} Epsilon
     };
 
     /** @} */

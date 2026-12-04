@@ -35,9 +35,7 @@ namespace flcn
 
     /**
      * @brief Translates @ref OperationStatus into a verbose message.
-     *
      * @param[in] status The status to convert.
-     *
      * @return The status message.
      */
     constexpr std::string_view getStatusMessage(const OperationStatus status) noexcept

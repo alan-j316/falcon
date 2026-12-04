@@ -26,12 +26,12 @@
 namespace flcn
 {
 
+
     /**
+     * @ingroup Falcon_Math_Quaternions
      * @brief Quaternion data structure.
-     *
      * @note While a quaternion can be initialized in any order <vector, scalar> or <scalar, vector>,
      *       it strictly follows the <vector, scalar> or <x, y, z, w> order internally.
-     *
      * @tparam T The numeric type of the real and complex components. Must satisfy @ref Arithmetic.
      *
      */
@@ -39,13 +39,17 @@ namespace flcn
     struct Quat
     {
 
+        /// @name Members
+        /// @{
+
         using ValueType = T; /// The numeric type of member variables.
 
+        /// @}
 
-        /**
-         * @addtogroup Falcon_Quaternion_Init
-         * @{
-         */
+
+
+        /// @name Constructors
+        /// @{
 
         /**
          * @brief Initialize an uninitialized @ref Quaternion instance.
@@ -97,14 +101,12 @@ namespace flcn
         template <Arithmetic U>
         [[nodiscard]] explicit constexpr Quat(const Quat<U>& other) noexcept;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Quaternion_Access
-         * @{
-         */
+        /// @name Accessors
+        /// @{
 
         /**
          * @brief Get the first vector component.
@@ -215,19 +217,17 @@ namespace flcn
          */
         [[nodiscard]] constexpr T getScalarPart() const noexcept;
 
-        /** @} */
+        /// @}
 
 
-        /**
-         * @addtogroup Falcon_Quaternion_Arithmetic
-         * @{
-         */
+
+        /// @name Arithmetic Operations
+        /// @{
 
         /**
          * @brief Compute the component-wise sum of two quaternions.
          *
          * @tparam U The numeric type of RHS quaternion. Must satisfy @ref StrictArithmetic.
-         *
          * @param[in] rhs The quaternion to add.
          *
          * @return A new @ref Quaternion with the component-wise sum.
@@ -242,7 +242,6 @@ namespace flcn
          * @brief Compute the component-wise sum of two quaternions in-place.
          *
          * @tparam U The numeric type of RHS quaternion. Must satisfy @ref StrictArithmetic.
-         *
          * @param[in] rhs The quaternion to add.
          *
          * @return A reference to this quaternion (*this).
@@ -256,7 +255,6 @@ namespace flcn
          * @brief Compute the component-wise difference between two quaternions.
          *
          * @tparam U The numeric type of RHS quaternion. Must satisfy @ref StrictArithmetic.
-         *
          * @param[in] rhs The quaternion to subtract.
          *
          * @return A new @ref Quaternion with the component-wise difference.
@@ -271,7 +269,6 @@ namespace flcn
          * @brief Compute the component-wise difference between two quaternions in-place.
          *
          * @tparam U The numeric type of RHS quaternion. Must satisfy @ref StrictArithmetic.
-         *
          * @param[in] rhs The quaternion to subtract.
          *
          * @return A reference to this quaternion (*this).
@@ -286,7 +283,6 @@ namespace flcn
          * @brief Compute the component-wise product of this quaternion with @p scalar.
          *
          * @tparam S The numeric type of RHS quaternion. Must satisfy @ref StrictArithmetic.
-         *
          * @param[in] scalar The scalar to multiply.
          *
          * @return A new @ref Quaternion scaled by @p scalar.
@@ -301,7 +297,6 @@ namespace flcn
          * @brief Compute the component-wise product of this quaternion with @p scalar in-place.
          *
          * @tparam S The numeric type of RHS quaternion. Must satisfy @ref StrictArithmetic.
-         *
          * @param[in] scalar The scalar to multiply.
          *
          * @return A reference to this quaternion (*this).
@@ -318,7 +313,6 @@ namespace flcn
          * @note Checks for division by zero and presence of NaN components in *Debug Mode*.
          *
          * @tparam S The numeric type of RHS quaternion. Must satisfy @ref StrictArithmetic.
-         *
          * @param[in] scalar The scalar to divide by.
          *
          * @return A new @ref Quaternion inverse-scaled by @p scalar.
@@ -335,7 +329,6 @@ namespace flcn
          * @note Checks for division by zero and presence of NaN components in *Debug Mode*.
          *
          * @tparam S The numeric type of RHS quaternion. Must satisfy @ref StrictArithmetic.
-         *
          * @param[in] scalar The scalar to divide by.
          *
          * @return A reference to this quaternion (*this).
@@ -348,7 +341,6 @@ namespace flcn
 
         /**
          * @brief Negate each component of this quaternion and return a new @ref Quaternion<T>.
-         *
          * @note Operation is restricted to numeric types via @ref SignedStrictArithmetic.
          *
          * @return A new @ref flcn::Quaternion with negated components.
@@ -356,24 +348,20 @@ namespace flcn
         [[nodiscard]] constexpr Quat operator-() const noexcept
             requires SignedStrictArithmetic<T>;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Quaternion_Equality
-         * @{
-         */
+        /// @name Equality Operations
+        /// @{
 
         /**
          * @brief Compare all components of this quaternion with @p rhs quaternion for equality.
          *        Perform a component-wise comparison and returns true only if every element pair
          *        satisfies the equality condition within the given @p epsilon.
-         *
          * @note To obtain a component-wise boolean mask, use @ref eq.
          *
          * @tparam U Numeric type of the RHS quaternion.
-         *
          * @param[in] rhs     The quaternion to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
          *                    Defaults to @ref DOUBLE_EPSILON or @ref FLOAT_EPSILON based on type promotion.
@@ -396,11 +384,9 @@ namespace flcn
          * @brief Compare all components of @p lhs quaternion with @p rhs quaternion for equality.
          *        Perform a component-wise comparison and returns `true` only if every element pair
          *        satisfies the equality condition within the given @p epsilon.
-         *
          * @note To obtain a component-wise boolean mask, use @ref eq.
          *
          * @tparam U Numeric type of the RHS quaternion.
-         *
          * @param[in] lhs     The quaternion to compare.
          * @param[in] rhs     The quaternion to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -424,11 +410,9 @@ namespace flcn
          * @brief Compare all components of this quaternion with @p rhs quaternion for inequality.
          *        Perform a component-wise comparison and returns `true` if any corresponding elements differ by more
          *        than @p epsilon.
-         *
          * @note To obtain a component-wise boolean mask, use @ref neq.
          *
          * @tparam U Numeric type of the RHS quaternion.
-         *
          * @param[in] rhs     The quaternion to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
          *                    Defaults to @ref DOUBLE_EPSILON or @ref FLOAT_EPSILON based on type promotion.
@@ -451,11 +435,9 @@ namespace flcn
          * @brief Compare all components of @p lhs quaternion with @p rhs quaternion for inequality.
          *        Perform a component-wise comparison and returns `true` if any corresponding elements differ by more
          *        than @p epsilon.
-         *
          * @note To obtain a component-wise boolean mask, use @ref neq.
          *
          * @tparam U Numeric type of the RHS quaternion.
-         *
          * @param[in] lhs     The quaternion to compare.
          * @param[in] rhs     The quaternion to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -478,11 +460,9 @@ namespace flcn
         /**
          * @brief Perform component-wise equality check between this quaternion and @p rhs quaternion.
          *        Compare each component pair and returns a boolean mask.
-         *
          * @note To obtain a single scalar result, use @ref allEq or @ref operator==.
          *
          * @tparam U Numeric type of the RHS quaternion.
-         *
          * @param[in] rhs     The quaternion to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
          *                    Defaults to @ref DOUBLE_EPSILON or @ref FLOAT_EPSILON based on type promotion.
@@ -506,7 +486,6 @@ namespace flcn
          *        Compare each component pair and returns a boolean mask.
          *
          * @tparam U Numeric type of the RHS quaternion.
-         *
          * @param[in] lhs     The quaternion to compare.
          * @param[in] rhs     The quaternion to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -529,11 +508,9 @@ namespace flcn
         /**
          * @brief Perform component-wise inequality check between this quaternion and @p rhs quaternion.
          *        Compare each component pair and returns a boolean mask.
-         *
          * @note To obtain a single scalar result, use @ref anyNeq or @ref operator!=.
          *
          * @tparam U Numeric type of the RHS quaternion.
-         *
          * @param[in] rhs     The quaternion to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
          *                    Defaults to @ref DOUBLE_EPSILON or @ref FLOAT_EPSILON based on type promotion.
@@ -557,7 +534,6 @@ namespace flcn
          *        Compare each component pair and returns a boolean mask.
          *
          * @tparam U Numeric type of the RHS quaternion.
-         *
          * @param[in] lhs     The quaternion to compare.
          * @param[in] rhs     The quaternion to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -580,11 +556,9 @@ namespace flcn
         /**
          * @brief Perform component-wise equality check between the vector part of this quaternion
          *        and @p rhs quaternion.
-         *
          * @note To obtain a single scalar result, use @ref allEq or @ref operator==.
          *
          * @tparam U Numeric type of the RHS quaternion.
-         *
          * @param[in] rhs     The quaternion to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
          *                    Defaults to @ref DOUBLE_EPSILON or @ref FLOAT_EPSILON based on type promotion.
@@ -607,7 +581,6 @@ namespace flcn
          * @brief Perform component-wise equality check between the vector part of @p lhs and @p rhs quaternion.
          *
          * @tparam U Numeric type of the RHS quaternion.
-         *
          * @param[in] lhs     The quaternion to compare.
          * @param[in] rhs     The quaternion to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -630,11 +603,9 @@ namespace flcn
         /**
          * @brief Perform component-wise inequality check between the vector part of this quaternion
          *        and @p rhs quaternion.
-         *
          * @note To obtain a single scalar result, use @ref allEq or @ref operator==.
          *
          * @tparam U Numeric type of the RHS quaternion.
-         *
          * @param[in] rhs     The quaternion to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
          *                    Defaults to @ref DOUBLE_EPSILON or @ref FLOAT_EPSILON based on type promotion.
@@ -657,7 +628,6 @@ namespace flcn
          * @brief Perform component-wise inequality check between the vector part of @p lhs and @p rhs quaternion.
          *
          * @tparam U Numeric type of the RHS quaternion.
-         *
          * @param[in] lhs     The quaternion to compare.
          * @param[in] rhs     The quaternion to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -679,11 +649,9 @@ namespace flcn
 
         /**
          * @copybrief allEq(const Quaternion<U>&, double) const
-         *
          * @note To obtain a component-wise boolean mask, use @ref eq.
          *
          * @tparam U Numeric type of the RHS quaternion.
-         *
          * @param[in] rhs The quaternion to compare against.
          *
          * @return True if all components are equivalent within the default epsilon.
@@ -695,11 +663,9 @@ namespace flcn
 
         /**
          * @copybrief anyNeq(const Quaternion<U>&, double) const
-         *
          * @note To obtain a component-wise boolean mask, use @ref eq.
          *
          * @tparam U Numeric type of the RHS quaternion.
-         *
          * @param[in] rhs The quaternion to compare against.
          *
          * @return True if any of the components are not equivalent within the default epsilon.
@@ -708,21 +674,17 @@ namespace flcn
             requires StrictSignedness<T, U>
         [[nodiscard]] constexpr bool operator!=(const Quat<U>& rhs) const noexcept;
 
-
-        /** @} */
-
+        /// @}
 
 
-        /**
-         * @addtogroup Falcon_Quaternion_Algebra
-         * @{
-         */
+
+        /// @name Quaternion Algebra
+        /// @{
 
         /**
          * @brief Compute the product of this quaternion with @p other quaternion.
          *
          * @tparam U The numeric type of RHS quaternion. Must satisfy @ref StrictArithmetic.
-         *
          * @param[in] other The quaternion to multiply.
          *
          * @return A new @ref Quaternion scaled by @p scalar.
@@ -737,7 +699,6 @@ namespace flcn
          * @brief Compute the product of this quaternion with @p other quaternion in-place.
          *
          * @tparam U The numeric type of RHS quaternion. Must satisfy @ref StrictArithmetic.
-         *
          * @param[in] other The quaternion to multiply.
          *
          * @return A reference to this quaternion (*this).
@@ -751,7 +712,6 @@ namespace flcn
         /**
          * @brief Compute the conjugate of this quaternion.
          *        \f$ \mathbf{q^*} = [\mathbf{v} \quad w]^* = [-\mathbf{v} \quad w] \f$
-         *
          * @note Operation is restricted to signed numeric types via @ref SignedStrictArithmetic.
          *
          * @return A new @ref flcn::Quaternion with negated vector components.
@@ -775,7 +735,6 @@ namespace flcn
         /**
          * @brief Compute the magnitude of this quaternion.
          *        \f$ \|\mathbf{q}\| = \sqrt{\mathbf{\|v\|^2} + w^2} \f$
-         *
          * @note To avoid precision loss, integral types are promoted to their
          *       corresponding floating-point representation via @ref Magnitude.
          * @note If you only want the magnitude squared, use @ref dot,
@@ -790,7 +749,6 @@ namespace flcn
         /**
          * @brief Compute the magnitude of @p quat.
          *        \f$ \|\mathbf{q}\| = \sqrt{\mathbf{\|v\|^2} + w^2} \f$
-         *
          * @note To avoid precision loss, integral types are promoted to their
          *       corresponding floating-point representation via @ref Magnitude.
          * @note If you only want the magnitude squared, use @ref dot,
@@ -807,10 +765,8 @@ namespace flcn
         /**
          * @brief Compute the inverse of this quaternion.
          *        \f$ \mathbf{q^{-1}} = \frac{\mathbf{q^*}}{\|q\|^2} \f$
-         *
          * @note To avoid precision loss, integral types are promoted to their
          *       corresponding floating-point representation via @ref Magnitude.
-         *
          * @note Operation is restricted to signed numeric types via @ref SignedStrictArithmetic.
          *
          * @return A new @ref flcn::Quaternion which satisfies q * inv(q) = [0 0 0 1].
@@ -822,10 +778,8 @@ namespace flcn
         /**
          * @brief Compute the inverse of a quaternion.
          *        \f$ \mathbf{q^{-1}} = \frac{\mathbf{q^*}}{\|q\|^2} \f$
-         *
          * @note To avoid precision loss, integral types are promoted to their
          *       corresponding floating-point representation via @ref Magnitude.
-         *
          * @note Operation is restricted to signed numeric types via @ref SignedStrictArithmetic.
          *
          * @return A new @ref flcn::Quaternion which satisfies q * inv(q) = [0 0 0 1].
@@ -833,19 +787,16 @@ namespace flcn
         [[nodiscard]] static constexpr Quat<Magnitude<T>> inverse(const Quat& quat) noexcept
             requires SignedStrictArithmetic<T>;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Quaternion_Vector_Algebra
-         * @{
-         */
+        /// @name Quaternion Vector Algebra
+        /// @{
 
         /**
          * @brief Compute the dot product with another quaternion.
          *        \f$ \mathbf{a} \cdot \mathbf{b} = \sum_{i=1}^{4} a_i b_i \f$
-         *
          * @note Promotes the result to the wider type using @ref PromotedValue_t<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
@@ -864,7 +815,6 @@ namespace flcn
         /**
          * @brief Compute the dot product of two quaternions.
          *        \f$ \mathbf{a} \cdot \mathbf{b} = \sum_{i=1}^{4} a_i b_i \f$
-         *
          * @note Promotes the result to the wider type using @ref PromotedValue_t<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
@@ -880,18 +830,15 @@ namespace flcn
         [[nodiscard]] static constexpr PromotedValue_t<T, U> dot(const Quat& lhs, const Quat<U>& rhs) noexcept
             requires StrictArithmetic<T>;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Quaternion_Utils
-         * @{
-         */
+        /// @name Utilities
+        /// @{
 
         /**
          * @brief Check if any component of this quaternion is an IEEE 754 infinity.
-         *
          * @note Always return false for integral types.
          *
          * @return True if at least one component is positive or negative infinity.
@@ -901,7 +848,6 @@ namespace flcn
 
         /**
          * @brief Check if any component of a quaternion is an IEEE 754 infinity.
-         *
          * @note Always return false for integral types.
          *
          * @param[in] quat The quaternion to evaluate for indefinite components.
@@ -913,7 +859,6 @@ namespace flcn
 
         /**
          * @brief Check if any component of this quaternion is an IEEE NaN(Not-a-Number).
-         *
          * @note Always return false for integral types.
          *
          * @return True if at least one component is NaN.
@@ -923,7 +868,6 @@ namespace flcn
 
         /**
          * @brief Check if any component of this quaternion is an IEEE NaN(Not-a-Number).
-         *
          * @note Always return false for integral types.
          *
          * @param[in] quat The quaternion to evaluate for NaN components.
@@ -932,13 +876,12 @@ namespace flcn
          */
         [[nodiscard]] static constexpr bool hasNaN(const Quat& quat) noexcept;
 
-        /** @} */
+        /// @}
 
 
-        /**
-         * @addtogroup Falcon_Quaternion_Const
-         * @{
-         */
+
+        /// @name Constants
+        /// @{
 
         /**
          * @brief A quaternion with zero vector part and unit scalar part (0i, 0j, 0k, 1).
@@ -963,20 +906,19 @@ namespace flcn
             requires StrictArithmetic<T>
         { return Quat{ T(0), T(0), T(0), T(0) }; }
 
-        /** @} */
+        /// @}
 
 
 
     private:
+        /// @name Members
         std::array<T, 4> _data;
     };
 
 
 
-    /**
-     * @addtogroup Falcon_Quaternion_Arithmetic
-     * @{
-     */
+    /// @addtogroup Falcon_Non_Member_Algebra
+    /// @{
 
     /**
      * @brief Compute the component-wise product of this quaternion with @p scalar.
@@ -992,18 +934,31 @@ namespace flcn
         requires StrictSignedness<T, S>
     constexpr PromotedQuaternion<T, S> operator*(S scalar, const Quat<T>& quat) noexcept;
 
-    /** @} */
+    /// @}
 
 
 
-    /** @brief Template deduction guide for Quaternion. */
+    /// @addtogroup Falcon_Template_Alias
+    /// @{
+
+    /** @brief Template deduction guide for Quaternion(T, T, T, T). */
     template <typename T>
         requires Arithmetic<T>
     Quat(T, T, T, T) -> Quat<T>;
 
+
+    /** @brief Template deduction guide for Quaternion(Vec<T>, T). */
     template <typename T>
         requires Arithmetic<T>
     Quat(Vec3<T>, T) -> Quat<T>;
+
+
+    /** @brief Template deduction guide for Quaternion(T, Vec<T>). */
+    template <typename T>
+        requires Arithmetic<T>
+    Quat(T, Vec3<T>) -> Quat<T>;
+
+    /// @}
 
 } // namespace flcn
 

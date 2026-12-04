@@ -4,6 +4,7 @@
  * @{
  *   @defgroup Falcon_Core_Config         Configuration & Macros
  *   @defgroup Falcon_Core_Bitwise        Bitwise Operations
+ *   @defgroup Falcon_Core_Message        Messages and Operation Statuses
  *   @defgroup Falcon_Core_Types          Types, Concepts & Constants
  *   @defgroup Falcon_Core_Scalar         Constexpr Scalar Math
  *   @defgroup Falcon_Core_Conversions    Unit Conversion Helpers
