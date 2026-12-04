@@ -20,17 +20,17 @@ namespace flcn
 {
     /// @addtogroup Falcon_Math_Functions
     /// @{
-    ///   @name Storage Accessors
-    ///   @{
+
+    /// @name Storage Accessors
+    /// @{
 
     /// @brief Get the internal storage of @p vec as a pointer.
     template <Arithmetic T>
-    [[nodiscard]] static constexpr const T* ptr(const Vec2<T>& vec) noexcept;
+    [[nodiscard]] constexpr T* ptr(Vec2<T>& vec) noexcept;
 
-
-    /// @brief Get the internal storage of @p vec as a pointer.
+    /// @brief Get the internal storage of @p vec as a pointer(const).
     template <Arithmetic T>
-    [[nodiscard]] static constexpr T* ptr(Vec2<T>& vec) noexcept;
+    [[nodiscard]] constexpr const T* ptr(const Vec2<T>& vec) noexcept;
 
 
 
@@ -45,7 +45,7 @@ namespace flcn
      * @warning @p pBuffer must be aligned to 16-byte boundary.
      *          If you want to store unaligned memory use @ref storeUnaligned.
      *
-     * @tparam T The numeric type of vector.
+     * @tparam T Numeric type of the vector.
      * @param[in] vec      The vector storage to access.
      * @param[out] pBuffer The buffer to store the vector's data elements to.
      *
@@ -63,7 +63,7 @@ namespace flcn
      * @endcode
      */
     template <Arithmetic T>
-    static constexpr void store(const simd::Vec2<T>& vec, T* pBuffer) noexcept;
+    constexpr void store(const simd::Vec2<T>& vec, T* pBuffer) noexcept;
 
 
     /**
@@ -76,7 +76,7 @@ namespace flcn
      * @note The buffer must be of an adequate size to store the contents.
      * @note No memory alignment necessary.
      *
-     * @tparam T The numeric type of vector.
+     * @tparam T Numeric type of the vector.
      * @param[in] vec      The vector storage to access.
      * @param[out] pBuffer The buffer to store the vector's data elements to.
      *
@@ -94,9 +94,10 @@ namespace flcn
      * @endcode
      */
     template <Arithmetic T>
-    static constexpr void storeUnaligned(const simd::Vec2<T>& vec, T* pBuffer) noexcept;
+    constexpr void storeUnaligned(const simd::Vec2<T>& vec, T* pBuffer) noexcept;
 
-    ///   @}
+    /// @}
+
     /// @}
 
 } // namespace flcn

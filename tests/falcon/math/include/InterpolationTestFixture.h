@@ -56,7 +56,7 @@ struct Vec4MixParams
 
 /**
  * @brief Test fixture for @ref flcn::Vec2 mix function.
- * @tparam T The numeric type of vector components.
+ * @tparam T Numeric type of the vector components.
  */
 template <typename T>
 class Vec2MixTests: public testing::Test
@@ -97,7 +97,7 @@ INSTANTIATE_TEST_SUITE_P(
 // ------------------------ VEC3 ------------------------
 /**
  * @brief Test fixture for @ref flcn::Vec3 mix function.
- * @tparam T The numeric type of vector components.
+ * @tparam T Numeric type of the vector components.
  */
 template <typename T>
 class Vec3MixTests: public testing::Test
@@ -144,7 +144,7 @@ INSTANTIATE_TEST_SUITE_P(Vec3MixTests, Vec3MixParameterizedTests,
 
 /**
  * @brief Test fixture for @ref flcn::Vec4 mix function.
- * @tparam T The numeric type of vector components.
+ * @tparam T Numeric type of the vector components.
  */
 template <typename T>
 class Vec4MixTests: public testing::Test
@@ -212,7 +212,7 @@ struct SimdVec3MixParams
 // ------------------------ VEC2(SIMD) ------------------------
 /**
  * @brief Test fixture for @ref flcn::simd::Vec2 mix function.
- * @tparam T The numeric type of vector components.
+ * @tparam T Numeric type of the vector components.
  */
 template <typename T>
 class SimdVec2MixTests: public testing::Test
@@ -253,7 +253,7 @@ INSTANTIATE_TEST_SUITE_P(
 
 /**
  * @brief Test fixture for @ref flcn::simd::Vec3 mix function.
- * @tparam T The numeric type of vector components.
+ * @tparam T Numeric type of the vector components.
  */
 template <typename T>
 class SimdVec3MixTests: public testing::Test

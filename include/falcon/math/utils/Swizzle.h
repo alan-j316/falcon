@@ -40,7 +40,7 @@ namespace flcn
      */
     template <size_t... Indices, Arithmetic T>
     [[nodiscard("Swizzling returns a new vector and does not mutate the original.")]]
-    static constexpr auto swizzle(const Vec2<T>& vec) noexcept;
+    constexpr auto swizzle(const Vec2<T>& vec) noexcept;
 
 
     /**
@@ -60,7 +60,7 @@ namespace flcn
      */
     template <size_t... Indices, Arithmetic T>
     [[nodiscard("Swizzling returns a new vector and does not mutate the original.")]]
-    static constexpr auto swizzle(const Vec3<T>& vec) noexcept;
+    constexpr auto swizzle(const Vec3<T>& vec) noexcept;
 
 
     /**
@@ -79,7 +79,7 @@ namespace flcn
      */
     template <size_t... Indices, Arithmetic T>
     [[nodiscard("Swizzling returns a new vector and does not mutate the original.")]]
-    static constexpr auto swizzle(const Vec4<T>& vec) noexcept;
+    constexpr auto swizzle(const Vec4<T>& vec) noexcept;
 
 
     /**
@@ -99,7 +99,7 @@ namespace flcn
      */
     template <size_t... Indices, Arithmetic T>
     [[nodiscard("Swizzling returns a new vector and does not mutate the original.")]]
-    static constexpr auto swizzle(const simd::Vec2<T>& vec) noexcept;
+    constexpr auto swizzle(const simd::Vec2<T>& vec) noexcept;
 
 
     /**
@@ -119,7 +119,7 @@ namespace flcn
      */
     template <size_t... Indices, Arithmetic T>
     [[nodiscard("Swizzling returns a new vector and does not mutate the original.")]]
-    static constexpr auto swizzle(const simd::Vec3<T>& vec) noexcept;
+    constexpr auto swizzle(const simd::Vec3<T>& vec) noexcept;
 
 } // namespace flcn
 

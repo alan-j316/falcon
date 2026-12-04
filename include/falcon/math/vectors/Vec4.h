@@ -1044,7 +1044,7 @@ namespace flcn
 
 
         /**
-         * @brief Compute the magnitude square (Euclidean Norm) of this vector.
+         * @brief Compute the squared magnitude(length) of this vector.
          *        \f$ \|\mathbf{v}\| = \mathbf{v} \cdot \mathbf{v} \f$
          *
          * @return The scalar magnitude of the vector.
@@ -1512,7 +1512,7 @@ namespace flcn
          *        \f]
          * @note Factor must be between 0.0f and 1.0f and must be a float.
          *
-         * @tparam F The numeric type of factor. Must satisfy `std::floating_point_v`.
+         * @tparam F Numeric type of the factor. Must satisfy `std::floating_point_v`.
          * @param vec The other vector.
          * @param factor The mix factor.
          *

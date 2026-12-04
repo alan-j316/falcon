@@ -17,11 +17,6 @@
 #include "falcon/math/vectors/simd/Vec3.h"
 
 
-/**
- *  @addtogroup Falcon_Math_Projection
- *  @{
- */
-
 namespace flcn
 {
     /// +---------------------------------------------------------------------------------------+

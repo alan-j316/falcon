@@ -982,7 +982,7 @@ namespace flcn::simd
 
 
         /**
-         * @brief Compute the magnitude square (Euclidean Norm) of this vector.
+         * @brief Compute the squared magnitude(length) of this vector.
          *        \f$ \|\mathbf{v}\| = \mathbf{v} \cdot \mathbf{v} \f$
          *
          * @return The scalar magnitude of the vector.

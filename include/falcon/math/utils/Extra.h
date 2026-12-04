@@ -4,7 +4,7 @@
  * @author Alan Abraham P Kochumon
  * @date Created on: December 01, 2026
  *
- * @brief $BRIEF$
+ * @brief Infinity and NaN check functions.
  *
  * @copyright Copyright (c) 2026 Alan Abraham P Kochumon
  */
@@ -17,10 +17,6 @@
 #include "falcon/math/vectors/simd/Vec2.h"
 #include "falcon/math/vectors/simd/Vec3.h"
 
-/**
- *  @addtogroup Falcon_Math_Extra
- *  @{
- */
 
 namespace flcn
 {
@@ -40,23 +36,23 @@ namespace flcn
      * @return True if at least one component is positive or negative infinity.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr bool hasInf(const Vec2<T>& vec) noexcept;
+    [[nodiscard]] constexpr bool hasInf(const Vec2<T>& vec) noexcept;
 
     /// @overload
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr bool hasInf(const Vec3<T>& vec) noexcept;
+    [[nodiscard]] constexpr bool hasInf(const Vec3<T>& vec) noexcept;
 
     /// @overload
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr bool hasInf(const Vec4<T>& vec) noexcept;
+    [[nodiscard]] constexpr bool hasInf(const Vec4<T>& vec) noexcept;
 
     /// @overload
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr bool hasInf(const simd::Vec2<T>& vec) noexcept;
+    [[nodiscard]] constexpr bool hasInf(const simd::Vec2<T>& vec) noexcept;
 
     /// @overload
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr bool hasInf(const simd::Vec3<T>& vec) noexcept;
+    [[nodiscard]] constexpr bool hasInf(const simd::Vec3<T>& vec) noexcept;
 
 
     /**
@@ -68,23 +64,23 @@ namespace flcn
      * @return True if at least one component is NaN.
      */
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr bool hasNaN(const Vec2<T>& vec) noexcept;
+    [[nodiscard]] constexpr bool hasNaN(const Vec2<T>& vec) noexcept;
 
     /// @overload
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr bool hasNaN(const Vec3<T>& vec) noexcept;
+    [[nodiscard]] constexpr bool hasNaN(const Vec3<T>& vec) noexcept;
 
     /// @overload
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr bool hasNaN(const Vec4<T>& vec) noexcept;
+    [[nodiscard]] constexpr bool hasNaN(const Vec4<T>& vec) noexcept;
 
     /// @overload
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr bool hasNaN(const simd::Vec2<T>& vec) noexcept;
+    [[nodiscard]] constexpr bool hasNaN(const simd::Vec2<T>& vec) noexcept;
 
     /// @overload
     template <StrictArithmetic T>
-    [[nodiscard]] static constexpr bool hasNaN(const simd::Vec3<T>& vec) noexcept;
+    [[nodiscard]] constexpr bool hasNaN(const simd::Vec3<T>& vec) noexcept;
 
     /// @} Infinity and NaN Checkers
 

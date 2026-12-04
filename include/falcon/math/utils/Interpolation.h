@@ -16,15 +16,8 @@
 #include "falcon/math/vectors/simd/Vec2.h"
 #include "falcon/math/vectors/simd/Vec3.h"
 
-
-/**
- *  @addtogroup Falcon_Math_Interpolation
- *  @{
- */
-
 namespace flcn
 {
-
     /// @addtogroup Falcon_Math_Functions
     /// @{
 
@@ -47,8 +40,8 @@ namespace flcn
     /**
      * @brief Linearly interpolate between @p vecA and @p vecB by @p factor.
      *
-     * @tparam T The numeric type of vector.
-     * @tparam F The numeric type of factor.
+     * @tparam T Numeric type of the vector.
+     * @tparam F Numeric type of the factor.
      * @param[in] vecA The first vector.
      * @param[in] vecB The second vector.
      * @param[in] factor The mix factor.

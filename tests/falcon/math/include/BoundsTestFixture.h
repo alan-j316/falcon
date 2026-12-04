@@ -29,7 +29,7 @@
 // ------------------------ VEC2 ------------------------
 /**
  * @brief Test fixture for @ref flcn::Vec2 min function.
- * @tparam T The numeric type of vector components.
+ * @tparam T Numeric type of the vector components.
  */
 template <typename T>
 class Vec2MinTests: public testing::Test
@@ -50,7 +50,7 @@ TYPED_TEST_SUITE(Vec2MinTests, SupportedArithmeticTypes);
 
 /**
  * @brief Test fixture for @ref flcn::Vec2 max function.
- * @tparam T The numeric type of vector components.
+ * @tparam T Numeric type of the vector components.
  */
 template <typename T>
 class Vec2MaxTests: public testing::Test
@@ -72,7 +72,7 @@ TYPED_TEST_SUITE(Vec2MaxTests, SupportedArithmeticTypes);
 // ------------------------ VEC3 ------------------------
 /**
  * @brief Test fixture for @ref flcn::Vec3 min function.
- * @tparam T The numeric type of vector components.
+ * @tparam T Numeric type of the vector components.
  */
 template <typename T>
 class Vec3MinTests: public testing::Test
@@ -93,7 +93,7 @@ TYPED_TEST_SUITE(Vec3MinTests, SupportedArithmeticTypes);
 
 /**
  * @brief Test fixture for @ref flcn::Vec3 max function.
- * @tparam T The numeric type of vector components.
+ * @tparam T Numeric type of the vector components.
  */
 template <typename T>
 class Vec3MaxTests: public testing::Test
@@ -115,7 +115,7 @@ TYPED_TEST_SUITE(Vec3MaxTests, SupportedArithmeticTypes);
 // ------------------------ VEC4 ------------------------
 /**
  * @brief Test fixture for @ref flcn::Vec4 min function.
- * @tparam T The numeric type of vector components.
+ * @tparam T Numeric type of the vector components.
  */
 template <typename T>
 class Vec4MinTests: public testing::Test
@@ -136,7 +136,7 @@ TYPED_TEST_SUITE(Vec4MinTests, SupportedArithmeticTypes);
 
 /**
  * @brief Test fixture for @ref flcn::Vec4 max function.
- * @tparam T The numeric type of vector components.
+ * @tparam T Numeric type of the vector components.
  */
 template <typename T>
 class Vec4MaxTests: public testing::Test
@@ -163,7 +163,7 @@ TYPED_TEST_SUITE(Vec4MaxTests, SupportedArithmeticTypes);
 // ------------------------ VEC2 (SIMD) ------------------------
 /**
  * @brief Test fixture for @ref flcn::simd::Vec2 min function.
- * @tparam T The numeric type of vector components.
+ * @tparam T Numeric type of the vector components.
  */
 template <typename T>
 class SimdVec2MinTests: public testing::Test
@@ -184,7 +184,7 @@ TYPED_TEST_SUITE(SimdVec2MinTests, SupportedArithmeticTypes);
 
 /**
  * @brief Test fixture for @ref flcn::simd::Vec2 max function.
- * @tparam T The numeric type of vector components.
+ * @tparam T Numeric type of the vector components.
  */
 template <typename T>
 class SimdVec2MaxTests: public testing::Test
@@ -207,7 +207,7 @@ TYPED_TEST_SUITE(SimdVec2MaxTests, SupportedArithmeticTypes);
 // ------------------------ VEC3 (SIMD) ------------------------
 /**
  * @brief Test fixture for @ref flcn::simd::Vec3 min function.
- * @tparam T The numeric type of vector components.
+ * @tparam T Numeric type of the vector components.
  */
 template <typename T>
 class SimdVec3MinTests: public testing::Test
@@ -228,7 +228,7 @@ TYPED_TEST_SUITE(SimdVec3MinTests, SupportedArithmeticTypes);
 
 /**
  * @brief Test fixture for @ref flcn::simd::Vec3 max function.
- * @tparam T The numeric type of vector components.
+ * @tparam T Numeric type of the vector components.
  */
 template <typename T>
 class SimdVec3MaxTests: public testing::Test
