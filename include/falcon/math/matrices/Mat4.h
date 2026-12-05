@@ -404,22 +404,22 @@ namespace flcn
         /**
          * @brief Transform the @p Vec **column vector** by this matrix.
          *
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} & A_{03} \\
-         *                 A_{10} & A_{11} & A_{12} & A_{13} \\
-         *                 A_{20} & A_{21} & A_{22} & A_{23} \\
-         *                 A_{30} & A_{31} & A_{32} & A_{33}
-         *            \end{bmatrix}
-         *            \cdot
-         *            \begin{bmatrix}
-         *                  x \\ y \\ z \\ w
-         *            \end{bmatrix}
-         *            =
-         *            \begin{bmatrix}
-         *                  x' \\ y' \\ z' \\ w'
-         *            \end{bmatrix}
-         *        \f$
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} & A_{03} \\
+         *          A_{10} & A_{11} & A_{12} & A_{13} \\
+         *          A_{20} & A_{21} & A_{22} & A_{23} \\
+         *          A_{30} & A_{31} & A_{32} & A_{33}
+         *     \end{bmatrix}
+         *     \cdot
+         *     \begin{bmatrix}
+         *           x \\ y \\ z \\ w
+         *     \end{bmatrix}
+         *     =
+         *     \begin{bmatrix}
+         *           x' \\ y' \\ z' \\ w'
+         *     \end{bmatrix}
+         * \f$
          *
          * @note Promotes the result to the wider type using @ref PromotedVec4<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
@@ -438,28 +438,28 @@ namespace flcn
         /**
          * @brief Compose this matrix with @p rhs matrix to form a new matrix.
          *
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} & A_{03} \\
-         *                 A_{10} & A_{11} & A_{12} & A_{13} \\
-         *                 A_{20} & A_{21} & A_{22} & A_{23} \\
-         *                 A_{30} & A_{31} & A_{32} & A_{33}
-         *            \end{bmatrix}
-         *            \cdot
-         *            \begin{bmatrix}
-         *                 B_{00} & B_{01} & B_{02} & B_{03} \\
-         *                 B_{10} & B_{11} & B_{12} & B_{13} \\
-         *                 B_{20} & B_{21} & B_{22} & B_{23} \\
-         *                 B_{30} & B_{31} & B_{32} & B_{33}
-         *            \end{bmatrix}
-         *            =
-         *            \begin{bmatrix}
-         *                 C_{00} & C_{01} & C_{02} & C_{03} \\
-         *                 C_{10} & C_{11} & C_{12} & C_{13} \\
-         *                 C_{20} & C_{21} & C_{22} & C_{23} \\
-         *                 C_{30} & C_{31} & C_{32} & C_{33}
-         *            \end{bmatrix}
-         *        \f$
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} & A_{03} \\
+         *          A_{10} & A_{11} & A_{12} & A_{13} \\
+         *          A_{20} & A_{21} & A_{22} & A_{23} \\
+         *          A_{30} & A_{31} & A_{32} & A_{33}
+         *     \end{bmatrix}
+         *     \cdot
+         *     \begin{bmatrix}
+         *          B_{00} & B_{01} & B_{02} & B_{03} \\
+         *          B_{10} & B_{11} & B_{12} & B_{13} \\
+         *          B_{20} & B_{21} & B_{22} & B_{23} \\
+         *          B_{30} & B_{31} & B_{32} & B_{33}
+         *     \end{bmatrix}
+         *     =
+         *     \begin{bmatrix}
+         *          C_{00} & C_{01} & C_{02} & C_{03} \\
+         *          C_{10} & C_{11} & C_{12} & C_{13} \\
+         *          C_{20} & C_{21} & C_{22} & C_{23} \\
+         *          C_{30} & C_{31} & C_{32} & C_{33}
+         *     \end{bmatrix}
+         * \f$
          *
          * @note Promotes the result to the wider type using @ref PromotedMat4<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
@@ -478,28 +478,28 @@ namespace flcn
         /**
          * @brief Compose this matrix with @p rhs matrix in-place.
          *
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} & A_{03} \\
-         *                 A_{10} & A_{11} & A_{12} & A_{13} \\
-         *                 A_{20} & A_{21} & A_{22} & A_{23} \\
-         *                 A_{30} & A_{31} & A_{32} & A_{33}
-         *            \end{bmatrix}
-         *            \cdot
-         *            \begin{bmatrix}
-         *                 B_{00} & B_{01} & B_{02} & B_{03} \\
-         *                 B_{10} & B_{11} & B_{12} & B_{13} \\
-         *                 B_{20} & B_{21} & B_{22} & B_{23} \\
-         *                 B_{30} & B_{31} & B_{32} & B_{33}
-         *            \end{bmatrix}
-         *            =
-         *            \begin{bmatrix}
-         *                 C_{00} & C_{01} & C_{02} & C_{03} \\
-         *                 C_{10} & C_{11} & C_{12} & C_{13} \\
-         *                 C_{20} & C_{21} & C_{22} & C_{23} \\
-         *                 C_{30} & C_{31} & C_{32} & C_{33}
-         *            \end{bmatrix}
-         *        \f$
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} & A_{03} \\
+         *          A_{10} & A_{11} & A_{12} & A_{13} \\
+         *          A_{20} & A_{21} & A_{22} & A_{23} \\
+         *          A_{30} & A_{31} & A_{32} & A_{33}
+         *     \end{bmatrix}
+         *     \cdot
+         *     \begin{bmatrix}
+         *          B_{00} & B_{01} & B_{02} & B_{03} \\
+         *          B_{10} & B_{11} & B_{12} & B_{13} \\
+         *          B_{20} & B_{21} & B_{22} & B_{23} \\
+         *          B_{30} & B_{31} & B_{32} & B_{33}
+         *     \end{bmatrix}
+         *     =
+         *     \begin{bmatrix}
+         *          C_{00} & C_{01} & C_{02} & C_{03} \\
+         *          C_{10} & C_{11} & C_{12} & C_{13} \\
+         *          C_{20} & C_{21} & C_{22} & C_{23} \\
+         *          C_{30} & C_{31} & C_{32} & C_{33}
+         *     \end{bmatrix}
+         * \f$
          *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
@@ -668,30 +668,32 @@ namespace flcn
         /**
          * @brief Compute the determinant (scaling factor) of this matrix.
          *
-         *        \f$
-         *            \begin{align*}
-         *                 \text{det(A)} &= A_{00} \begin{bmatrix}
-         *                                              A_{11} & A_{12} & A_{13} \\
-         *                                              A_{21} & A_{22} & A_{23} \\
-         *                                              A_{31} & A_{32} & A_{33}
-         *                                         \end{bmatrix} \\
-         *                               &- A_{01} \begin{bmatrix}
-         *                                              A_{10} & A_{12} & A_{13} \\
-         *                                              A_{20} & A_{22} & A_{23} \\
-         *                                              A_{30} & A_{32} & A_{33}
-         *                                         \end{bmatrix} \\
-         *                               &+ A_{02} \begin{bmatrix}
-         *                                              A_{10} & A_{11} & A_{13} \\
-         *                                              A_{20} & A_{21} & A_{23} \\
-         *                                              A_{30} & A_{31} & A_{33}
-         *                                         \end{bmatrix} \\
-         *                               &- A_{03} \begin{bmatrix}
-         *                                             A_{10} & A_{11} & A_{12} \\
-         *                                             A_{20} & A_{21} & A_{22} \\
-         *                                             A_{30} & A_{31} & A_{32}
-         *                                         \end{bmatrix}
-         *            \end{align*}
-         *        \f$
+         * \f{align*}{
+         * \det(A) &= A_{00}
+         * \begin{bmatrix}
+         *     A_{11} & A_{12} & A_{13} \\
+         *     A_{21} & A_{22} & A_{23} \\
+         *     A_{31} & A_{32} & A_{33}
+         * \end{bmatrix}
+         * - A_{01}
+         * \begin{bmatrix}
+         *     A_{10} & A_{12} & A_{13} \\
+         *     A_{20} & A_{22} & A_{23} \\
+         *     A_{30} & A_{32} & A_{33}
+         * \end{bmatrix} \\
+         * &\quad + A_{02}
+         * \begin{bmatrix}
+         *     A_{10} & A_{11} & A_{13} \\
+         *     A_{20} & A_{21} & A_{23} \\
+         *     A_{30} & A_{31} & A_{33}
+         * \end{bmatrix}
+         * - A_{03}
+         * \begin{bmatrix}
+         *     A_{10} & A_{11} & A_{12} \\
+         *     A_{20} & A_{21} & A_{22} \\
+         *     A_{30} & A_{31} & A_{32}
+         * \end{bmatrix}
+         * \f}
          *
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
          *
@@ -704,30 +706,33 @@ namespace flcn
         /**
          * @brief Compute the determinant (scaling factor) of @p matrix.
          *
-         *        \f[
-         *            \begin{align*}
-         *                 \text{det(A)} &= A_{00} \begin{bmatrix}
-         *                                              A_{11} & A_{12} & A_{13} \\
-         *                                              A_{21} & A_{22} & A_{23} \\
-         *                                              A_{31} & A_{32} & A_{33}
-         *                                         \end{bmatrix} \\
-         *                               &- A_{01} \begin{bmatrix}
-         *                                              A_{10} & A_{12} & A_{13} \\
-         *                                              A_{20} & A_{22} & A_{23} \\
-         *                                              A_{30} & A_{32} & A_{33}
-         *                                         \end{bmatrix} \\
-         *                               &+ A_{02} \begin{bmatrix}
-         *                                              A_{10} & A_{11} & A_{13} \\
-         *                                              A_{20} & A_{21} & A_{23} \\
-         *                                              A_{30} & A_{31} & A_{33}
-         *                                         \end{bmatrix} \\
-         *                               &- A_{03} \begin{bmatrix}
-         *                                             A_{10} & A_{11} & A_{12} \\
-         *                                             A_{20} & A_{21} & A_{22} \\
-         *                                             A_{30} & A_{31} & A_{32}
-         *                                         \end{bmatrix}
-         *            \end{align*}
-         *        \f]
+         * \f{align*}{
+         * \det(A) &= A_{00}
+         * \begin{bmatrix}
+         *     A_{11} & A_{12} & A_{13} \\
+         *     A_{21} & A_{22} & A_{23} \\
+         *     A_{31} & A_{32} & A_{33}
+         * \end{bmatrix}
+         * - A_{01}
+         * \begin{bmatrix}
+         *     A_{10} & A_{12} & A_{13} \\
+         *     A_{20} & A_{22} & A_{23} \\
+         *     A_{30} & A_{32} & A_{33}
+         * \end{bmatrix} \\
+         * &\quad + A_{02}
+         * \begin{bmatrix}
+         *     A_{10} & A_{11} & A_{13} \\
+         *     A_{20} & A_{21} & A_{23} \\
+         *     A_{30} & A_{31} & A_{33}
+         * \end{bmatrix}
+         * - A_{03}
+         * \begin{bmatrix}
+         *     A_{10} & A_{11} & A_{12} \\
+         *     A_{20} & A_{21} & A_{22} \\
+         *     A_{30} & A_{31} & A_{32}
+         * \end{bmatrix}
+         * \f}
+         *
          *
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
          *
@@ -742,21 +747,21 @@ namespace flcn
         /**
          * @brief Transpose this matrix by swapping its rows and columns.
          *
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} & A_{03} \\
-         *                 A_{10} & A_{11} & A_{12} & A_{13} \\
-         *                 A_{20} & A_{21} & A_{22} & A_{23} \\
-         *                 A_{30} & A_{31} & A_{32} & A_{33}
-         *            \end{bmatrix} ^ \top
-         *            =
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{10} & A_{20} & A_{30} \\
-         *                 A_{01} & A_{11} & A_{21} & A_{31} \\
-         *                 A_{02} & A_{12} & A_{22} & A_{32} \\
-         *                 A_{03} & A_{13} & A_{23} & A_{33}
-         *            \end{bmatrix}
-         *        \f$
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} & A_{03} \\
+         *          A_{10} & A_{11} & A_{12} & A_{13} \\
+         *          A_{20} & A_{21} & A_{22} & A_{23} \\
+         *          A_{30} & A_{31} & A_{32} & A_{33}
+         *     \end{bmatrix} ^ \top
+         *     =
+         *     \begin{bmatrix}
+         *          A_{00} & A_{10} & A_{20} & A_{30} \\
+         *          A_{01} & A_{11} & A_{21} & A_{31} \\
+         *          A_{02} & A_{12} & A_{22} & A_{32} \\
+         *          A_{03} & A_{13} & A_{23} & A_{33}
+         *     \end{bmatrix}
+         * \f$
          *
          * @return A new @ref Mat4 with its elements flipped along the diagonal.
          */
@@ -767,21 +772,21 @@ namespace flcn
         /**
          * @brief Transpose @p matrix by swapping its rows and columns.
          *
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} & A_{03} \\
-         *                 A_{10} & A_{11} & A_{12} & A_{13} \\
-         *                 A_{20} & A_{21} & A_{22} & A_{23} \\
-         *                 A_{30} & A_{31} & A_{32} & A_{33}
-         *            \end{bmatrix} ^ \top
-         *            =
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{10} & A_{20} & A_{30} \\
-         *                 A_{01} & A_{11} & A_{21} & A_{31} \\
-         *                 A_{02} & A_{12} & A_{22} & A_{32} \\
-         *                 A_{03} & A_{13} & A_{23} & A_{33}
-         *            \end{bmatrix}
-         *        \f$
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} & A_{03} \\
+         *          A_{10} & A_{11} & A_{12} & A_{13} \\
+         *          A_{20} & A_{21} & A_{22} & A_{23} \\
+         *          A_{30} & A_{31} & A_{32} & A_{33}
+         *     \end{bmatrix} ^ \top
+         *     =
+         *     \begin{bmatrix}
+         *          A_{00} & A_{10} & A_{20} & A_{30} \\
+         *          A_{01} & A_{11} & A_{21} & A_{31} \\
+         *          A_{02} & A_{12} & A_{22} & A_{32} \\
+         *          A_{03} & A_{13} & A_{23} & A_{33}
+         *     \end{bmatrix}
+         * \f$
          *
          * @param[in] matrix The matrix to transpose.
          *
@@ -794,26 +799,25 @@ namespace flcn
         /**
          * @brief Compute the inverse of this matrix.
          *
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} & A_{03} \\
-         *                 A_{10} & A_{11} & A_{12} & A_{13} \\
-         *                 A_{20} & A_{21} & A_{22} & A_{23} \\
-         *                 A_{30} & A_{31} & A_{32} & A_{33}
-         *            \end{bmatrix}^{-1}
-         *            =
-         *            \frac{1}{det(A)}
-         *            \begin{bmatrix}
-         *                     C_{00} & C_{10} & C_{20} & C_{30} \\
-         *                     C_{01} & C_{11} & C_{21} & C_{31} \\
-         *                     C_{02} & C_{12} & C_{22} & C_{32} \\
-         *                     C_{03} & C_{13} & C_{23} & C_{33}
-         *            \end{bmatrix}
-         *            \\
-         *            \begin{text}
-         *                where C_{ij} = [\text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
-         *            \end{text}
-         *        \f$
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} & A_{03} \\
+         *          A_{10} & A_{11} & A_{12} & A_{13} \\
+         *          A_{20} & A_{21} & A_{22} & A_{23} \\
+         *          A_{30} & A_{31} & A_{32} & A_{33}
+         *     \end{bmatrix}^{-1}
+         *     =
+         *     \frac{1}{det(A)}
+         *     \begin{bmatrix}
+         *              C_{00} & C_{10} & C_{20} & C_{30} \\
+         *              C_{01} & C_{11} & C_{21} & C_{31} \\
+         *              C_{02} & C_{12} & C_{22} & C_{32} \\
+         *              C_{03} & C_{13} & C_{23} & C_{33}
+         *     \end{bmatrix}
+         * \f$
+         *     where C_{ij} = [\text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
+         * \f$
+         * \f$
          *
          * @note Promotes the result to a floating point result using @ref Magnitude.
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
@@ -829,26 +833,26 @@ namespace flcn
         /**
          * @brief Compute the inverse of a matrix.
          *
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} & A_{03} \\
-         *                 A_{10} & A_{11} & A_{12} & A_{13} \\
-         *                 A_{20} & A_{21} & A_{22} & A_{23} \\
-         *                 A_{30} & A_{31} & A_{32} & A_{33}
-         *            \end{bmatrix}^{-1}
-         *            =
-         *            \frac{1}{det(A)}
-         *            \begin{bmatrix}
-         *                     C_{00} & C_{10} & C_{20} & C_{30} \\
-         *                     C_{01} & C_{11} & C_{21} & C_{31} \\
-         *                     C_{02} & C_{12} & C_{22} & C_{32} \\
-         *                     C_{03} & C_{13} & C_{23} & C_{33}
-         *            \end{bmatrix}
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} & A_{03} \\
+         *          A_{10} & A_{11} & A_{12} & A_{13} \\
+         *          A_{20} & A_{21} & A_{22} & A_{23} \\
+         *          A_{30} & A_{31} & A_{32} & A_{33}
+         *     \end{bmatrix}^{-1}
+         *     =
+         *     \frac{1}{det(A)}
+         *     \begin{bmatrix}
+         *              C_{00} & C_{10} & C_{20} & C_{30} \\
+         *              C_{01} & C_{11} & C_{21} & C_{31} \\
+         *              C_{02} & C_{12} & C_{22} & C_{32} \\
+         *              C_{03} & C_{13} & C_{23} & C_{33}
+         *     \end{bmatrix}
          *
-         *            \begin{text}
-         *                where C_{ij} = [\text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
-         *            \end{text}
-         *        \f$
+         * \f$
+         * \f$
+         *     where C_{ij} = [\text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
+         * \f$
          *
          * @note Promotes the result to a floating point result using @ref Magnitude.
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
@@ -866,26 +870,26 @@ namespace flcn
         /**
          * @brief Compute the inverse of this matrix.
          *
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} & A_{03} \\
-         *                 A_{10} & A_{11} & A_{12} & A_{13} \\
-         *                 A_{20} & A_{21} & A_{22} & A_{23} \\
-         *                 A_{30} & A_{31} & A_{32} & A_{33}
-         *            \end{bmatrix}^{-1}
-         *            =
-         *            \frac{1}{det(A)}
-         *            \begin{bmatrix}
-         *                     C_{00} & C_{10} & C_{20} & C_{30} \\
-         *                     C_{01} & C_{11} & C_{21} & C_{31} \\
-         *                     C_{02} & C_{12} & C_{22} & C_{32} \\
-         *                     C_{03} & C_{13} & C_{23} & C_{33}
-         *            \end{bmatrix}
-         *            \\
-         *            \begin{text}
-         *                where C_{ij} = [\text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
-         *            \end{text}
-         *        \f$
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} & A_{03} \\
+         *          A_{10} & A_{11} & A_{12} & A_{13} \\
+         *          A_{20} & A_{21} & A_{22} & A_{23} \\
+         *          A_{30} & A_{31} & A_{32} & A_{33}
+         *     \end{bmatrix}^{-1}
+         *     =
+         *     \frac{1}{det(A)}
+         *     \begin{bmatrix}
+         *              C_{00} & C_{10} & C_{20} & C_{30} \\
+         *              C_{01} & C_{11} & C_{21} & C_{31} \\
+         *              C_{02} & C_{12} & C_{22} & C_{32} \\
+         *              C_{03} & C_{13} & C_{23} & C_{33}
+         *     \end{bmatrix}
+         * \f$
+         *     where C_{ij} = [\text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
+         * \f$
+         * \f$
+         *
          * @note If the determinant is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
          * @note Promotes the result to a floating point result using @ref Magnitude.
@@ -905,26 +909,25 @@ namespace flcn
         /**
          * @brief Compute the inverse of @p matrix.
          *
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} & A_{03} \\
-         *                 A_{10} & A_{11} & A_{12} & A_{13} \\
-         *                 A_{20} & A_{21} & A_{22} & A_{23} \\
-         *                 A_{30} & A_{31} & A_{32} & A_{33}
-         *            \end{bmatrix}^{-1}
-         *            =
-         *            \frac{1}{det(A)}
-         *            \begin{bmatrix}
-         *                     C_{00} & C_{10} & C_{20} & C_{30} \\
-         *                     C_{01} & C_{11} & C_{21} & C_{31} \\
-         *                     C_{02} & C_{12} & C_{22} & C_{32} \\
-         *                     C_{03} & C_{13} & C_{23} & C_{33}
-         *            \end{bmatrix}
-         *            \\
-         *            \begin{text}
-         *                where C_{ij} = [\text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
-         *            \end{text}
-         *        \f$
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} & A_{03} \\
+         *          A_{10} & A_{11} & A_{12} & A_{13} \\
+         *          A_{20} & A_{21} & A_{22} & A_{23} \\
+         *          A_{30} & A_{31} & A_{32} & A_{33}
+         *     \end{bmatrix}^{-1}
+         *     =
+         *     \frac{1}{det(A)}
+         *     \begin{bmatrix}
+         *              C_{00} & C_{10} & C_{20} & C_{30} \\
+         *              C_{01} & C_{11} & C_{21} & C_{31} \\
+         *              C_{02} & C_{12} & C_{22} & C_{32} \\
+         *              C_{03} & C_{13} & C_{23} & C_{33}
+         *     \end{bmatrix}
+         * \f$
+         *     where C_{ij} = [\text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
+         * \f$
+         * \f$
          *
          * @note If the determinant is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
@@ -946,26 +949,25 @@ namespace flcn
         /**
          * @brief Compute the inverse of this matrix and set @p status to the matrix inversion result.
          *
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} & A_{03} \\
-         *                 A_{10} & A_{11} & A_{12} & A_{13} \\
-         *                 A_{20} & A_{21} & A_{22} & A_{23} \\
-         *                 A_{30} & A_{31} & A_{32} & A_{33}
-         *            \end{bmatrix}^{-1}
-         *            =
-         *            \frac{1}{det(A)}
-         *            \begin{bmatrix}
-         *                     C_{00} & C_{10} & C_{20} & C_{30} \\
-         *                     C_{01} & C_{11} & C_{21} & C_{31} \\
-         *                     C_{02} & C_{12} & C_{22} & C_{32} \\
-         *                     C_{03} & C_{13} & C_{23} & C_{33}
-         *            \end{bmatrix}
-         *            \\
-         *            \begin{text}
-         *                where C_{ij} = [\text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
-         *            \end{text}
-         *        \f$
+         * \f[
+         * \begin{bmatrix}
+         *      A_{00} & A_{01} & A_{02} & A_{03} \\
+         *      A_{10} & A_{11} & A_{12} & A_{13} \\
+         *      A_{20} & A_{21} & A_{22} & A_{23} \\
+         *      A_{30} & A_{31} & A_{32} & A_{33}
+         * \end{bmatrix}^{-1}
+         * =
+         * \frac{1}{det(A)}
+         * \begin{bmatrix}
+         *          C_{00} & C_{10} & C_{20} & C_{30} \\
+         *          C_{01} & C_{11} & C_{21} & C_{31} \\
+         *          C_{02} & C_{12} & C_{22} & C_{32} \\
+         *          C_{03} & C_{13} & C_{23} & C_{33}
+         * \end{bmatrix}
+         * \f]
+         * \f{align*}{
+         *     where C_{ij} = [\text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
+         * \f}
          *
          * @note If the determinant is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
@@ -989,26 +991,25 @@ namespace flcn
         /**
          * @brief Safely compute the inverse of @p matrix and set @p status to the matrix inversion result.
          *
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} & A_{03} \\
-         *                 A_{10} & A_{11} & A_{12} & A_{13} \\
-         *                 A_{20} & A_{21} & A_{22} & A_{23} \\
-         *                 A_{30} & A_{31} & A_{32} & A_{33}
-         *            \end{bmatrix}^{-1}
-         *            =
-         *            \frac{1}{det(A)}
-         *            \begin{bmatrix}
-         *                     C_{00} & C_{10} & C_{20} & C_{30} \\
-         *                     C_{01} & C_{11} & C_{21} & C_{31} \\
-         *                     C_{02} & C_{12} & C_{22} & C_{32} \\
-         *                     C_{03} & C_{13} & C_{23} & C_{33}
-         *            \end{bmatrix}
-         *            \\
-         *            \begin{text}
-         *                where C_{ij} = [\text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
-         *            \end{text}
-         *        \f$
+         * \f[
+         * \begin{bmatrix}
+         *      A_{00} & A_{01} & A_{02} & A_{03} \\
+         *      A_{10} & A_{11} & A_{12} & A_{13} \\
+         *      A_{20} & A_{21} & A_{22} & A_{23} \\
+         *      A_{30} & A_{31} & A_{32} & A_{33}
+         * \end{bmatrix}^{-1}
+         * =
+         * \frac{1}{det(A)}
+         * \begin{bmatrix}
+         *          C_{00} & C_{10} & C_{20} & C_{30} \\
+         *          C_{01} & C_{11} & C_{21} & C_{31} \\
+         *          C_{02} & C_{12} & C_{22} & C_{32} \\
+         *          C_{03} & C_{13} & C_{23} & C_{33}
+         * \end{bmatrix}
+         * \f]
+         * \f{align*}{
+         *     where C_{ij} = [\text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
+         * \f}
          *
          * @note If the determinant is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
@@ -1104,7 +1105,8 @@ namespace flcn
 
         /**
          * @brief Write the matrix to an output stream in **row-major** order.
-         *        Format the matrix as
+         *        Format the matrix as:
+         *
          *        \f$
          *            \begin{bmatrix}
          *                 A_{00} & A_{10} & A_{20} & A_{30} \\
@@ -1377,6 +1379,7 @@ namespace flcn
          *          - **Right-Handed (Default):** Anticlockwise Rotation
          *          - **Left-Handed (FALCON_LEFT_HANDED):** Clockwise Rotation
          *          - Uses Rodrigues' formula
+         *
          *            \f$
          *            \textbf{v}_{Rot} =
          *                              \textbf{v} \cos{\theta} +
@@ -1413,6 +1416,7 @@ namespace flcn
          *          - **Right-Handed (Default):** Anticlockwise Rotation
          *          - **Left-Handed (FALCON_LEFT_HANDED):** Clockwise Rotation
          *          - Uses Rodrigues' formula
+         *
          *            \f$
          *            \textbf{v}_{Rot} =
          *                              \textbf{v} \cos{\theta} +
@@ -1794,22 +1798,23 @@ namespace flcn
 
     /**
      * @brief Transform the @p Vec **row vector** by @p matrix.
-     *        \f$
-     *            \begin{bmatrix}
-     *                x & y & z & w
-     *            \end{bmatrix}
-     *            \cdot
-     *            \begin{bmatrix}
-     *                A_{00} & A_{01} & A_{02} & A_{03} \\
-     *                A_{10} & A_{11} & A_{12} & A_{13} \\
-     *                A_{20} & A_{21} & A_{22} & A_{23} \\
-     *                A_{30} & A_{31} & A_{32} & A_{33}
-     *            \end{bmatrix}
-     *            =
-     *            \begin{bmatrix}
-     *                x' & y' & z' & w'
-     *            \end{bmatrix}
-     *        \f$
+     *
+     * \f$
+     *     \begin{bmatrix}
+     *         x & y & z & w
+     *     \end{bmatrix}
+     *     \cdot
+     *     \begin{bmatrix}
+     *         A_{00} & A_{01} & A_{02} & A_{03} \\
+     *         A_{10} & A_{11} & A_{12} & A_{13} \\
+     *         A_{20} & A_{21} & A_{22} & A_{23} \\
+     *         A_{30} & A_{31} & A_{32} & A_{33}
+     *     \end{bmatrix}
+     *     =
+     *     \begin{bmatrix}
+     *         x' & y' & z' & w'
+     *     \end{bmatrix}
+     * \f$
      *
      * @note Promotes the result to the wider type using @ref PromotedVec4<T, S>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
@@ -1827,22 +1832,23 @@ namespace flcn
 
     /**
      * @brief Transform the @p Vec **row vector** by @p matrix.
-     *        \f$
-     *            \begin{bmatrix}
-     *                x & y & z & w
-     *            \end{bmatrix}
-     *            \cdot
-     *            \begin{bmatrix}
-     *                A_{00} & A_{01} & A_{02} & A_{03} \\
-     *                A_{10} & A_{11} & A_{12} & A_{13} \\
-     *                A_{20} & A_{21} & A_{22} & A_{23} \\
-     *                A_{30} & A_{31} & A_{32} & A_{33}
-     *            \end{bmatrix}
-     *            =
-     *            \begin{bmatrix}
-     *                x' & y' & z' & w'
-     *            \end{bmatrix}
-     *        \f$
+     *
+     * \f$
+     *     \begin{bmatrix}
+     *         x & y & z & w
+     *     \end{bmatrix}
+     *     \cdot
+     *     \begin{bmatrix}
+     *         A_{00} & A_{01} & A_{02} & A_{03} \\
+     *         A_{10} & A_{11} & A_{12} & A_{13} \\
+     *         A_{20} & A_{21} & A_{22} & A_{23} \\
+     *         A_{30} & A_{31} & A_{32} & A_{33}
+     *     \end{bmatrix}
+     *     =
+     *     \begin{bmatrix}
+     *         x' & y' & z' & w'
+     *     \end{bmatrix}
+     * \f$
      *
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
