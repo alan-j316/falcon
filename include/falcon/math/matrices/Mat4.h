@@ -668,32 +668,32 @@ namespace flcn
         /**
          * @brief Compute the determinant (scaling factor) of this matrix.
          *
-         * \f{align*}{
-         * \det(A) &= A_{00}
-         * \begin{bmatrix}
-         *     A_{11} & A_{12} & A_{13} \\
-         *     A_{21} & A_{22} & A_{23} \\
-         *     A_{31} & A_{32} & A_{33}
-         * \end{bmatrix}
-         * - A_{01}
-         * \begin{bmatrix}
-         *     A_{10} & A_{12} & A_{13} \\
-         *     A_{20} & A_{22} & A_{23} \\
-         *     A_{30} & A_{32} & A_{33}
-         * \end{bmatrix} \\
-         * &\quad + A_{02}
-         * \begin{bmatrix}
-         *     A_{10} & A_{11} & A_{13} \\
-         *     A_{20} & A_{21} & A_{23} \\
-         *     A_{30} & A_{31} & A_{33}
-         * \end{bmatrix}
-         * - A_{03}
-         * \begin{bmatrix}
-         *     A_{10} & A_{11} & A_{12} \\
-         *     A_{20} & A_{21} & A_{22} \\
-         *     A_{30} & A_{31} & A_{32}
-         * \end{bmatrix}
-         * \f}
+         * \f[
+         *     \det(A) = A_{00}
+         *         \begin{bmatrix}
+         *             A_{11} & A_{12} & A_{13} \\
+         *             A_{21} & A_{22} & A_{23} \\
+         *             A_{31} & A_{32} & A_{33}
+         *         \end{bmatrix}
+         *     - A_{01}
+         *         \begin{bmatrix}
+         *             A_{10} & A_{12} & A_{13} \\
+         *             A_{20} & A_{22} & A_{23} \\
+         *             A_{30} & A_{32} & A_{33}
+         *         \end{bmatrix} \\
+         *     + A_{02}
+         *         \begin{bmatrix}
+         *             A_{10} & A_{11} & A_{13} \\
+         *             A_{20} & A_{21} & A_{23} \\
+         *             A_{30} & A_{31} & A_{33}
+         *         \end{bmatrix}
+         *     - A_{03}
+         *         \begin{bmatrix}
+         *             A_{10} & A_{11} & A_{12} \\
+         *             A_{20} & A_{21} & A_{22} \\
+         *             A_{30} & A_{31} & A_{32}
+         *         \end{bmatrix}
+         * \f]
          *
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
          *
@@ -706,33 +706,32 @@ namespace flcn
         /**
          * @brief Compute the determinant (scaling factor) of @p matrix.
          *
-         * \f{align*}{
-         * \det(A) &= A_{00}
-         * \begin{bmatrix}
-         *     A_{11} & A_{12} & A_{13} \\
-         *     A_{21} & A_{22} & A_{23} \\
-         *     A_{31} & A_{32} & A_{33}
-         * \end{bmatrix}
-         * - A_{01}
-         * \begin{bmatrix}
-         *     A_{10} & A_{12} & A_{13} \\
-         *     A_{20} & A_{22} & A_{23} \\
-         *     A_{30} & A_{32} & A_{33}
-         * \end{bmatrix} \\
-         * &\quad + A_{02}
-         * \begin{bmatrix}
-         *     A_{10} & A_{11} & A_{13} \\
-         *     A_{20} & A_{21} & A_{23} \\
-         *     A_{30} & A_{31} & A_{33}
-         * \end{bmatrix}
-         * - A_{03}
-         * \begin{bmatrix}
-         *     A_{10} & A_{11} & A_{12} \\
-         *     A_{20} & A_{21} & A_{22} \\
-         *     A_{30} & A_{31} & A_{32}
-         * \end{bmatrix}
-         * \f}
-         *
+         * \f[
+         *     \det(A) = A_{00}
+         *         \begin{bmatrix}
+         *             A_{11} & A_{12} & A_{13} \\
+         *             A_{21} & A_{22} & A_{23} \\
+         *             A_{31} & A_{32} & A_{33}
+         *         \end{bmatrix}
+         *     - A_{01}
+         *         \begin{bmatrix}
+         *             A_{10} & A_{12} & A_{13} \\
+         *             A_{20} & A_{22} & A_{23} \\
+         *             A_{30} & A_{32} & A_{33}
+         *         \end{bmatrix} \\
+         *     + A_{02}
+         *         \begin{bmatrix}
+         *             A_{10} & A_{11} & A_{13} \\
+         *             A_{20} & A_{21} & A_{23} \\
+         *             A_{30} & A_{31} & A_{33}
+         *         \end{bmatrix}
+         *     - A_{03}
+         *         \begin{bmatrix}
+         *             A_{10} & A_{11} & A_{12} \\
+         *             A_{20} & A_{21} & A_{22} \\
+         *             A_{30} & A_{31} & A_{32}
+         *         \end{bmatrix}
+         * \f]
          *
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
          *
@@ -799,7 +798,7 @@ namespace flcn
         /**
          * @brief Compute the inverse of this matrix.
          *
-         * \f$
+         * \f[
          *     \begin{bmatrix}
          *          A_{00} & A_{01} & A_{02} & A_{03} \\
          *          A_{10} & A_{11} & A_{12} & A_{13} \\
@@ -814,10 +813,9 @@ namespace flcn
          *              C_{02} & C_{12} & C_{22} & C_{32} \\
          *              C_{03} & C_{13} & C_{23} & C_{33}
          *     \end{bmatrix}
-         * \f$
-         *     where C_{ij} = [\text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
-         * \f$
-         * \f$
+         *
+         *     where \quad C_{ij} = \text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
+         * \f]
          *
          * @note Promotes the result to a floating point result using @ref Magnitude.
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
@@ -833,7 +831,7 @@ namespace flcn
         /**
          * @brief Compute the inverse of a matrix.
          *
-         * \f$
+         * \f[
          *     \begin{bmatrix}
          *          A_{00} & A_{01} & A_{02} & A_{03} \\
          *          A_{10} & A_{11} & A_{12} & A_{13} \\
@@ -849,10 +847,8 @@ namespace flcn
          *              C_{03} & C_{13} & C_{23} & C_{33}
          *     \end{bmatrix}
          *
-         * \f$
-         * \f$
-         *     where C_{ij} = [\text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
-         * \f$
+         *     where \quad C_{ij} = \text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
+         * \f]
          *
          * @note Promotes the result to a floating point result using @ref Magnitude.
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
@@ -870,7 +866,7 @@ namespace flcn
         /**
          * @brief Compute the inverse of this matrix.
          *
-         * \f$
+         * \f[
          *     \begin{bmatrix}
          *          A_{00} & A_{01} & A_{02} & A_{03} \\
          *          A_{10} & A_{11} & A_{12} & A_{13} \\
@@ -885,10 +881,9 @@ namespace flcn
          *              C_{02} & C_{12} & C_{22} & C_{32} \\
          *              C_{03} & C_{13} & C_{23} & C_{33}
          *     \end{bmatrix}
-         * \f$
-         *     where C_{ij} = [\text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
-         * \f$
-         * \f$
+         *
+         *     where \quad C_{ij} = \text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
+         * \f]
          *
          * @note If the determinant is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
@@ -909,7 +904,7 @@ namespace flcn
         /**
          * @brief Compute the inverse of @p matrix.
          *
-         * \f$
+         * \f[
          *     \begin{bmatrix}
          *          A_{00} & A_{01} & A_{02} & A_{03} \\
          *          A_{10} & A_{11} & A_{12} & A_{13} \\
@@ -924,10 +919,9 @@ namespace flcn
          *              C_{02} & C_{12} & C_{22} & C_{32} \\
          *              C_{03} & C_{13} & C_{23} & C_{33}
          *     \end{bmatrix}
-         * \f$
-         *     where C_{ij} = [\text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
-         * \f$
-         * \f$
+         *
+         *     where \quad C_{ij} = \text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
+         * \f]
          *
          * @note If the determinant is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
@@ -950,24 +944,23 @@ namespace flcn
          * @brief Compute the inverse of this matrix and set @p status to the matrix inversion result.
          *
          * \f[
-         * \begin{bmatrix}
-         *      A_{00} & A_{01} & A_{02} & A_{03} \\
-         *      A_{10} & A_{11} & A_{12} & A_{13} \\
-         *      A_{20} & A_{21} & A_{22} & A_{23} \\
-         *      A_{30} & A_{31} & A_{32} & A_{33}
-         * \end{bmatrix}^{-1}
-         * =
-         * \frac{1}{det(A)}
-         * \begin{bmatrix}
-         *          C_{00} & C_{10} & C_{20} & C_{30} \\
-         *          C_{01} & C_{11} & C_{21} & C_{31} \\
-         *          C_{02} & C_{12} & C_{22} & C_{32} \\
-         *          C_{03} & C_{13} & C_{23} & C_{33}
-         * \end{bmatrix}
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} & A_{03} \\
+         *          A_{10} & A_{11} & A_{12} & A_{13} \\
+         *          A_{20} & A_{21} & A_{22} & A_{23} \\
+         *          A_{30} & A_{31} & A_{32} & A_{33}
+         *     \end{bmatrix}^{-1}
+         *     =
+         *     \frac{1}{det(A)}
+         *     \begin{bmatrix}
+         *              C_{00} & C_{10} & C_{20} & C_{30} \\
+         *              C_{01} & C_{11} & C_{21} & C_{31} \\
+         *              C_{02} & C_{12} & C_{22} & C_{32} \\
+         *              C_{03} & C_{13} & C_{23} & C_{33}
+         *     \end{bmatrix}
+         *
+         *     where \quad C_{ij} = \text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
          * \f]
-         * \f{align*}{
-         *     where C_{ij} = [\text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
-         * \f}
          *
          * @note If the determinant is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
@@ -992,24 +985,23 @@ namespace flcn
          * @brief Safely compute the inverse of @p matrix and set @p status to the matrix inversion result.
          *
          * \f[
-         * \begin{bmatrix}
-         *      A_{00} & A_{01} & A_{02} & A_{03} \\
-         *      A_{10} & A_{11} & A_{12} & A_{13} \\
-         *      A_{20} & A_{21} & A_{22} & A_{23} \\
-         *      A_{30} & A_{31} & A_{32} & A_{33}
-         * \end{bmatrix}^{-1}
-         * =
-         * \frac{1}{det(A)}
-         * \begin{bmatrix}
-         *          C_{00} & C_{10} & C_{20} & C_{30} \\
-         *          C_{01} & C_{11} & C_{21} & C_{31} \\
-         *          C_{02} & C_{12} & C_{22} & C_{32} \\
-         *          C_{03} & C_{13} & C_{23} & C_{33}
-         * \end{bmatrix}
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} & A_{03} \\
+         *          A_{10} & A_{11} & A_{12} & A_{13} \\
+         *          A_{20} & A_{21} & A_{22} & A_{23} \\
+         *          A_{30} & A_{31} & A_{32} & A_{33}
+         *     \end{bmatrix}^{-1}
+         *     =
+         *     \frac{1}{det(A)}
+         *     \begin{bmatrix}
+         *              C_{00} & C_{10} & C_{20} & C_{30} \\
+         *              C_{01} & C_{11} & C_{21} & C_{31} \\
+         *              C_{02} & C_{12} & C_{22} & C_{32} \\
+         *              C_{03} & C_{13} & C_{23} & C_{33}
+         *     \end{bmatrix}
+         *
+         *     where \quad C_{ij} = \text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
          * \f]
-         * \f{align*}{
-         *     where C_{ij} = [\text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
-         * \f}
          *
          * @note If the determinant is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.

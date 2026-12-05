@@ -315,7 +315,7 @@ namespace flcn
         /**
          * @brief Compute the inverse of this transform.
          *
-         * \f$
+         * \f[
          *     \begin{bmatrix}
          *          A_{00} & A_{01} & A_{02} & A_{03} \\
          *          A_{10} & A_{11} & A_{12} & A_{13} \\
@@ -330,10 +330,9 @@ namespace flcn
          *              C_{02} & C_{12} & C_{22} & C_{32} \\
          *              C_{03} & C_{13} & C_{23} & C_{33}
          *     \end{bmatrix}
-         * \f{align*}{
-         *     where C_{ij} = \text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
-         * \f}
-         * \f$
+         *
+         *     where \quad C_{ij} = \text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
+         * \f]
          *
          * @note Promotes the result to a floating point result using @ref Magnitude.
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
@@ -364,9 +363,8 @@ namespace flcn
          *              C_{02} & C_{12} & C_{22} & C_{32} \\
          *              C_{03} & C_{13} & C_{23} & C_{33}
          *     \end{bmatrix}
-         * \f{align*}{
-         *     where C_{ij} = \text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
-         * \f}
+         *
+         *     where \quad C_{ij} = \text{adj}(A)]_{ij} = (-1)^{i+j} \det(M_{ji})
          * \f$
          *
          *
