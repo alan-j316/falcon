@@ -25,8 +25,6 @@
 
 namespace flcn
 {
-
-
     /**
      * @ingroup Falcon_Math_Quaternions
      * @brief Quaternion data structure.
@@ -38,11 +36,10 @@ namespace flcn
     template <Arithmetic T>
     struct Quat
     {
-
         /// @name Members
         /// @{
 
-        using ValueType = T; /// The numeric type of member variables.
+        using ValueType = T; ///< The numeric type of member variables.
 
         /// @}
 
