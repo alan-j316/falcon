@@ -24,45 +24,45 @@
 namespace
 {
     /** @test Verify @ref flcn::Mat2x4B has `int8_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat2x4B::ValueType, int8_t> && "Mat2x4B must contain int8_t elements");
-    static_assert(std::is_same_v<flcn::Mat2x4B, flcn::Mat2x4<int8_t>> && "Mat2x4B must be an alias of Mat2x4<int8_t>");
+    static_assert(std::is_same_v<flcn::Mat2x4b::ValueType, int8_t> && "Mat2x4B must contain int8_t elements");
+    static_assert(std::is_same_v<flcn::Mat2x4b, flcn::Mat2x4<int8_t>> && "Mat2x4B must be an alias of Mat2x4<int8_t>");
 
 
     /** @test Verify @ref flcn::Mat2x4UB has `uint8_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat2x4UB::ValueType, uint8_t> && "Mat2x4UB must contain uint8_t elements");
-    static_assert(std::is_same_v<flcn::Mat2x4UB, flcn::Mat2x4<uint8_t>> && "Mat2x4UB must be an alias of Mat2x4<uint8_t>");
+    static_assert(std::is_same_v<flcn::Mat2x4ub::ValueType, uint8_t> && "Mat2x4UB must contain uint8_t elements");
+    static_assert(std::is_same_v<flcn::Mat2x4ub, flcn::Mat2x4<uint8_t>> && "Mat2x4UB must be an alias of Mat2x4<uint8_t>");
 
 
     /** @test Verify @ref flcn::Mat2x4I has `int32_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat2x4I::ValueType, int32_t> && "Mat2x4I must contain int32_t elements");
-    static_assert(std::is_same_v<flcn::Mat2x4I, flcn::Mat2x4<int32_t>> && "Mat2x4I must be an alias of Mat2x4<int32_t>");
+    static_assert(std::is_same_v<flcn::Mat2x4i::ValueType, int32_t> && "Mat2x4I must contain int32_t elements");
+    static_assert(std::is_same_v<flcn::Mat2x4i, flcn::Mat2x4<int32_t>> && "Mat2x4I must be an alias of Mat2x4<int32_t>");
 
 
     /** @test Verify @ref flcn::Mat2x4U has `uint32_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat2x4U::ValueType, uint32_t> && "Mat2x4U must contain uint32_t elements");
-    static_assert(std::is_same_v<flcn::Mat2x4U, flcn::Mat2x4<uint32_t>> && "Mat2x4U must be an alias of Mat2x4<uint32_t>");
+    static_assert(std::is_same_v<flcn::Mat2x4u::ValueType, uint32_t> && "Mat2x4U must contain uint32_t elements");
+    static_assert(std::is_same_v<flcn::Mat2x4u, flcn::Mat2x4<uint32_t>> && "Mat2x4U must be an alias of Mat2x4<uint32_t>");
 
 
     /** @test Verify @ref flcn::Mat2x4F has `float` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat2x4F::ValueType, float> &&
+    static_assert(std::is_same_v<flcn::Mat2x4f::ValueType, float> &&
                   "Mat2x4F must contain single precision floating point elements");
-    static_assert(std::is_same_v<flcn::Mat2x4F, flcn::Mat2x4<float>> && "Mat2x4F must be an alias of Mat2x4<float>");
+    static_assert(std::is_same_v<flcn::Mat2x4f, flcn::Mat2x4<float>> && "Mat2x4F must be an alias of Mat2x4<float>");
 
 
     /** @test Verify @ref flcn::Mat2x4LL has `int64_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat2x4LL::ValueType, int64_t> && "Mat2x4LL must contain int64_t elements");
-    static_assert(std::is_same_v<flcn::Mat2x4LL, flcn::Mat2x4<int64_t>> && "Mat2x4LL must be an alias of Mat2x4<int64_t>");
+    static_assert(std::is_same_v<flcn::Mat2x4ll::ValueType, int64_t> && "Mat2x4LL must contain int64_t elements");
+    static_assert(std::is_same_v<flcn::Mat2x4ll, flcn::Mat2x4<int64_t>> && "Mat2x4LL must be an alias of Mat2x4<int64_t>");
 
 
     /** @test Verify @ref flcn::Mat2x4D has `double` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat2x4D::ValueType, double> &&
+    static_assert(std::is_same_v<flcn::Mat2x4d::ValueType, double> &&
                   "Mat2x4D must contain double precision floating point elements");
-    static_assert(std::is_same_v<flcn::Mat2x4D, flcn::Mat2x4<double>> && "Mat2x4D must be an alias of Mat2x4<double>");
+    static_assert(std::is_same_v<flcn::Mat2x4d, flcn::Mat2x4<double>> && "Mat2x4D must be an alias of Mat2x4<double>");
 
 
     /** @test Verify @ref flcn::Mat2x4ULL has `uint64_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat2x4ULL::ValueType, uint64_t> && "Mat2x4ULL must contain uint64_t elements");
-    static_assert(std::is_same_v<flcn::Mat2x4ULL, flcn::Mat2x4<uint64_t>> && "Mat2x4ULL must be an alias of Mat2x4<uint64_t>");
+    static_assert(std::is_same_v<flcn::Mat2x4ull::ValueType, uint64_t> && "Mat2x4ULL must contain uint64_t elements");
+    static_assert(std::is_same_v<flcn::Mat2x4ull, flcn::Mat2x4<uint64_t>> && "Mat2x4ULL must be an alias of Mat2x4<uint64_t>");
 
 } // namespace
 

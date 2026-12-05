@@ -23,46 +23,46 @@
 /** @test Verify that flcn::Mat3x2[] are alias wrappers for integral and floating-point 4D matrix. */
 namespace
 {
-    /** @test Verify @ref flcn::Mat3x2B has `int8_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat3x2B::ValueType, int8_t> && "Mat3x2B must contain int8_t elements");
-    static_assert(std::is_same_v<flcn::Mat3x2B, flcn::Mat3x2<int8_t>> && "Mat3x2B must be an alias of Mat3x2<int8_t>");
+    /** @test Verify @ref flcn::Mat3x2b has `int8_t` ValueType. */
+    static_assert(std::is_same_v<flcn::Mat3x2b::ValueType, int8_t> && "Mat3x2b must contain int8_t elements");
+    static_assert(std::is_same_v<flcn::Mat3x2b, flcn::Mat3x2<int8_t>> && "Mat3x2b must be an alias of Mat3x2<int8_t>");
 
 
-    /** @test Verify @ref flcn::Mat3x2UB has `uint8_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat3x2UB::ValueType, uint8_t> && "Mat3x2UB must contain uint8_t elements");
-    static_assert(std::is_same_v<flcn::Mat3x2UB, flcn::Mat3x2<uint8_t>> && "Mat3x2UB must be an alias of Mat3x2<uint8_t>");
+    /** @test Verify @ref flcn::Mat3x2ub has `uint8_t` ValueType. */
+    static_assert(std::is_same_v<flcn::Mat3x2ub::ValueType, uint8_t> && "Mat3x2ub must contain uint8_t elements");
+    static_assert(std::is_same_v<flcn::Mat3x2ub, flcn::Mat3x2<uint8_t>> && "Mat3x2ub must be an alias of Mat3x2<uint8_t>");
 
 
-    /** @test Verify @ref flcn::Mat3x2I has `int32_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat3x2I::ValueType, int32_t> && "Mat3x2I must contain int32_t elements");
-    static_assert(std::is_same_v<flcn::Mat3x2I, flcn::Mat3x2<int32_t>> && "Mat3x2I must be an alias of Mat3x2<int32_t>");
+    /** @test Verify @ref flcn::Mat3x2i has `int32_t` ValueType. */
+    static_assert(std::is_same_v<flcn::Mat3x2i::ValueType, int32_t> && "Mat3x2i must contain int32_t elements");
+    static_assert(std::is_same_v<flcn::Mat3x2i, flcn::Mat3x2<int32_t>> && "Mat3x2i must be an alias of Mat3x2<int32_t>");
 
 
-    /** @test Verify @ref flcn::Mat3x2U has `uint32_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat3x2U::ValueType, uint32_t> && "Mat3x2U must contain uint32_t elements");
-    static_assert(std::is_same_v<flcn::Mat3x2U, flcn::Mat3x2<uint32_t>> && "Mat3x2U must be an alias of Mat3x2<uint32_t>");
+    /** @test Verify @ref flcn::Mat3x2u has `uint32_t` ValueType. */
+    static_assert(std::is_same_v<flcn::Mat3x2u::ValueType, uint32_t> && "Mat3x2u must contain uint32_t elements");
+    static_assert(std::is_same_v<flcn::Mat3x2u, flcn::Mat3x2<uint32_t>> && "Mat3x2u must be an alias of Mat3x2<uint32_t>");
 
 
-    /** @test Verify @ref flcn::Mat3x2F has `float` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat3x2F::ValueType, float> &&
-                  "Mat3x2F must contain single precision floating point elements");
-    static_assert(std::is_same_v<flcn::Mat3x2F, flcn::Mat3x2<float>> && "Mat3x2F must be an alias of Mat3x2<float>");
+    /** @test Verify @ref flcn::Mat3x2f has `float` ValueType. */
+    static_assert(std::is_same_v<flcn::Mat3x2f::ValueType, float> &&
+                  "Mat3x2f must contain single precision floating point elements");
+    static_assert(std::is_same_v<flcn::Mat3x2f, flcn::Mat3x2<float>> && "Mat3x2f must be an alias of Mat3x2<float>");
 
 
-    /** @test Verify @ref flcn::Mat3x2LL has `int64_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat3x2LL::ValueType, int64_t> && "Mat3x2LL must contain int64_t elements");
-    static_assert(std::is_same_v<flcn::Mat3x2LL, flcn::Mat3x2<int64_t>> && "Mat3x2LL must be an alias of Mat3x2<int64_t>");
+    /** @test Verify @ref flcn::Mat3x2ll has `int64_t` ValueType. */
+    static_assert(std::is_same_v<flcn::Mat3x2ll::ValueType, int64_t> && "Mat3x2ll must contain int64_t elements");
+    static_assert(std::is_same_v<flcn::Mat3x2ll, flcn::Mat3x2<int64_t>> && "Mat3x2ll must be an alias of Mat3x2<int64_t>");
 
 
-    /** @test Verify @ref flcn::Mat3x2D has `double` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat3x2D::ValueType, double> &&
-                  "Mat3x2D must contain double precision floating point elements");
-    static_assert(std::is_same_v<flcn::Mat3x2D, flcn::Mat3x2<double>> && "Mat3x2D must be an alias of Mat3x2<double>");
+    /** @test Verify @ref flcn::Mat3x2d has `double` ValueType. */
+    static_assert(std::is_same_v<flcn::Mat3x2d::ValueType, double> &&
+                  "Mat3x2d must contain double precision floating point elements");
+    static_assert(std::is_same_v<flcn::Mat3x2d, flcn::Mat3x2<double>> && "Mat3x2d must be an alias of Mat3x2<double>");
 
 
-    /** @test Verify @ref flcn::Mat3x2ULL has `uint64_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat3x2ULL::ValueType, uint64_t> && "Mat3x2ULL must contain uint64_t elements");
-    static_assert(std::is_same_v<flcn::Mat3x2ULL, flcn::Mat3x2<uint64_t>> && "Mat3x2ULL must be an alias of Mat3x2<uint64_t>");
+    /** @test Verify @ref flcn::Mat3x2ull has `uint64_t` ValueType. */
+    static_assert(std::is_same_v<flcn::Mat3x2ull::ValueType, uint64_t> && "Mat3x2ull must contain uint64_t elements");
+    static_assert(std::is_same_v<flcn::Mat3x2ull, flcn::Mat3x2<uint64_t>> && "Mat3x2ull must be an alias of Mat3x2<uint64_t>");
 
 } // namespace
 

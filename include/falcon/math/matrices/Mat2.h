@@ -40,6 +40,7 @@ namespace flcn
     {
         /// @name Members
         /// @{
+
         using ValueType = T; ///< The numeric type of the matrix elements.
 
         static constexpr size_t COLUMNS = 2; ///< Matrix column count.
@@ -54,12 +55,11 @@ namespace flcn
 
         /**
          * @brief Initialize an uninitialized @ref Mat2 instance.
-         *
-         * @warning The components are left uninitialized (containing garbage data)
-         *          to maximize SIMD optimization and maintain triviality.
-         *
          * @note Use value-initialization (`{}`) or the static helper
          *       @ref flcn::Mat2<T>::zero() to guarantee a zeroed matrix.
+         *
+         * @warning The components are left uninitialized (containing garbage data)
+         *          to maintain triviality.
          */
         Mat2() = default;
 
@@ -1129,16 +1129,17 @@ namespace flcn
     /// @addtogroup Falcon_Template_Alias
     /// @{
 
-    using Mat2B   = Mat2<int8_t>;   ///< Signed Byte (8-bit) matrix
-    using Mat2UB  = Mat2<uint8_t>;  ///< Unsigned Byte (8-bit) matrix
-    using Mat2I   = Mat2<int32_t>;  ///< Signed Int (32-bit) matrix
-    using Mat2U   = Mat2<uint32_t>; ///< Unsigned Int (32-bit) matrix
-    using Mat2F   = Mat2<float>;    ///< Single Precision Floating Point (32-bit) matrix
-    using Mat2LL  = Mat2<int64_t>;  ///< Signed Long Long (64-bit) matrix
-    using Mat2D   = Mat2<double>;   ///< Double Precision Floating Point (64-bit) matrix
-    using Mat2ULL = Mat2<uint64_t>; ///< Unsigned Long Long (64-bit) matrix
+    using Mat2b   = Mat2<int8_t>;   ///< Signed Byte (8-bit) matrix
+    using Mat2ub  = Mat2<uint8_t>;  ///< Unsigned Byte (8-bit) matrix
+    using Mat2i   = Mat2<int32_t>;  ///< Signed Int (32-bit) matrix
+    using Mat2u   = Mat2<uint32_t>; ///< Unsigned Int (32-bit) matrix
+    using Mat2f   = Mat2<float>;    ///< Single Precision Floating Point (32-bit) matrix
+    using Mat2ll  = Mat2<int64_t>;  ///< Signed long-long (64-bit) matrix
+    using Mat2d   = Mat2<double>;   ///< Double Precision Floating Point (64-bit) matrix
+    using Mat2ull = Mat2<uint64_t>; ///< Unsigned long-long (64-bit) matrix
 
     /// @}
+
 
 
     /// @addtogroup Falcon_Non_Member_Algebra
@@ -1158,14 +1159,6 @@ namespace flcn
     template <StrictArithmetic T, StrictArithmetic S>
     [[nodiscard]] constexpr PromotedMat2<T, S> operator*(S scalar, const Mat2<T>& matrix) noexcept;
 
-    /** @} */
-
-
-
-    /**
-     * @addtogroup Falcon_Mat2x2_Geom
-     * @{
-     */
 
     /**
      * @brief Transform the @p Vec **row vector** by @p matrix.

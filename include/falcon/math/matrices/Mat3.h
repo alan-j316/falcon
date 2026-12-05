@@ -1648,9 +1648,9 @@ namespace flcn
     using Mat3I   = Mat3<int32_t>;  ///< Signed Int (32-bit) matrix
     using Mat3U   = Mat3<uint32_t>; ///< Unsigned Int (32-bit) matrix
     using Mat3F   = Mat3<float>;    ///< Single Precision Floating Point (32-bit) matrix
-    using Mat3LL  = Mat3<int64_t>;  ///< Signed Long Long (64-bit) matrix
+    using Mat3LL  = Mat3<int64_t>;  ///< Signed long-long (64-bit) matrix
     using Mat3D   = Mat3<double>;   ///< Double Precision Floating Point (64-bit) matrix
-    using Mat3ULL = Mat3<uint64_t>; ///< Unsigned Long Long (64-bit) matrix
+    using Mat3ULL = Mat3<uint64_t>; ///< Unsigned long-long (64-bit) matrix
 
     /** @} */
 

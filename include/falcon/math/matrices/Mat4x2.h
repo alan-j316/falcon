@@ -32,38 +32,32 @@
 
 namespace flcn
 {
+    /// @ingroup Falcon_Math_Matrices
     template <Arithmetic T>
     struct Mat4x2
     {
-
-        /**
-         * @addtogroup Falcon_Mat4x2_Members
-         * @{
-         */
+        /// @name Members
+        /// @{
 
         using ValueType = T; ///< The numeric type of the matrix elements.
 
         static constexpr size_t COLUMNS = 2; ///< Matrix column count.
         static constexpr size_t ROWS    = 4; ///< Matrix row count.
 
-
-        /** @} */
-
+        /// @}
 
 
-        /**
-         * @addtogroup Falcon_Mat4x2_Init
-         * @{
-         */
+
+        /// @name Constructors
+        /// @{
 
         /**
          * @brief Initialize an uninitialized @ref Mat4x2 instance.
-         *
-         * @warning The components are left uninitialized (containing garbage data)
-         *          to maximize SIMD optimization and maintain triviality.
-         *
          * @note Use value-initialization (`{}`) or the static helper
          *       @ref flcn::Mat4x2<T>::zero() to guarantee a zeroed matrix.
+         *
+         * @warning The components are left uninitialized (containing garbage data)
+         *          to maintain triviality.
          */
         Mat4x2() = default;
 
@@ -97,25 +91,21 @@ namespace flcn
          * @brief Initialize @ref Mat4x2 from another @ref Mat4x2 of a different type.
          *
          * @tparam U Numeric type of the source matrix.
-         *
          * @param[in] other The source matrix to be converted.
          */
         template <Arithmetic U>
             requires StrictSignedness<T, U>
         [[nodiscard]] explicit constexpr Mat4x2(const Mat4x2<U>& other) noexcept;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Mat4x2_Access
-         * @{
-         */
+        /// @name Accessors
+        /// @{
 
         /**
          * @brief Access the column vector at the specified location (read-write access).
-         *
          * @note Performs bounds checking in **DEBUG MODE**.
          *
          * @param[in] col The column index of the matrix.
@@ -127,7 +117,6 @@ namespace flcn
 
         /**
          * @brief Access the column vector at the specified location (read-only).
-         *
          * @note Performs bounds checking in **DEBUG MODE**.
          *
          * @param[in] col The column index of the matrix.
@@ -139,7 +128,6 @@ namespace flcn
 
         /**
          * @brief Access the element at the specified row, column index (read-write access).
-         *
          * @note Performs bounds checking in **DEBUG MODE**.
          *
          * @param[in] row The row index of the matrix entry.
@@ -152,7 +140,6 @@ namespace flcn
 
         /**
          * @brief Access the element at the specified row, column index (read-only).
-         *
          * @note Performs bounds checking in **DEBUG MODE**.
          *
          * @param[in] row The row index of the matrix entry.
@@ -162,25 +149,21 @@ namespace flcn
          */
         [[nodiscard]] constexpr const T& operator()(size_t row, size_t col) const noexcept;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Mat4x2_Equality
-         * @{
-         */
+        /// @name Equality Operations
+        /// @{
 
         /**
          * @brief Compare all elements of this matrix for equality with another matrix.
          *        Perform an element-wise comparison and returns true only if every element pair
          *        satisfies the equality condition within the given @p epsilon.
-         *
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs     The matrix to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
          *                    Defaults to @ref DOUBLE_EPSILON or @ref FLOAT_EPSILON based on type promotion.
@@ -199,12 +182,10 @@ namespace flcn
          * @brief Compare all elements of a matrix for equality with another matrix.
          *        Perform an element-wise comparison and returns true only if every element pair
          *        satisfies the equality condition within the given @p epsilon.
-         *
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] lhs     The matrix to compare.
          * @param[in] rhs     The matrix to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -224,14 +205,11 @@ namespace flcn
         /**
          * @brief Compare all elements of this matrix for equality with another matrix.
          *        Perform an element-wise comparison and returns true if any corresponding elements differ by
-         more
-         *        than @p epsilon.
-         *
+         *        more than @p epsilon.
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs     The matrix to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
          *                    Defaults to @ref DOUBLE_EPSILON or @ref FLOAT_EPSILON based on type promotion.
@@ -249,14 +227,11 @@ namespace flcn
         /**
          * @brief Compare all elements of this matrix for equality with another matrix.
          *        Perform an element-wise comparison and returns true if any corresponding elements differ by
-         more
-         *        than @p epsilon.
-         *
+         *        more than @p epsilon.
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] lhs     The matrix to compare.
          * @param[in] rhs     The matrix to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -275,12 +250,10 @@ namespace flcn
 
         /**
          * @copybrief allEq(const Mat4x2<U>&, double) const noexcept
-         *
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs The matrix to compare against.
          *
          * @return True if all elements are equivalent within the default epsilon.
@@ -292,12 +265,10 @@ namespace flcn
 
         /**
          * @copybrief anyNeq(const Mat4x2<U>&, double) const noexcept
-         *
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs The matrix to compare against.
          *
          * @return True if any of the elements are not equivalent within the default epsilon.
@@ -306,23 +277,19 @@ namespace flcn
             requires StrictSignedness<T, U>
         [[nodiscard]] constexpr bool operator!=(const Mat4x2<U>& rhs) const noexcept;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Mat4x2_Arithmetic
-         * @{
-         */
+        /// @name Arithmetic Operations
+        /// @{
 
         /**
          * @brief Compute the element-wise sum of this matrix with @p rhs matrix and return a new matrix.
-         *
          * @note Promotes the result to the wider type using @ref PromotedMat4x2<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs The matrix to add.
          *
          * @return A new @ref Mat4x2 containing the element-wise sum.
@@ -335,11 +302,9 @@ namespace flcn
 
         /**
          * @brief Compute the element-wise sum of this matrix with @p rhs matrix in-place.
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs The matrix to add.
          *
          * @return A reference to this matrix (*this).
@@ -353,7 +318,6 @@ namespace flcn
         /**
          * @brief Compute the element-wise difference between this matrix and @p rhs matrix
          *        and return a new matrix.
-         *
          * @note Promotes the result to the wider type using @ref PromotedMat4x2<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
@@ -371,11 +335,9 @@ namespace flcn
 
         /**
          * @brief Compute the element-wise difference between this matrix and @p rhs matrix in-place.
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs The matrix to subtract.
          *
          * @return A reference to this matrix (*this).
@@ -388,12 +350,10 @@ namespace flcn
 
         /**
          * @brief Compute the element-wise product between this matrix and @p scalar and return a new matrix.
-         *
          * @note Promotes the result to the wider type using @ref PromotedMat4x2<T, S>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar The value to scale by.
          *
          * @return A new @ref Mat4x2 scaled by @p scalar.
@@ -405,11 +365,9 @@ namespace flcn
 
         /**
          * @brief Compute the element-wise product between this matrix and @p scalar in-place.
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar The value to scale by.
          *
          * @return A reference to this matrix (*this).
@@ -421,13 +379,11 @@ namespace flcn
 
         /**
          * @brief Compute the element-wise division of this matrix by @p scalar and return a new matrix.
-         *
          * @note Promotes the result to the wider type using @ref PromotedMat4x2<T, S>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          * @note Performs assertion for division by zero in **Debug mode**.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar The value to scale by.
          *
          * @return A new @ref Mat4x2 inverse scaled by @p scalar.
@@ -439,12 +395,10 @@ namespace flcn
 
         /**
          * @brief Compute the element-wise division of this matrix by @p scalar in-place.
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          * @note Performs assertion for division by zero in **Debug mode**.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar The value to scale by.
          *
          * @return A reference to this matrix (*this).
@@ -456,7 +410,6 @@ namespace flcn
 
         /**
          * @brief Compute the element-wise division of this matrix by @p scalar and return a new matrix.
-         *
          * @note If @p scalar is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
          * @note Promotes the result to the wider type using @ref PromotedMat4x2<T, S>.
@@ -465,7 +418,6 @@ namespace flcn
          *       operand contains NaN.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar   The value to divide the matrix elements by.
          * @param[in] fallback The default matrix to return, when an invalid case is hit like a zero scalar
          *                     or a NaN element.
@@ -480,7 +432,6 @@ namespace flcn
 
         /**
          * @brief Compute the element-wise division of @p mat by @p scalar and return a new matrix.
-         *
          * @note If @p scalar is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
          * @note Promotes the result to the wider type using @ref PromotedMat4x2<T, S>.
@@ -489,7 +440,6 @@ namespace flcn
          *       operand contains NaN.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] mat      The matrix to divide.
          * @param[in] scalar   The value to divide the matrix elements by.
          * @param[in] fallback The default matrix to return, when an invalid case is hit like a zero scalar
@@ -507,7 +457,6 @@ namespace flcn
         /**
          * @brief Compute the element-wise division of this matrix by @p scalar, return a new matrix,
          *        and updates @p status to reflect the result of the operation.
-         *
          * @note If @p scalar is zero (or below the epsilon threshold) or this vector contains NaN elements,
          *       returns @p fallback.
          * @note Promotes the result to the wider type using @ref PromotedMat4x2<T, S>.
@@ -518,7 +467,6 @@ namespace flcn
          *       invalidity (Division by Zero) when reporting status.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar   The value to divide the matrix elements by.
          * @param[out] status  The status flag to store the status of the current operation result.
          *                     For details on status codes see @ref OperationStatus.
@@ -537,7 +485,6 @@ namespace flcn
         /**
          * @brief Compute the element-wise division of @p Vec by @p scalar, return a new matrix,
          *        and updates @p status to reflect the result of the operation.
-         *
          * @note If @p scalar is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
          * @note Promotes the result to the wider type using @ref PromotedMat4x2<T, S>.
@@ -548,7 +495,6 @@ namespace flcn
          *       invalidity (Division by Zero) when reporting status.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] mat      The matrix to divide.
          * @param[in] scalar   The value to divide the matrix elements by.
          * @param[out] status  The status flag to store the status of the current operation result.
@@ -567,7 +513,6 @@ namespace flcn
 
         /**
          * @brief Negate each element of this matrix and return a new @ref Mat4x2<T>.
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @return A new @ref flcn::Mat4x2 with negated elements.
@@ -575,14 +520,12 @@ namespace flcn
         [[nodiscard]] constexpr Mat4x2 operator-() const noexcept
             requires SignedStrictArithmetic<T>;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Mat4x2_Algebra
-         * @{
-         */
+        /// @name Algebra
+        /// @{
 
         /**
          * @brief Transpose this matrix by swapping its rows and columns.
@@ -629,18 +572,15 @@ namespace flcn
         [[nodiscard("Transpose does not mutate the matrix. Discarding the result will not produce any change.")]]
         static constexpr Mat2x4<T> transpose(const Mat4x2& matrix) noexcept;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Mat4x2_Utils
-         * @{
-         */
+        /// @name Utilities
+        /// @{
 
         /**
          * @brief Check if any element of this matrix is an IEEE 754 infinity.
-         *
          * @note Always returns false for integral types.
          *
          * @return True if at least one element is positive or negative infinity.
@@ -650,7 +590,6 @@ namespace flcn
 
         /**
          * @brief Check if any element of @p matrix is an IEEE 754 infinity.
-         *
          * @note Always returns false for integral types.
          *
          * @param[in] matrix The matrix to evaluate for indefinite elements.
@@ -662,7 +601,6 @@ namespace flcn
 
         /**
          * @brief Check if any element of this matrix is an IEEE NaN(Not-a-Number).
-         *
          * @note Always return false for integral types.
          *
          * @return True if at least one element is NaN.
@@ -672,7 +610,6 @@ namespace flcn
 
         /**
          * @brief Check if any element of @p matrix is an IEEE NaN(Not-a-Number).
-         *
          * @note Always return false for integral types.
          *
          * @param[in] matrix The matrix to evaluate for indefinite elements.
@@ -681,23 +618,15 @@ namespace flcn
          */
         [[nodiscard]] static constexpr bool hasNaN(const Mat4x2& matrix) noexcept;
 
-        /** @} */
+        /// @}
 
 
-        /**
-         * @addtogroup T_Falcon_Mat4x2_Constant
-         * @{
-         */
 
-        /**************************************
-         *                                    *
-         *             CONSTANTS              *
-         *                                    *
-         **************************************/
+        /// @name Constants
+        /// @{
 
         /**
          * @brief A 4x2 matrix with all elements being one.
-         *
          * @note Constrained to @ref StrictArithmetic types.
          */
         static constexpr Mat4x2 one()
@@ -707,21 +636,18 @@ namespace flcn
 
         /**
          * @brief A 4x2 matrix with all elements being zero.
-         *
          * @note Constrained to @ref StrictArithmetic types.
          */
         static constexpr Mat4x2 zero()
             requires flcn::StrictArithmetic<T>
         { return Mat4x2{ T(0), T(0), T(0), T(0), T(0), T(0), T(0), T(0) }; }
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Mat4x2_Log
-         * @{
-         */
+        /// @name Logging
+        /// @{
 
         /**
          * @brief Write the matrix to an output stream in **row-major** order.
@@ -760,46 +686,40 @@ namespace flcn
             return os;
         }
 
-        /** @} */
+        /// @}
 
     private:
+        /// @name Members
         std::array<Vec4<T>, COLUMNS> _data;
     };
 
 
 
-    /**
-     * @addtogroup Falcon_Mat4x2_Alias
-     * @{
-     */
+    /// @addtogroup Falcon_Template_Alias
+    /// @{
 
-    /*************************************
-     *                                   *
-     *             ALIASES               *
-     *                                   *
-     *************************************/
+    using Mat4x2b   = Mat4x2<int8_t>;   ///< Signed Byte (8-bit) matrix
+    using Mat4x2ub  = Mat4x2<uint8_t>;  ///< Unsigned Byte (8-bit) matrix
+    using Mat4x2i   = Mat4x2<int32_t>;  ///< Signed Int (32-bit) matrix
+    using Mat4x2u   = Mat4x2<uint32_t>; ///< Unsigned Int (32-bit) matrix
+    using Mat4x2f   = Mat4x2<float>;    ///< Single Precision Floating Point (32-bit) matrix
+    using Mat4x2ll  = Mat4x2<int64_t>;  ///< Signed long-long (64-bit) matrix
+    using Mat4x2d   = Mat4x2<double>;   ///< Double Precision Floating Point (64-bit) matrix
+    using Mat4x2ull = Mat4x2<uint64_t>; ///< Unsigned long-long (64-bit) matrix
 
-    using Mat4x2B   = Mat4x2<int8_t>;   ///< Signed Byte (8-bit) matrix
-    using Mat4x2UB  = Mat4x2<uint8_t>;  ///< Unsigned Byte (8-bit) matrix
-    using Mat4x2I   = Mat4x2<int32_t>;  ///< Signed Int (32-bit) matrix
-    using Mat4x2U   = Mat4x2<uint32_t>; ///< Unsigned Int (32-bit) matrix
-    using Mat4x2F   = Mat4x2<float>;    ///< Single Precision Floating Point (32-bit) matrix
-    using Mat4x2LL  = Mat4x2<int64_t>;  ///< Signed Long Long (64-bit) matrix
-    using Mat4x2D   = Mat4x2<double>;   ///< Double Precision Floating Point (64-bit) matrix
-    using Mat4x2ULL = Mat4x2<uint64_t>; ///< Unsigned Long Long (64-bit) matrix
-
-    /** @} */
+    /// @}
 
 
+
+    /// @addtogroup Falcon_Non_Member_Algebra
+    /// @{
 
     /**
      * @brief Compute the element-wise product between @p scalar and @p matrix and return a new matrix.
-     *
      * @note Promotes the result to the wider type using @ref PromotedMat4x2<T, S>.
      *
      * @tparam T Numeric type of the matrix.
      * @tparam S Numeric type of the scalar.
-     *
      * @param[in] scalar The value to scale by.
      * @param[in] matrix The matrix to scale.
      *
@@ -809,14 +729,19 @@ namespace flcn
     [[nodiscard]] static constexpr PromotedMat4x2<T, S> operator*(S scalar, const Mat4x2<T>& matrix) noexcept
         requires StrictArithmetic<T>;
 
+    /// @}
 
 
-    /** @brief Template deduction guide for Mat4x2. */
+
+    /// @addtogroup Falcon_Template_Deduction_Guides
+    /// @{
+
+    /** @brief Template deduction guide for Mat4x2(T, ...). */
     template <Arithmetic T, Arithmetic... Args>
         requires(std::is_same_v<T, Args> && ...) && (sizeof...(Args) == 7)
     Mat4x2(T, Args...) -> Mat4x2<T>;
 
-
+    /// @}
 
 } // namespace flcn
 
