@@ -660,14 +660,15 @@ namespace flcn
 
         /**
          * @brief Write the matrix to an output stream in **row-major** order.
-         *        Format the matrix as
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{10} & A_{20} & A_{30} \\
-         *                 A_{01} & A_{11} & A_{21} & A_{31} \\
-         *                 A_{02} & A_{12} & A_{22} & A_{32}
-         *            \end{bmatrix}
-         *        \f$ string representation for debugging or logging.
+         *        Format the matrix as:
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{10} & A_{20} & A_{30} \\
+         *          A_{01} & A_{11} & A_{21} & A_{31} \\
+         *          A_{02} & A_{12} & A_{22} & A_{32}
+         *     \end{bmatrix}
+         * \f$ for debugging or logging.
          *
          * @param[in] os     The output stream to write to.
          * @param[in] matrix The matrix to be streamed.

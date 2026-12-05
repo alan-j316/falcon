@@ -529,19 +529,19 @@ namespace flcn
 
         /**
          * @brief Transpose this matrix by swapping its rows and columns.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{10} \\
-         *                 A_{01} & A_{11} \\
-         *                 A_{02} & A_{12} \\
-         *                 A_{03} & A_{13}
-         *            \end{bmatrix}
-         *            =
-         *              \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} & A_{03} \\
-         *                 A_{10} & A_{11} & A_{12} & A_{13}
-         *            \end{bmatrix} ^ \top
-         *        \f$
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{10} \\
+         *          A_{01} & A_{11} \\
+         *          A_{02} & A_{12} \\
+         *          A_{03} & A_{13}
+         *     \end{bmatrix}
+         *     =
+         *       \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} & A_{03} \\
+         *          A_{10} & A_{11} & A_{12} & A_{13}
+         *     \end{bmatrix} ^ \top
+         * \f$
          *
          * @return A new @ref Mat2x4 with its elements flipped along the diagonal.
          */
@@ -551,19 +551,19 @@ namespace flcn
 
         /**
          * @brief Transpose @p matrix by swapping its rows and columns.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{10} \\
-         *                 A_{01} & A_{11} \\
-         *                 A_{02} & A_{12} \\
-         *                 A_{03} & A_{13}
-         *            \end{bmatrix}
-         *            =
-         *              \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} & A_{03} \\
-         *                 A_{10} & A_{11} & A_{12} & A_{13}
-         *            \end{bmatrix} ^ \top
-         *        \f$
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{10} \\
+         *          A_{01} & A_{11} \\
+         *          A_{02} & A_{12} \\
+         *          A_{03} & A_{13}
+         *     \end{bmatrix}
+         *     =
+         *       \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} & A_{03} \\
+         *          A_{10} & A_{11} & A_{12} & A_{13}
+         *     \end{bmatrix} ^ \top
+         * \f$
          *
          * @param[in] matrix The matrix to transpose.
          *
@@ -651,15 +651,16 @@ namespace flcn
 
         /**
          * @brief Write the matrix to an output stream in **row-major** order.
-         *        Format the matrix as
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{10} \\
-         *                 A_{01} & A_{11} \\
-         *                 A_{02} & A_{12} \\
-         *                 A_{03} & A_{13}
-         *            \end{bmatrix}
-         *        \f$ string representation for debugging or logging.
+         *        Format the matrix as:
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{10} \\
+         *          A_{01} & A_{11} \\
+         *          A_{02} & A_{12} \\
+         *          A_{03} & A_{13}
+         *     \end{bmatrix}
+         * \f$ for debugging or logging.
          *
          * @param[in] os     The output stream to write to.
          * @param[in] matrix The matrix to be streamed.
