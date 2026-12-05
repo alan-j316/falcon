@@ -98,7 +98,6 @@ namespace flcn
          * @brief Initialize @ref Mat2 from another @ref Mat2 of a different type.
          *
          * @tparam U Numeric type of the source matrix.
-         *
          * @param[in] other The source matrix to be converted.
          */
         template <Arithmetic U>
@@ -361,7 +360,6 @@ namespace flcn
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar The value to scale by.
          *
          * @return A new @ref Mat2 scaled by @p scalar.
@@ -385,9 +383,6 @@ namespace flcn
             requires StrictArithmetic<T>;
 
 
-
-        /// @name Geometric Operations
-        /// @{
         /**
          * @brief Transform the @p Vec **column vector** by this matrix.
          *        \f$
@@ -417,7 +412,6 @@ namespace flcn
             requires StrictSignedness<T, U>
         [[nodiscard]] constexpr PromotedVec2<T, U> operator*(const Vec2<U>& vec) const noexcept
             requires StrictArithmetic<T>;
-
 
 
         /**

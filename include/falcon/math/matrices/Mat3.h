@@ -37,35 +37,32 @@
 
 namespace flcn
 {
+    /// @ingroup Falcon_Math_Matrices
     template <Arithmetic T>
     struct Mat3
     {
-        /**
-         * @addtogroup Falcon_Mat3x3_Members
-         * @{
-         */
+        /// @name Members
+        /// @{
 
         using ValueType = T; ///< The numeric type of the matrix elements.
 
         static constexpr size_t COLUMNS = 3; ///< Matrix column count.
         static constexpr size_t ROWS    = 3; ///< Matrix row count.
 
-        /** @} */
+        /// @}
 
 
-        /**
-         * @addtogroup Falcon_Mat3x3_Init
-         * @{
-         */
+
+        /// @name Constructors
+        /// @{
 
         /**
          * @brief Initialize an uninitialized @ref Mat3 instance.
-         *
-         * @warning The components are left uninitialized (containing garbage data)
-         *          to maximize SIMD optimization and maintain triviality.
-         *
          * @note Use value-initialization (`{}`) or the static helper
          *       @ref flcn::Mat3<T>::zero() to guarantee a zeroed matrix.
+         *
+         * @warning The components are left uninitialized (containing garbage data)
+         *          to maintain triviality.
          */
         Mat3() = default;
 
@@ -111,23 +108,20 @@ namespace flcn
          * @brief Initialize @ref Mat3 from another @ref Mat3 of a different type.
          *
          * @tparam U Numeric type of the source matrix.
-         *
          * @param[in] other The source matrix to be converted.
          */
         template <Arithmetic U>
         [[nodiscard]] explicit constexpr Mat3(const Mat3<U>& other) noexcept;
 
-        /** @} */
+        /// @}
 
 
-        /**
-         * @addtogroup Falcon_Mat3x3_Access
-         * @{
-         */
+
+        /// @name Accessors
+        /// @{
 
         /**
          * @brief Access the column vector at the specified location (read-write access).
-         *
          * @note Performs bounds checking in **DEBUG MODE**.
          *
          * @param[in] col The column index of the matrix.
@@ -139,7 +133,6 @@ namespace flcn
 
         /**
          * @brief Access the column vector at the specified location (read-only).
-         *
          * @note Performs bounds checking in **DEBUG MODE**.
          *
          * @param[in] col The column index of the matrix.
@@ -151,7 +144,6 @@ namespace flcn
 
         /**
          * @brief Access the element at the specified row, column index (read-write access).
-         *
          * @note Performs bounds checking in **DEBUG MODE**.
          *
          * @param[in] row The row index of the matrix entry.
@@ -164,7 +156,6 @@ namespace flcn
 
         /**
          * @brief Access the element at the specified row, column index (read-only).
-         *
          * @note Performs bounds checking in **DEBUG MODE**.
          *
          * @param[in] row The row index of the matrix entry.
@@ -174,25 +165,21 @@ namespace flcn
          */
         [[nodiscard]] constexpr const T& operator()(size_t row, size_t col) const noexcept;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Mat3x3_Equality
-         * @{
-         */
+        /// @name Equality Operations
+        /// @{
 
         /**
          * @brief Compare all elements of this matrix for equality with another matrix.
          *        Perform an element-wise comparison and returns true only if every element pair
          *        satisfies the equality condition within the given @p epsilon.
-         *
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs     The matrix to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
          *                    Defaults to @ref DOUBLE_EPSILON or @ref FLOAT_EPSILON based on type promotion.
@@ -211,12 +198,10 @@ namespace flcn
          * @brief Compare all elements of a matrix for equality with another matrix.
          *        Perform an element-wise comparison and returns true only if every element pair
          *        satisfies the equality condition within the given @p epsilon.
-         *
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] lhs     The matrix to compare.
          * @param[in] rhs     The matrix to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -237,12 +222,10 @@ namespace flcn
          * @brief Compare all elements of this matrix for equality with another matrix.
          *        Perform an element-wise comparison and returns true if any corresponding elements differ by more
          *        than @p epsilon.
-         *
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs     The matrix to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
          *                    Defaults to @ref DOUBLE_EPSILON or @ref FLOAT_EPSILON based on type promotion.
@@ -261,12 +244,10 @@ namespace flcn
          * @brief Compare all elements of this matrix for equality with another matrix.
          *        Perform an element-wise comparison and returns true if any corresponding elements differ by more
          *        than @p epsilon.
-         *
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] lhs     The matrix to compare.
          * @param[in] rhs     The matrix to compare against.
          * @param[in] epsilon The maximum allowable difference for `std::floating_point` types.
@@ -285,12 +266,10 @@ namespace flcn
 
         /**
          * @copybrief allEq(const Mat3<U>&, double) const noexcept
-         *
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs The matrix to compare against.
          *
          * @return True if all elements are equivalent within the default epsilon.
@@ -302,12 +281,10 @@ namespace flcn
 
         /**
          * @copybrief anyNeq(const Mat3<U>&, double) const noexcept
-         *
          * @note Implements an explicit constexpr MSVC workaround to ensure IEEE 754 NaN compliance
          *       during static evaluation.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs The matrix to compare against.
          *
          * @return True if any of the elements are not equivalent within the default epsilon.
@@ -316,22 +293,19 @@ namespace flcn
             requires StrictSignedness<T, U>
         [[nodiscard]] constexpr bool operator!=(const Mat3<U>& rhs) const noexcept;
 
-        /** @} */
+        /// @}
 
 
-        /**
-         * @addtogroup Falcon_Mat3x3_Arithmetic
-         * @{
-         */
+
+        /// @name Arithmetic Operations
+        /// @{
 
         /**
          * @brief Compute the element-wise sum of this matrix with @p rhs matrix and return a new matrix.
-         *
          * @note Promotes the result to the wider type using @ref PromotedMat3<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs The matrix to add.
          *
          * @return A new @ref Mat3 containing the element-wise sum.
@@ -344,11 +318,9 @@ namespace flcn
 
         /**
          * @brief Compute the element-wise sum of this matrix with @p rhs matrix in-place.
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs The matrix to add.
          *
          * @return A reference to this matrix (*this).
@@ -361,12 +333,10 @@ namespace flcn
 
         /**
          * @brief Compute the element-wise difference between this matrix and @p rhs matrix and return a new matrix.
-         *
          * @note Promotes the result to the wider type using @ref PromotedMat3<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs The matrix to subtract.
          *
          * @return A new @ref Mat3 containing the element-wise difference.
@@ -379,11 +349,9 @@ namespace flcn
 
         /**
          * @brief Compute the element-wise difference between this matrix and @p rhs matrix in-place.
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs The matrix to subtract.
          *
          * @return A reference to this matrix (*this).
@@ -396,12 +364,10 @@ namespace flcn
 
         /**
          * @brief Compute the element-wise product between this matrix and @p scalar and
-         *
          * @note Promotes the result to the wider type using @ref PromotedMat3<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar The value to scale by.
          *
          * @return A new @ref Mat3 scaled by @p scalar.
@@ -413,11 +379,9 @@ namespace flcn
 
         /**
          * @brief Compute the element-wise product between this matrix and @p scalar in-place.
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar The value to scale by.
          *
          * @return A reference to this matrix (*this).
@@ -426,14 +390,6 @@ namespace flcn
         constexpr Mat3& operator*=(S scalar) noexcept
             requires StrictArithmetic<T>;
 
-        /** @} */
-
-
-
-        /**
-         * @addtogroup Falcon_Mat3x3_Geom
-         * @{
-         */
 
         /**
          * @brief Transform the @p Vec **column vector** by this matrix.
@@ -467,14 +423,6 @@ namespace flcn
         [[nodiscard]] constexpr PromotedVec3<T, U> operator*(const Vec3<U>& vec) const noexcept
             requires StrictArithmetic<T>;
 
-        /** @} */
-
-
-
-        /**
-         * @addtogroup Falcon_Mat3x3_Comp
-         * @{
-         */
 
         /**
          * @brief Compose this matrix with @p rhs matrix to form a new matrix.
@@ -502,7 +450,6 @@ namespace flcn
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs The matrix to multiply.
          *
          * @return A new @ref Mat3 containing the composition of linear transformations.
@@ -538,7 +485,6 @@ namespace flcn
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs The matrix to multiply.
          *
          * @return A reference to this matrix (*this).
@@ -548,24 +494,15 @@ namespace flcn
         constexpr Mat3& operator*=(const Mat3<U>& rhs) noexcept
             requires StrictArithmetic<T>;
 
-        /** @} */
 
-
-
-        /**
-         * @addtogroup Falcon_Mat3x3_Algebra
-         * @{
-         */
 
         /**
          * @brief Compute the element-wise division of this matrix by @p scalar and return a new matrix.
-         *
          * @note Promotes the result to the wider type using @ref PromotedMat3<T, S>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          * @note Performs assertion for division by zero in **Debug mode**.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar The value to scale by.
          *
          * @return A new @ref Mat3 inverse scaled by @p scalar.
@@ -577,12 +514,10 @@ namespace flcn
 
         /**
          * @brief Compute the element-wise division of this matrix by @p scalar in-place.
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          * @note Performs assertion for division by zero in **Debug mode**.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar The value to scale by.
          *
          * @return A reference to this matrix (*this).
@@ -594,7 +529,6 @@ namespace flcn
 
         /**
          * @brief Compute the element-wise division of this matrix by @p scalar and return a new matrix.
-         *
          * @note If @p scalar is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
          * @note Promotes the result to the wider type using @ref PromotedMat3<T, S>.
@@ -603,7 +537,6 @@ namespace flcn
          *       operand contains NaN.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar   The value to divide the matrix elements by.
          * @param[in] fallback The default matrix to return, when an invalid case is hit like a zero scalar or a NaN
          *                     element.
@@ -618,7 +551,6 @@ namespace flcn
 
         /**
          * @brief Compute the element-wise division of @p mat by @p scalar and return a new matrix.
-         *
          * @note If @p scalar is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
          * @note Promotes the result to the wider type using @ref PromotedMat3<T, S>.
@@ -627,7 +559,6 @@ namespace flcn
          *       operand contains NaN.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] mat      The matrix to divide.
          * @param[in] scalar   The value to divide the matrix elements by.
          * @param[in] fallback The default matrix to return, when an invalid case is hit like a zero scalar or a NaN
@@ -645,7 +576,6 @@ namespace flcn
         /**
          * @brief Compute the element-wise division of this matrix by @p scalar, return a new matrix,
          *        and updates @p status to reflect the result of the operation.
-         *
          * @note If @p scalar is zero (or below the epsilon threshold) or this vector contains NaN elements,
          *       returns @p fallback.
          * @note Promotes the result to the wider type using @ref PromotedMat3<T, S>.
@@ -656,7 +586,6 @@ namespace flcn
          *       invalidity (Division by Zero) when reporting status.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] scalar   The value to divide the matrix elements by.
          * @param[out] status  The status flag to store the status of the current operation result.
          *                     For details on status codes see @ref OperationStatus.
@@ -675,7 +604,6 @@ namespace flcn
         /**
          * @brief Compute the element-wise division of @p Vec by @p scalar, return a new matrix,
          *        and updates @p status to reflect the result of the operation.
-         *
          * @note If @p scalar is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
          * @note Promotes the result to the wider type using @ref PromotedMat3<T, S>.
@@ -686,7 +614,6 @@ namespace flcn
          *       invalidity (Division by Zero) when reporting status.
          *
          * @tparam S Numeric type of the scalar.
-         *
          * @param[in] mat      The matrix to divide.
          * @param[in] scalar   The value to divide the matrix elements by.
          * @param[out] status  The status flag to store the status of the current operation result.
@@ -705,7 +632,6 @@ namespace flcn
 
         /**
          * @brief Negate each element of this matrix and return a new @ref Mat3<T>.
-         *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @return A new @ref flcn::Mat3 with negated elements.
@@ -713,13 +639,12 @@ namespace flcn
         [[nodiscard]] constexpr Mat3 operator-() const noexcept
             requires SignedStrictArithmetic<T>;
 
-        /** @} */
+        /// @}
 
 
-        /**
-         * @addtogroup Falcon_Mat3x3_Algebra
-         * @{
-         */
+
+        /// @name Algebra
+        /// @{
 
         /**
          * @brief Compute the determinant (scaling factor) of this matrix.
@@ -730,7 +655,6 @@ namespace flcn
          *                              &+ A_{02} \cdot (A_{10} \cdot A_{21} - A_{20} \cdot A_{11})
          *            \end{align*}
          *        \f$
-         *
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
          *
          * @return A non-zero scalar if the matrix is non-singular, else zero.
@@ -748,7 +672,6 @@ namespace flcn
          *                              &+ A_{02} \cdot (A_{10} \cdot A_{21} - A_{20} \cdot A_{12})
          *            \end{align*}
          *        \f$
-         *
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
          *
          * @param[in] matrix The matrix to compute the determinant of.
@@ -1014,7 +937,6 @@ namespace flcn
 
         /**
          * @brief Compute the sum of diagonal entries of @p matrix.
-         *
          * @param[in] matrix The matrix whose trace is to be computed.
          *
          * @return The sum of entries along the main diagonal of the given matrix.
@@ -1022,17 +944,15 @@ namespace flcn
         [[nodiscard]] static constexpr T trace(const Mat3& matrix) noexcept
             requires StrictArithmetic<T>;
 
-        /** @} */
+        /// @}
 
 
-        /**
-         * @addtogroup Falcon_Mat3x3_Utils
-         * @{
-         */
+
+        /// @name Utilities
+        /// @{
 
         /**
          * @brief Check if any element of this matrix is an IEEE 754 infinity.
-         *
          * @note Always returns false for integral types.
          *
          * @return True if at least one element is positive or negative infinity.
@@ -1042,7 +962,6 @@ namespace flcn
 
         /**
          * @brief Check if any element of @p matrix is an IEEE 754 infinity.
-         *
          * @note Always returns false for integral types.
          *
          * @param[in] matrix The matrix to evaluate for indefinite elements.
@@ -1054,7 +973,6 @@ namespace flcn
 
         /**
          * @brief Check if any element of this matrix is an IEEE NaN(Not-a-Number).
-         *
          * @note Always return false for integral types.
          *
          * @return True if at least one element is NaN.
@@ -1064,7 +982,6 @@ namespace flcn
 
         /**
          * @brief Check if any element of @p matrix is an IEEE NaN(Not-a-Number).
-         *
          * @note Always return false for integral types.
          *
          * @param[in] matrix The matrix to evaluate for indefinite elements.
@@ -1073,13 +990,12 @@ namespace flcn
          */
         [[nodiscard]] static constexpr bool hasNaN(const Mat3& matrix) noexcept;
 
-        /** @} */
+        /// @}
 
 
-        /**
-         * @addtogroup Falcon_Mat3x3_Log
-         * @{
-         */
+
+        /// @name Logging
+        /// @{
 
         /**
          * @brief Write the matrix to an output stream in **row-major** order.
@@ -1116,12 +1032,12 @@ namespace flcn
             return os;
         }
 
-        /** @} */
+        /// @}
 
-        /**
-         * @addtogroup Falcon_Mat3x3_Transforms
-         * @{
-         */
+
+
+        /// @name Transforms
+        /// @{
 
         /**
          * @brief Construct a 3D rotation matrix in the x-axis for a given angle.
@@ -1149,7 +1065,6 @@ namespace flcn
          *       for integral types.
          *
          * @tparam U Numeric type of the angle.
-         *
          * @param[in] angle The rotation angle in radians.
          *
          * @return A new @ref Mat3 representing the linear rotation around x-axis.
@@ -1185,7 +1100,6 @@ namespace flcn
          *       for integral types.
          *
          * @tparam U Numeric type of the angle.
-         *
          * @param[in] angle The rotation angle in radians.
          *
          * @return A new @ref Mat3 representing the linear rotation around y-axis.
@@ -1221,7 +1135,6 @@ namespace flcn
          *       for integral types.
          *
          * @tparam U Numeric type of the angle.
-         *
          * @param[in] angle The rotation angle in radians.
          *
          * @return A new @ref Mat3 representing the linear rotation around z-axis.
@@ -1257,7 +1170,6 @@ namespace flcn
          *       for integral types.
          *
          * @tparam U Numeric type of the angle.
-         *
          * @param[in] angle  The rotation angle in radians.
          * @param[in] center The center of rotation.
          *
@@ -1283,7 +1195,6 @@ namespace flcn
          *            \f$
          *
          * @tparam U Numeric type of the angle.
-         *
          * @param[in] angle The rotation angle in radians.
          * @param[in] axis  The axis of rotation. Must be a unit vector.
          *
@@ -1318,8 +1229,8 @@ namespace flcn
 
         /**
          * @brief Construct a non-uniform scale 3D matrix.
-         * @tparam U Numeric type of scale factors. Must satisfy @ref StrictArithmetic.
          *
+         * @tparam U Numeric type of scale factors. Must satisfy @ref StrictArithmetic.
          * @param[in] scaleX The scale factor in the x-direction.
          * @param[in] scaleY The scale factor in the y-direction.
          * @param[in] scaleZ The scale factor in the z-direction.
@@ -1332,8 +1243,8 @@ namespace flcn
 
         /**
          * @brief Construct a 2D affine(3x3) translation matrix.
-         * @tparam U Numeric type of translation factors. Must satisfy @ref StrictArithmetic.
          *
+         * @tparam U Numeric type of translation factors. Must satisfy @ref StrictArithmetic.
          * @param[in] x Translation in x.
          * @param[in] y Translation in y.
          * @return A new @ref Mat3 representing the uniform scale.
@@ -1345,8 +1256,8 @@ namespace flcn
 
         /**
          * @brief Construct a 2D affine(3x3) translation matrix.
-         * @tparam U Numeric type of translation vector. Must satisfy @ref StrictArithmetic.
          *
+         * @tparam U Numeric type of translation vector. Must satisfy @ref StrictArithmetic.
          * @param[in] vec The 2D translation vector.
          * @return A new @ref Mat3 representing the non-uniform scale.
          */
@@ -1357,7 +1268,6 @@ namespace flcn
 
         /**
          * @brief Construct a 3D scale matrix for scaling along @p direction.
-         *
          * @note While it is possible to create a scale matrix of any **signed type**, it is strongly discouraged
          *       in favor of floating point types due loss of precision from rounding, often resulting in a zero
          *       matrix.
@@ -1374,7 +1284,6 @@ namespace flcn
         /**
          * @brief Construct a 3D reflection matrix across coordinate axis, any 2D plane formed by the axes,
          *        or the origin.
-         *
          * @note Factory is constrained to matrices of signed types.
          *
          * @tparam On The plane or axis to reflect across. For more details @ref flcn::reflect for more details.
@@ -1390,7 +1299,6 @@ namespace flcn
 
         /**
          * @brief Construct a 3D reflection matrix across any plane through the origin with @p normal.
-         *
          * @note Ensure that @p normal is the normal to the plane. If you want coordinate axis reflection you should
          *       pass the axis perpendicular to the axes that forms the plane. For example, you need to make sure to
          *       pass in <0, 0, 1>(z-axis) for reflection in the yz-plane, not <1, 1, 0>.
@@ -1410,8 +1318,7 @@ namespace flcn
 
         /**
          * @brief Construct a 3D involution matrix across any plane through the origin with @p normal.
-         *
-         * @note While it is possible to create a involution matrix of any **signed type**, it is strongly discouraged
+         * @note While it is possible to create an involution matrix of any **signed type**, it is strongly discouraged
          *       in favor of floating point types due loss of precision from rounding, often resulting in a zero
          *       matrix.
          *
@@ -1497,9 +1404,9 @@ namespace flcn
             requires StrictArithmetic<T>;
         // TODO: Update parameters to be reversed
 
+
         /**
          * @brief Construct a 3D shear matrix along the y-axis (XY plane).
-         *
          * @param[in] shearX The shear amount on the x-axis.
          * @param[in] shearY The shear amount on the y-axis.
          *
@@ -1518,7 +1425,6 @@ namespace flcn
 
         /**
          * @brief Construct a 3D transformation matrix that shears by @p shearAngle along @p direction.
-         *
          * @note For value-based shears use @ref makeShear or any of the component axis variants.
          * @note Constrained to floating point types via `std::floating_point<T>`.
          *
@@ -1549,7 +1455,6 @@ namespace flcn
 
         /**
          * @brief Construct a 3D transformation matrix that shears by @p shearFactor along @p direction.
-         *
          * @note For angle based shears use @ref makeShearByAngle.
          * @note Constrained to floating point types via `std::floating_point<T>`.
          *
@@ -1588,25 +1493,15 @@ namespace flcn
         [[nodiscard]] static constexpr Mat3 makeAffine(const Mat2<T>& linearTransform,
                                                        const Vec2<T>& translation) noexcept;
 
-        /** @} */
+        /// @}
 
 
-        /**
-         * @addtogroup T_Falcon_Mat3x3_Constant
-         * @{
-         */
 
-        // NOLINTBEGIN
-
-        /**************************************
-         *                                    *
-         *             CONSTANTS              *
-         *                                    *
-         **************************************/
+        /// @name Constants
+        /// @{
 
         /**
          * @brief A 3D matrix with ones on the main diagonal and zeros elsewhere.
-         *
          * @note Constrained to @ref StrictArithmetic types.
          */
         static constexpr Mat3 identity()
@@ -1616,7 +1511,6 @@ namespace flcn
 
         /**
          * @brief A 3D matrix with all zero elements.
-         *
          * @note Constrained to @ref StrictArithmetic types.
          */
         static constexpr Mat3 zero()
@@ -1625,56 +1519,40 @@ namespace flcn
 
         // NOLINTEND
 
-        /** @} */
+        /// @}
 
     private:
+        /// @name Members
         std::array<Vec3<T>, COLUMNS> _data;
     };
 
 
-    /**
-     * @addtogroup Falcon_Ma3x3_Alias
-     * @{
-     */
 
-    /*************************************
-     *                                   *
-     *             ALIASES               *
-     *                                   *
-     *************************************/
+    /// @addtogroup Falcon_Template_Alias
+    /// @{
 
-    using Mat3B   = Mat3<int8_t>;   ///< Signed Byte (8-bit) matrix
-    using Mat3UB  = Mat3<uint8_t>;  ///< Unsigned Byte (8-bit) matrix
-    using Mat3I   = Mat3<int32_t>;  ///< Signed Int (32-bit) matrix
-    using Mat3U   = Mat3<uint32_t>; ///< Unsigned Int (32-bit) matrix
-    using Mat3F   = Mat3<float>;    ///< Single Precision Floating Point (32-bit) matrix
-    using Mat3LL  = Mat3<int64_t>;  ///< Signed long-long (64-bit) matrix
-    using Mat3D   = Mat3<double>;   ///< Double Precision Floating Point (64-bit) matrix
-    using Mat3ULL = Mat3<uint64_t>; ///< Unsigned long-long (64-bit) matrix
+    using Mat3b   = Mat3<int8_t>;   ///< Signed Byte (8-bit) matrix
+    using Mat3ub  = Mat3<uint8_t>;  ///< Unsigned Byte (8-bit) matrix
+    using Mat3i   = Mat3<int32_t>;  ///< Signed Int (32-bit) matrix
+    using Mat3u   = Mat3<uint32_t>; ///< Unsigned Int (32-bit) matrix
+    using Mat3f   = Mat3<float>;    ///< Single Precision Floating Point (32-bit) matrix
+    using Mat3ll  = Mat3<int64_t>;  ///< Signed long-long (64-bit) matrix
+    using Mat3d   = Mat3<double>;   ///< Double Precision Floating Point (64-bit) matrix
+    using Mat3ull = Mat3<uint64_t>; ///< Unsigned long-long (64-bit) matrix
 
-    /** @} */
+    /// @}
 
 
 
-    /**************************************
-     *                                    *
-     *        NON-MEMBER FUNCTIONS        *
-     *                                    *
-     **************************************/
-
-    /**
-     * @addtogroup Falcon_Mat3x3_Arithmetic
-     * @{
-     */
+    /// @addtogroup Falcon_Non_Member_Algebra
+    /// @{
 
     /**
      * @brief Compute the element-wise product between @p matrix and @p scalar and return a new matrix.
-     *
      * @note Promotes the result to the wider type using @ref PromotedMat3<T, S>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
      * @tparam S Numeric type of the scalar.
-     *
      * @param[in] scalar The value to scale by.
      * @param[in] matrix The matrix to scale.
      *
@@ -1683,14 +1561,6 @@ namespace flcn
     template <StrictArithmetic T, StrictArithmetic S>
     [[nodiscard]] constexpr PromotedMat3<T, S> operator*(S scalar, const Mat3<T>& matrix) noexcept;
 
-    /** @} */
-
-
-
-    /**
-     * @addtogroup Falcon_Mat3x3_Geom
-     * @{
-     */
 
     /**
      * @brief Transform the @p Vec **row vector** by @p matrix.
@@ -1711,9 +1581,9 @@ namespace flcn
      *        \f$
      *
      * @note Promotes the result to the wider type using @ref PromotedVec3<T, S>.
+     *
      * @tparam T Numeric type of the row vector.
      * @tparam S Numeric type of the transformation matrix.
-     *
      * @param[in] vec    The row vector to transform.
      * @param[in] matrix The transformation matrix.
      *
@@ -1746,7 +1616,6 @@ namespace flcn
      *
      * @tparam T Numeric type of the row vector.
      * @tparam U Numeric type of the transformation matrix.
-     *
      * @param[in] vec The row vector to transform.
      * @param[in] matrix The transformation matrix.
      *
@@ -1755,13 +1624,19 @@ namespace flcn
     template <StrictArithmetic T, StrictArithmetic U>
     static constexpr Vec3<T>& operator*=(Vec3<T>& vec, const Mat3<U>& matrix) noexcept;
 
-    /** @} */
+    /// @}
 
 
-    /** @brief Template deduction guide for Mat3. */
+
+    /// @addtogroup Falcon_Template_Deduction_Guides
+    /// @{
+
+    /** @brief Template deduction guide for Mat3(T, ...). */
     template <Arithmetic T, Arithmetic... Args>
         requires(std::is_same_v<T, Args> && ...) && (sizeof...(Args) == 8)
     Mat3(T, Args...) -> Mat3<T>;
+
+    /// @}
 
 } // namespace flcn
 

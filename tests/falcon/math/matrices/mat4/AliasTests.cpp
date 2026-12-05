@@ -24,45 +24,45 @@
 namespace
 {
     /** @test Verify @ref flcn::Mat4B has `int8_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat4B::ValueType, int8_t> && "Mat4B must contain int8_t elements");
-    static_assert(std::is_same_v<flcn::Mat4B, flcn::Mat4<int8_t>> && "Mat4B must be an alias of Mat4<int8_t>");
+    static_assert(std::is_same_v<flcn::Mat4b::ValueType, int8_t> && "Mat4B must contain int8_t elements");
+    static_assert(std::is_same_v<flcn::Mat4b, flcn::Mat4<int8_t>> && "Mat4B must be an alias of Mat4<int8_t>");
 
 
     /** @test Verify @ref flcn::Mat4UB has `uint8_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat4UB::ValueType, uint8_t> && "Mat4UB must contain uint8_t elements");
-    static_assert(std::is_same_v<flcn::Mat4UB, flcn::Mat4<uint8_t>> && "Mat4UB must be an alias of Mat4<uint8_t>");
+    static_assert(std::is_same_v<flcn::Mat4ub::ValueType, uint8_t> && "Mat4UB must contain uint8_t elements");
+    static_assert(std::is_same_v<flcn::Mat4ub, flcn::Mat4<uint8_t>> && "Mat4UB must be an alias of Mat4<uint8_t>");
 
 
     /** @test Verify @ref flcn::Mat4I has `int32_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat4I::ValueType, int32_t> && "Mat4I must contain int32_t elements");
-    static_assert(std::is_same_v<flcn::Mat4I, flcn::Mat4<int32_t>> && "Mat4I must be an alias of Mat4<int32_t>");
+    static_assert(std::is_same_v<flcn::Mat4i::ValueType, int32_t> && "Mat4I must contain int32_t elements");
+    static_assert(std::is_same_v<flcn::Mat4i, flcn::Mat4<int32_t>> && "Mat4I must be an alias of Mat4<int32_t>");
 
 
     /** @test Verify @ref flcn::Mat4U has `uint32_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat4U::ValueType, uint32_t> && "Mat4U must contain uint32_t elements");
-    static_assert(std::is_same_v<flcn::Mat4U, flcn::Mat4<uint32_t>> && "Mat4U must be an alias of Mat4<uint32_t>");
+    static_assert(std::is_same_v<flcn::Mat4u::ValueType, uint32_t> && "Mat4U must contain uint32_t elements");
+    static_assert(std::is_same_v<flcn::Mat4u, flcn::Mat4<uint32_t>> && "Mat4U must be an alias of Mat4<uint32_t>");
 
 
     /** @test Verify @ref flcn::Mat4F has `float` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat4F::ValueType, float> &&
+    static_assert(std::is_same_v<flcn::Mat4f::ValueType, float> &&
                   "Mat4F must contain single precision floating point elements");
-    static_assert(std::is_same_v<flcn::Mat4F, flcn::Mat4<float>> && "Mat4F must be an alias of Mat4<float>");
+    static_assert(std::is_same_v<flcn::Mat4f, flcn::Mat4<float>> && "Mat4F must be an alias of Mat4<float>");
 
 
     /** @test Verify @ref flcn::Mat4LL has `int64_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat4LL::ValueType, int64_t> && "Mat4LL must contain int64_t elements");
-    static_assert(std::is_same_v<flcn::Mat4LL, flcn::Mat4<int64_t>> && "Mat4LL must be an alias of Mat4<int64_t>");
+    static_assert(std::is_same_v<flcn::Mat4ll::ValueType, int64_t> && "Mat4LL must contain int64_t elements");
+    static_assert(std::is_same_v<flcn::Mat4ll, flcn::Mat4<int64_t>> && "Mat4LL must be an alias of Mat4<int64_t>");
 
 
     /** @test Verify @ref flcn::Mat4D has `double` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat4D::ValueType, double> &&
+    static_assert(std::is_same_v<flcn::Mat4d::ValueType, double> &&
                   "Mat4D must contain double precision floating point elements");
-    static_assert(std::is_same_v<flcn::Mat4D, flcn::Mat4<double>> && "Mat4D must be an alias of Mat4<double>");
+    static_assert(std::is_same_v<flcn::Mat4d, flcn::Mat4<double>> && "Mat4D must be an alias of Mat4<double>");
 
 
     /** @test Verify @ref flcn::Mat4ULL has `uint64_t` ValueType. */
-    static_assert(std::is_same_v<flcn::Mat4ULL::ValueType, uint64_t> && "Mat4ULL must contain uint64_t elements");
-    static_assert(std::is_same_v<flcn::Mat4ULL, flcn::Mat4<uint64_t>> && "Mat4ULL must be an alias of Mat4<uint64_t>");
+    static_assert(std::is_same_v<flcn::Mat4ull::ValueType, uint64_t> && "Mat4ULL must contain uint64_t elements");
+    static_assert(std::is_same_v<flcn::Mat4ull, flcn::Mat4<uint64_t>> && "Mat4ULL must be an alias of Mat4<uint64_t>");
 
 } // namespace
 

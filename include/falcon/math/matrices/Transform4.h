@@ -17,34 +17,30 @@
 
 namespace flcn
 {
+    /// @ingroup Falcon_Math_Matrices
     template <StrictArithmetic T>
     struct Transform4: Mat4<T>
     {
-
-        /**
-         * @addtogroup Falcon_Transform4_Members
-         * @{
-         */
+        /// @name Members
+        /// @{
         using ValueType = T; ///< The numeric type of the transform elements.
 
         static constexpr size_t COLUMNS = 4; ///< Matrix column count.
         static constexpr size_t ROWS    = 3; ///< Matrix row count (This is a pseudo-row count).
 
-        /** @} */
+        /// @}
 
 
-        /**
-         * @addtogroup Falcon_Transform4_Init
-         * @{
-         */
+
+        /// @name Constructors
+        /// @{
 
         /**
          * @brief Initialize a @ref Transform4 instance with uninitialized(garbage) values.
+         * @note Use value-initialization (`{}`) to guarantee a zeroed matrix.
          *
          * @warning The components are left uninitialized (containing garbage data)
-         *          to maximize SIMD optimization and maintain triviality.
-         *
-         * @note Use value-initialization (`{}`) to guarantee a zeroed matrix.
+         *          to maintain triviality.
          */
         Transform4() = default;
 
@@ -83,7 +79,6 @@ namespace flcn
 
         /**
          * @brief Initialize @ref Transform4 from another @ref Transform4 of a different type.
-         *
          * @tparam U Numeric type of the source transform matrix.
          *
          * @param[in] other The source transform matrix to be converted.
@@ -91,18 +86,15 @@ namespace flcn
         template <StrictArithmetic U>
         [[nodiscard]] explicit constexpr Transform4(const Transform4<U>& other) noexcept;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Transform4_Access
-         * @{
-         */
+        /// @name Accessors
+        /// @{
 
         /**
          * @brief Access the column vector at the specified location (read-write access).
-         *
          * @note Performs bounds checking in **DEBUG MODE**.
          *
          * @param[in] col The column index of the matrix.
@@ -114,7 +106,6 @@ namespace flcn
 
         /**
          * @brief Access the column vector at the specified location (read-only).
-         *
          * @note Performs bounds checking in **DEBUG MODE**.
          *
          * @param[in] col The column index of the matrix.
@@ -126,7 +117,6 @@ namespace flcn
 
         /**
          * @brief Access the element at the specified row, column index (read-write access).
-         *
          * @note Performs bounds checking in **DEBUG MODE**.
          *
          * @param[in] row The row index of the matrix entry.
@@ -139,7 +129,6 @@ namespace flcn
 
         /**
          * @brief Access the element at the specified row, column index (read-only).
-         *
          * @note Performs bounds checking in **DEBUG MODE**.
          *
          * @param[in] row The row index of the matrix entry.
@@ -148,7 +137,6 @@ namespace flcn
          * @return A const reference to the element at row, col.
          */
         [[nodiscard]] constexpr const T& operator()(size_t row, size_t col) const noexcept;
-
 
 
         /**
@@ -164,14 +152,12 @@ namespace flcn
          */
         constexpr void setTranslation(const Point3<T>& translation) noexcept;
 
-        /** @} */
+        /// @}
 
 
 
-        /**
-         * @addtogroup Falcon_Mat4x4_Geom
-         * @{
-         */
+        /// @name Arithmetic Operations
+        /// @{
 
         /**
          * @brief Transform the @p Vec **column vector** by this matrix.
@@ -196,7 +182,6 @@ namespace flcn
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @tparam U Numeric type of the column vector.
-         *
          * @param[in] vec The column vector to transform.
          *
          * @return A new @ref Vec3 with applied linear transformations.
@@ -230,7 +215,6 @@ namespace flcn
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @tparam U Numeric type of the point.
-         *
          * @param[in] point The point to transform.
          *
          * @return A new @ref Point3 with applied linear transformations.
@@ -240,14 +224,6 @@ namespace flcn
         [[nodiscard]] constexpr PromotedPoint3<T, U> operator*(const Point3<U>& point) const noexcept
             requires StrictArithmetic<T>;
 
-        /** @} */
-
-
-
-        /**
-         * @addtogroup Falcon_Transform4_Comp
-         * @{
-         */
 
         /**
          * @brief Compose this transformation matrix with @p rhs matrix to form a new transformation matrix.
@@ -279,7 +255,6 @@ namespace flcn
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs The matrix to multiply.
          *
          * @return A new @ref Transform4 containing the composition of linear transformations.
@@ -319,7 +294,6 @@ namespace flcn
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
          * @tparam U Numeric type of the RHS matrix.
-         *
          * @param[in] rhs The matrix to multiply.
          *
          * @return A reference to this matrix (*this).
@@ -329,15 +303,12 @@ namespace flcn
         constexpr Transform4& operator*=(const Transform4<U>& rhs) noexcept
             requires StrictArithmetic<T>;
 
-
-        /** @} */
-
+        /// @}
 
 
-        /**
-         * @addtogroup Falcon_Transform4_Geom
-         * @{
-         */
+
+        /// @name Geometric Operations
+        /// @{
 
         /**
          * @brief Compute the inverse of this transform.
@@ -408,17 +379,24 @@ namespace flcn
         static constexpr Transform4<Magnitude<T>> inverse(const Transform4& transform) noexcept
             requires SignedStrictArithmetic<T>;
 
-        /** @} */
+        /// @}
     };
 
 
-    /** @brief Template deduction guide for Transform4. */
+
+    /// @addtogroup Falcon_Template_Deduction_Guides
+    /// @{
+
+    /** @brief Template deduction guide for Transform4(T, ...). */
     template <StrictArithmetic T, StrictArithmetic... Args>
         requires(std::is_same_v<T, Args> && ...) && (sizeof...(Args) == 11)
     Transform4(T, Args...) -> Transform4<T>;
 
+    /** @brief Template deduction guide for Transform4(Vec3<T>, Vec3<T>, Vec3<T>, Point3<T>). */
     template <StrictArithmetic T>
     Transform4(Vec3<T>, Vec3<T>, Vec3<T>, Point3<T>) -> Transform4<T>;
+
+    /// @}
 
 } // namespace flcn
 
