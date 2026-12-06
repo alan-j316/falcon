@@ -17,6 +17,8 @@
 
 namespace flcn::simd::internal
 {
+    /// @addtogroup Falcon_Simd_Internal
+    /// @{
 
     /// Aligned struct for passing in and out permutation masks for 256 bit registers.
     struct alignas(32) MM256PermuteMask
@@ -197,5 +199,7 @@ namespace flcn::simd::internal
         }
         return mask;
     }
+
+    /// @}
 
 } // namespace flcn::simd::internal

@@ -13,14 +13,14 @@
 
 #include <concepts>
 
-/**
- * @addtogroup Falcon_SIMD_128
- * @{
- */
 
-// TODO: Rename File to SIMD core
+/// @addtogroup Falcon_Simd_Registers
+/// @{
+
 namespace flcn
 {
+
+    // TODO: Update to new type traits and place assertions
     template <typename SIMDReg, typename T>
     concept IsSIMDLoadable = requires(SIMDReg reg, T* pBuffer) {
         // { reg.load(buffer) };
@@ -87,4 +87,4 @@ namespace flcn
 #endif
 } // namespace flcn
 
-/** @} */
+/// @}

@@ -23,6 +23,10 @@
 
 #include <type_traits>
 
+
+/// @addtogroup Falcon_Simd_Core
+/// @{
+
 namespace flcn
 {
     /**
@@ -30,18 +34,18 @@ namespace flcn
      */
     enum class SimdBackend : uint8_t
     {
-        ARCH_AVX10    = 7, // TODO: Future impl
-        ARCH_AVX512EX = 6, // Extended for AVX512VL, AVX512BW, and AVX512DQ
-        ARCH_AVX512F  = 5,
-        ARCH_AVX2     = 4,
-        ARCH_AVX      = 3,
-        ARCH_SSE4     = 2,
-        ARCH_SSE2     = 1,
-        ARCH_NEON     = 101,
-        ARCH_UNKNOWN  = 0,
+        ARCH_AVX10    = 7,   ///< AVX10(Unsupported) TODO: Future impl
+        ARCH_AVX512EX = 6,   ///< Extended: Requires AVX512VL, AVX512BW, and AVX512DQ
+        ARCH_AVX512F  = 5,   ///< AVX512F
+        ARCH_AVX2     = 4,   ///< AVX2
+        ARCH_AVX      = 3,   ///< AVX
+        ARCH_SSE4     = 2,   ///< SSE4
+        ARCH_SSE2     = 1,   ///< SSE2
+        ARCH_NEON     = 101, ///< ARM NEON
+        ARCH_UNKNOWN  = 0,   ///< Unknown/Scalar Fallback
     };
 
-    // TODO: Test Function
+
     /// @brief Return whether a given backend belongs to x86 CPU instruction set.
     FALCON_INLINE constexpr bool isX86ISA(const SimdBackend backend)
     { return static_cast<uint8_t>(backend) < 100 && static_cast<uint8_t>(backend) > 0; }
@@ -51,8 +55,7 @@ namespace flcn
     FALCON_INLINE constexpr bool isArmISA(const SimdBackend backend) { return static_cast<uint8_t>(backend) > 100; }
 
 
-    // -mavx512f -mavx512cd -mavx512bw -mavx512dq -mavx512vl
-    // TODO: Test Function
+    /// @brief Get a string representation of @p backend.
     FALCON_INLINE constexpr std::string toString(const SimdBackend backend)
     {
         switch (backend)
@@ -79,7 +82,7 @@ namespace flcn
     }
 } // namespace flcn
 
-// TODO: NAME ALIGNMENT, SIMD_LANE, WIDTH, BACKEND etc to have FALCON OR FLCN prefix.
+
 /// Switch Alignment and Backend Variable based on highest supported backend.
 /// ALIGNMENT Gives the maximum alignment required.
 /// CURRENT_SIMD_BACKEND The current SIMD backend used by the target application.
@@ -156,9 +159,10 @@ inline constexpr bool FALCON_FMA_ENABLED = false;
 
 
 /// Force enables Horizontal Add cpu intrinsics which will be otherwise emulated (which is faster).
-/// TODO: Add this a library flag
 #ifdef FALCON_FORCE_HADD_INTRIN
 inline constexpr bool FALCON_ENABLE_HADD_INTRINSIC = true;
 #else
 inline constexpr bool FALCON_ENABLE_HADD_INTRINSIC = false;
 #endif
+
+/// @} Falcon_Simd_Core

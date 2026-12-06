@@ -20,6 +20,9 @@ namespace flcn
         using Reg256Scalar = Simd256<SimdBackend::ARCH_UNKNOWN, DataType, Lane>;
     }
 
+    /// @addtogroup Falcon_Simd_Math
+    /// @{
+
     /**
      * @brief Get the minimum values from both the registers, packed into a single register.
      *
@@ -117,6 +120,8 @@ namespace flcn
     [[nodiscard]] constexpr details::Reg256Scalar<DataType, Lane> fmSub(
         details::Reg256Scalar<DataType, Lane> a, details::Reg256Scalar<DataType, Lane> b,
         details::Reg256Scalar<DataType, Lane> c) noexcept;
+
+    /// @}
 
 } // namespace flcn
 

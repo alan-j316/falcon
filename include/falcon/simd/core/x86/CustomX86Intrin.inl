@@ -22,6 +22,9 @@ namespace flcn::intrin
     /// MM128(XMM) Registers
     ///+=+=+=+=+=+=+=+=+=+=+=
 
+    /// @addtogroup Falcon_Simd_x86_Custom
+    /// @{
+
     /// @brief Perform a logical right shift on the 128-bit register composed of Byte values.
     FALCON_INLINE __m128i _mm_srl_epi8_custom(const __m128i reg, const uint32_t count) noexcept
     {
@@ -258,12 +261,16 @@ namespace flcn::intrin
         }
     }
 
+    /// @}
 
 
     //==================================================================================================================
     ///+=+=+=+=+=+=+=+=+=+=+=
     /// MM256(YMM) Registers
     ///+=+=+=+=+=+=+=+=+=+=+=
+
+    /// @addtogroup Falcon_Simd_x86_Custom
+    /// @{
 
     /**
      * @brief Extract a 128-bit integral register from a 256-bit register.
@@ -700,5 +707,7 @@ namespace flcn::intrin
 
         return _mm256_packs_epi32(loSqrtInt, hiSqrtInt);
     }
+
+    /// @}
 
 } // namespace flcn::intrin

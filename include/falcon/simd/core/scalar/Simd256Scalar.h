@@ -32,6 +32,7 @@
 namespace flcn::details
 {
     /**
+     * @ingroup Falcon_Simd_Registers
      * @brief 256-bit Simd Register when SIMD-acceleration is disabled.
      *
      * @tparam DataType The word-width/data type of the register.

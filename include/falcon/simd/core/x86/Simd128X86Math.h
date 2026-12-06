@@ -20,6 +20,9 @@ namespace flcn
         using Reg128SSE = details::Simd128<SimdBackend::ARCH_SSE2, DataType, Lane>;
     }
 
+    /// @addtogroup Falcon_Simd_Math
+    /// @{
+
     /**
      * @brief Get the minimum values from both the registers, packed into a single register.
      *
@@ -115,6 +118,7 @@ namespace flcn
     [[nodiscard]] constexpr details::Reg128SSE<DataType, Lane> fmSub(details::Reg128SSE<DataType, Lane> a,
                                                                details::Reg128SSE<DataType, Lane> b,
                                                                details::Reg128SSE<DataType, Lane> c) noexcept;
+    /// @}
 
 } // namespace flcn
 

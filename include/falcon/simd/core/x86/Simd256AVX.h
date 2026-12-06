@@ -24,6 +24,7 @@ namespace flcn::details
 {
 
     /**
+     * @ingroup Falcon_Simd_Registers
      * @brief 256-bit Simd Register specialized for AVX architecture.
      *
      * @tparam DataType The word-width/data type of the register.

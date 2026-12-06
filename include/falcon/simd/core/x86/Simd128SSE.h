@@ -36,6 +36,7 @@
 namespace flcn::details
 {
     /**
+     * @ingroup Falcon_Simd_Registers
      * @brief 128-bit Simd Register specialized for SSE2/4.1 architecture.
      *
      * @tparam DataType The word-width/data type of the register.

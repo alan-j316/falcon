@@ -20,6 +20,9 @@
 
 namespace flcn::simd
 {
+    /// @addtogroup Falcon_Simd_Utils
+    /// @{
+
     struct PackingParams
     {
         size_t alignedByteSize;
@@ -35,7 +38,6 @@ namespace flcn::simd
      * @param[in] totalByteSize The total unaligned byte size.
      * @param[in] maxAlignAs    The maximum possible alignment for a given CPU architecture.
      *                      **16 for SSE, 32 for AVX and AVX2, and 64 for AVX512**
-     *
      * @return The aligned byte size, additional required padding, target register width,
      *         and number of registers required to pack the given bytes.
      */
@@ -43,14 +45,19 @@ namespace flcn::simd
     {
         if (totalByteSize < 16)
         {
-            return PackingParams{ 16, 16 - totalByteSize, 16, 1 };
+            return PackingParams{
+                .alignedByteSize = 16, .padding = 16 - totalByteSize, .packedRegisterWidth = 16, .registerCount = 1
+            };
         }
 
         const size_t packedSize           = std::bit_ceil(totalByteSize);
         const size_t optimalRegisterWidth = flcn::min(packedSize, maxAlignAs);
         const size_t numRegisters         = packedSize / optimalRegisterWidth;
 
-        return PackingParams{ packedSize, packedSize - totalByteSize, optimalRegisterWidth, numRegisters };
+        return PackingParams{ .alignedByteSize     = packedSize,
+                              .padding             = packedSize - totalByteSize,
+                              .packedRegisterWidth = optimalRegisterWidth,
+                              .registerCount       = numRegisters };
     }
 
 
@@ -266,5 +273,6 @@ namespace flcn::simd
         return static_cast<BlendMask32_t>(compress(std::make_index_sequence<N>{}));
     }
 
+    /// @} Falcon_Simd_Utils
 
 } // namespace flcn::simd

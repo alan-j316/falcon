@@ -20,10 +20,6 @@
 /// TODO: Add header includes
 #endif
 
-/**
- * @addtogroup Falcon_Reg
- * @{
- */
 
 /**
  * @brief Defines a SSE(1/2/3/4) Register(128-bit) for a given data type.
@@ -152,5 +148,3 @@ namespace flcn
 
 } // namespace flcn
 
-
-/** @} */

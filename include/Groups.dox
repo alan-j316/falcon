@@ -15,7 +15,12 @@
  * @defgroup Falcon_Simd SIMD Backend
  * @brief Low-level SSE/AVX/NEON/Scalar register wrappers, swizzle masks, and horizontal operations.
  * @{
- *   @defgroup Falcon_Simd_Registers Register Abstractions
+ *   @defgroup Falcon_Simd_Registers  Register Abstractions
+ *   @defgroup Falcon_Simd_Core       Platform Detection and Core Helpers
+ *   @defgroup Falcon_Simd_Utils      Simd Utility Functions
+ *   @defgroup Falcon_Simd_Math       Simd Math Functions
+ *   @defgroup Falcon_Simd_Internal   Simd Internal Helpers
+ *   @defgroup Falcon_Simd_x86_Custom Custom x86 Intrinsic Wrappers
  * @}
  *
  *

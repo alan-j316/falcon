@@ -13,7 +13,10 @@
 
 namespace flcn
 {
+    // TODO: Move to core
 
+    /// @addtogroup Falcon_Core_Types
+    /// @{
 
     /**
      * Concept for constraining mixed type usage without explicit casting.
@@ -55,5 +58,7 @@ namespace flcn
         // Quad3 is the most significant part and Quad0 the least.
         uint64_t quad3, quad2, quad1, quad0;
     };
+
+    /// @} Falcon_Core_Types
 
 } // namespace flcn
