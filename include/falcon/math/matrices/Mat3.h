@@ -393,21 +393,22 @@ namespace flcn
 
         /**
          * @brief Transform the @p Vec **column vector** by this matrix.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} \\
-         *                 A_{10} & A_{11} & A_{12} \\
-         *                 A_{20} & A_{21} & A_{22}
-         *            \end{bmatrix}
-         *            \cdot
-         *            \begin{bmatrix}
-         *                  x \\ y \\ z
-         *            \end{bmatrix}
-         *            =
-         *            \begin{bmatrix}
-         *                  x' \\ y' \\ z'
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} \\
+         *          A_{10} & A_{11} & A_{12} \\
+         *          A_{20} & A_{21} & A_{22}
+         *     \end{bmatrix}
+         *     \cdot
+         *     \begin{bmatrix}
+         *           x \\ y \\ z
+         *     \end{bmatrix}
+         *     =
+         *     \begin{bmatrix}
+         *           x' \\ y' \\ z'
+         *     \end{bmatrix}
+         * \f$
          *
          * @note Promotes the result to the wider type using @ref PromotedVec3<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
@@ -426,25 +427,26 @@ namespace flcn
 
         /**
          * @brief Compose this matrix with @p rhs matrix to form a new matrix.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} \\
-         *                 A_{10} & A_{11} & A_{12} \\
-         *                 A_{20} & A_{21} & A_{22}
-         *            \end{bmatrix}
-         *            \cdot
-         *            \begin{bmatrix}
-         *                  B_{00} & B_{01} & B_{02} \\
-         *                  B_{10} & B_{11} & B_{12} \\
-         *                  B_{20} & B_{21} & B_{22}
-         *            \end{bmatrix}
-         *            =
-         *            \begin{bmatrix}
-         *                  C_{00} & C_{01} & C_{02} \\
-         *                  C_{10} & C_{11} & B_{12} \\
-         *                  C_{20} & C_{21} & C_{22}
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} \\
+         *          A_{10} & A_{11} & A_{12} \\
+         *          A_{20} & A_{21} & A_{22}
+         *     \end{bmatrix}
+         *     \cdot
+         *     \begin{bmatrix}
+         *           B_{00} & B_{01} & B_{02} \\
+         *           B_{10} & B_{11} & B_{12} \\
+         *           B_{20} & B_{21} & B_{22}
+         *     \end{bmatrix}
+         *     =
+         *     \begin{bmatrix}
+         *           C_{00} & C_{01} & C_{02} \\
+         *           C_{10} & C_{11} & B_{12} \\
+         *           C_{20} & C_{21} & C_{22}
+         *     \end{bmatrix}
+         * \f$
          *
          * @note Promotes the result to the wider type using @ref PromotedMat3<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
@@ -462,25 +464,26 @@ namespace flcn
 
         /**
          * @brief Compose this matrix with @p rhs matrix in-place.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} \\
-         *                 A_{10} & A_{11} & A_{12} \\
-         *                 A_{20} & A_{21} & A_{22}
-         *            \end{bmatrix}
-         *            \cdot
-         *            \begin{bmatrix}
-         *                  B_{00} & B_{01} & B_{02} \\
-         *                  B_{10} & B_{11} & B_{12} \\
-         *                  B_{20} & B_{21} & B_{22}
-         *            \end{bmatrix}
-         *            =
-         *            \begin{bmatrix}
-         *                  C_{00} & C_{01} & C_{02} \\
-         *                  C_{10} & C_{11} & B_{12} \\
-         *                  C_{20} & C_{21} & C_{22}
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} \\
+         *          A_{10} & A_{11} & A_{12} \\
+         *          A_{20} & A_{21} & A_{22}
+         *     \end{bmatrix}
+         *     \cdot
+         *     \begin{bmatrix}
+         *           B_{00} & B_{01} & B_{02} \\
+         *           B_{10} & B_{11} & B_{12} \\
+         *           B_{20} & B_{21} & B_{22}
+         *     \end{bmatrix}
+         *     =
+         *     \begin{bmatrix}
+         *           C_{00} & C_{01} & C_{02} \\
+         *           C_{10} & C_{11} & B_{12} \\
+         *           C_{20} & C_{21} & C_{22}
+         *     \end{bmatrix}
+         * \f$
          *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          *
@@ -648,13 +651,15 @@ namespace flcn
 
         /**
          * @brief Compute the determinant (scaling factor) of this matrix.
-         *        \f$
-         *            \begin{align*}
-         *                \text{det(A)} &= A_{00} \cdot (A_{11} \cdot A_{22} - A_{21} \cdot A_{12}) \\
-         *                              &- A_{01} \cdot (A_{10} \cdot A_{22} - A_{20} \cdot A_{12}) \\
-         *                              &+ A_{02} \cdot (A_{10} \cdot A_{21} - A_{20} \cdot A_{11})
-         *            \end{align*}
-         *        \f$
+         *
+         * \f$
+         *     \begin{align*}
+         *         \text{det(A)} &= A_{00} \cdot (A_{11} \cdot A_{22} - A_{21} \cdot A_{12}) \\
+         *                       &- A_{01} \cdot (A_{10} \cdot A_{22} - A_{20} \cdot A_{12}) \\
+         *                       &+ A_{02} \cdot (A_{10} \cdot A_{21} - A_{20} \cdot A_{11})
+         *     \end{align*}
+         * \f$
+         *
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
          *
          * @return A non-zero scalar if the matrix is non-singular, else zero.
@@ -665,13 +670,14 @@ namespace flcn
 
         /**
          * @brief Compute the determinant (scaling factor) of @p matrix.
-         *        \f$
-         *            \begin{align*}
-         *                \text{det(A)} &= A_{00} \cdot (A_{11} \cdot A_{22} - A_{21} \cdot A_{12}) \\
-         *                              &- A_{01} \cdot (A_{10} \cdot A_{22} - A_{20} \cdot A_{12}) \\
-         *                              &+ A_{02} \cdot (A_{10} \cdot A_{21} - A_{20} \cdot A_{12})
-         *            \end{align*}
-         *        \f$
+         *
+         * \f$
+         *     \begin{align*}
+         *         \text{det(A)} &= A_{00} \cdot (A_{11} \cdot A_{22} - A_{21} \cdot A_{12}) \\
+         *                       &- A_{01} \cdot (A_{10} \cdot A_{22} - A_{20} \cdot A_{12}) \\
+         *                       &+ A_{02} \cdot (A_{10} \cdot A_{21} - A_{20} \cdot A_{12})
+         *     \end{align*}
+         * \f$
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
          *
          * @param[in] matrix The matrix to compute the determinant of.
@@ -684,19 +690,20 @@ namespace flcn
 
         /**
          * @brief Transpose this matrix by swapping its rows and columns.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} \\
-         *                 A_{10} & A_{11} & A_{12} \\
-         *                 A_{20} & A_{21} & A_{22}
-         *            \end{bmatrix} ^ \top
-         *            =
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{10} & A_{20} \\
-         *                 A_{01} & A_{11} & A_{21} \\
-         *                 A_{02} & A_{12} & A_{22}
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} \\
+         *          A_{10} & A_{11} & A_{12} \\
+         *          A_{20} & A_{21} & A_{22}
+         *     \end{bmatrix} ^ \top
+         *     =
+         *     \begin{bmatrix}
+         *          A_{00} & A_{10} & A_{20} \\
+         *          A_{01} & A_{11} & A_{21} \\
+         *          A_{02} & A_{12} & A_{22}
+         *     \end{bmatrix}
+         * \f$
          *
          * @return A new @ref Mat3 with its elements flipped along the diagonal.
          */
@@ -706,19 +713,20 @@ namespace flcn
 
         /**
          * @brief Transpose @p matrix by swapping its rows and columns.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} \\
-         *                 A_{10} & A_{11} & A_{12} \\
-         *                 A_{20} & A_{21} & A_{22}
-         *            \end{bmatrix} ^ \top
-         *            =
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{10} & A_{20} \\
-         *                 A_{01} & A_{11} & A_{21} \\
-         *                 A_{02} & A_{12} & A_{22}
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} \\
+         *          A_{10} & A_{11} & A_{12} \\
+         *          A_{20} & A_{21} & A_{22}
+         *     \end{bmatrix} ^ \top
+         *     =
+         *     \begin{bmatrix}
+         *          A_{00} & A_{10} & A_{20} \\
+         *          A_{01} & A_{11} & A_{21} \\
+         *          A_{02} & A_{12} & A_{22}
+         *     \end{bmatrix}
+         * \f$
          *
          * @param[in] matrix The matrix to transpose.
          *
@@ -730,20 +738,21 @@ namespace flcn
 
         /**
          * @brief Compute the inverse of this matrix.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} \\
-         *                 A_{10} & A_{11} & A_{12} \\
-         *                 A_{20} & A_{21} & A_{22}
-         *            \end{bmatrix}^{-1}
-         *            =
-         *            \frac{1}{det(A)}
-         *            \begin{bmatrix}
-         *                 b  \times c \\
-         *                 c  \times a \\
-         *                 a  \times b
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} \\
+         *          A_{10} & A_{11} & A_{12} \\
+         *          A_{20} & A_{21} & A_{22}
+         *     \end{bmatrix}^{-1}
+         *     =
+         *     \frac{1}{det(A)}
+         *     \begin{bmatrix}
+         *          b  \times c \\
+         *          c  \times a \\
+         *          a  \times b
+         *     \end{bmatrix}
+         * \f$
          *
          * @note Promotes the result to a floating point result using @ref Magnitude.
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
@@ -758,20 +767,21 @@ namespace flcn
 
         /**
          * @brief Compute the inverse of a matrix.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} \\
-         *                 A_{10} & A_{11} & A_{12} \\
-         *                 A_{20} & A_{21} & A_{22}
-         *            \end{bmatrix}^{-1}
-         *            =
-         *            \frac{1}{det(A)}
-         *            \begin{bmatrix}
-         *                 b  \times c \\
-         *                 c  \times a \\
-         *                 a  \times b
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} \\
+         *          A_{10} & A_{11} & A_{12} \\
+         *          A_{20} & A_{21} & A_{22}
+         *     \end{bmatrix}^{-1}
+         *     =
+         *     \frac{1}{det(A)}
+         *     \begin{bmatrix}
+         *          b  \times c \\
+         *          c  \times a \\
+         *          a  \times b
+         *     \end{bmatrix}
+         * \f$
          *
          * @note Promotes the result to a floating point result using @ref Magnitude.
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
@@ -788,20 +798,21 @@ namespace flcn
 
         /**
          * @brief Compute the inverse of this matrix.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} \\
-         *                 A_{10} & A_{11} & A_{12} \\
-         *                 A_{20} & A_{21} & A_{22}
-         *            \end{bmatrix}^{-1}
-         *            =
-         *            \frac{1}{det(A)}
-         *            \begin{bmatrix}
-         *                 b  \times c \\
-         *                 c  \times a \\
-         *                 a  \times b
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} \\
+         *          A_{10} & A_{11} & A_{12} \\
+         *          A_{20} & A_{21} & A_{22}
+         *     \end{bmatrix}^{-1}
+         *     =
+         *     \frac{1}{det(A)}
+         *     \begin{bmatrix}
+         *          b  \times c \\
+         *          c  \times a \\
+         *          a  \times b
+         *     \end{bmatrix}
+         * \f$
          *
          * @note If the determinant is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
@@ -821,20 +832,21 @@ namespace flcn
 
         /**
          * @brief Compute the inverse of @p matrix.
-         *        \f$
-         *            \begin{bmatrix}
-         *                A_{00} & A_{01} & A_{02} \\
-         *                A_{10} & A_{11} & A_{12} \\
-         *                A_{20} & A_{21} & A_{22}
-         *            \end{bmatrix}^{-1}
-         *            =
-         *            \frac{1}{det(A)}
-         *            \begin{bmatrix}
-         *                 b  \times c \\
-         *                 c  \times a \\
-         *                 a  \times b
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *         A_{00} & A_{01} & A_{02} \\
+         *         A_{10} & A_{11} & A_{12} \\
+         *         A_{20} & A_{21} & A_{22}
+         *     \end{bmatrix}^{-1}
+         *     =
+         *     \frac{1}{det(A)}
+         *     \begin{bmatrix}
+         *          b  \times c \\
+         *          c  \times a \\
+         *          a  \times b
+         *     \end{bmatrix}
+         * \f$
          *
          * @note If the determinant is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
@@ -855,20 +867,21 @@ namespace flcn
 
         /**
          * @brief Compute the inverse of this matrix and set @p status to the matrix inversion result.
-         *        \f$
-         *            \begin{bmatrix}
-         *                A_{00} & A_{01} & A_{02} \\
-         *                A_{10} & A_{11} & A_{12} \\
-         *                A_{20} & A_{21} & A_{22}
-         *            \end{bmatrix}^{-1}
-         *            =
-         *            \frac{1}{det(A)}
-         *            \begin{bmatrix}
-         *                 b  \times c \\
-         *                 c  \times a \\
-         *                 a  \times b
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *         A_{00} & A_{01} & A_{02} \\
+         *         A_{10} & A_{11} & A_{12} \\
+         *         A_{20} & A_{21} & A_{22}
+         *     \end{bmatrix}^{-1}
+         *     =
+         *     \frac{1}{det(A)}
+         *     \begin{bmatrix}
+         *          b  \times c \\
+         *          c  \times a \\
+         *          a  \times b
+         *     \end{bmatrix}
+         * \f$
          *
          * @note If the determinant is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
@@ -891,20 +904,21 @@ namespace flcn
 
         /**
          * @brief Compute the inverse of @p matrix and set @p status to the matrix inversion result.
-         *        \f$
-         *            \begin{bmatrix}
-         *                A_{00} & A_{01} & A_{02} \\
-         *                A_{10} & A_{11} & A_{12} \\
-         *                A_{20} & A_{21} & A_{22}
-         *            \end{bmatrix}^{-1}
-         *            =
-         *            \frac{1}{det(A)}
-         *            \begin{bmatrix}
-         *                 b  \times c \\
-         *                 c  \times a \\
-         *                 a  \times b
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *         A_{00} & A_{01} & A_{02} \\
+         *         A_{10} & A_{11} & A_{12} \\
+         *         A_{20} & A_{21} & A_{22}
+         *     \end{bmatrix}^{-1}
+         *     =
+         *     \frac{1}{det(A)}
+         *     \begin{bmatrix}
+         *          b  \times c \\
+         *          c  \times a \\
+         *          a  \times b
+         *     \end{bmatrix}
+         * \f$
          *
          * @note If the determinant is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
@@ -1187,7 +1201,8 @@ namespace flcn
          * @details The layout of the returned matrix adapts to the library's active coordinate system:
          *          - **Right-Handed (Default):** Anticlockwise Rotation
          *          - **Left-Handed (FALCON_LEFT_HANDED):** Clockwise Rotation
-         *          - Uses Rodrigues' formula
+         *          - Uses Rodrigues' formula:
+         *
          *            \f$
          *            \textbf{v}_{Rot} =
          *                              \textbf{v} \cos{\theta} +
@@ -1565,21 +1580,22 @@ namespace flcn
 
     /**
      * @brief Transform the @p Vec **row vector** by @p matrix.
-     *        \f$
-     *            \begin{bmatrix}
-     *                x & y & z
-     *            \end{bmatrix}
-     *            \cdot
-     *            \begin{bmatrix}
-     *                A_{00} & A_{01} & A_{02} \\
-     *                A_{10} & A_{11} & A_{12} \\
-     *                A_{20} & A_{21} & A_{22}
-     *            \end{bmatrix}
-     *            =
-     *            \begin{bmatrix}
-     *                x' & y' & z'
-     *            \end{bmatrix}
-     *        \f$
+     *
+     * \f$
+     *     \begin{bmatrix}
+     *         x & y & z
+     *     \end{bmatrix}
+     *     \cdot
+     *     \begin{bmatrix}
+     *         A_{00} & A_{01} & A_{02} \\
+     *         A_{10} & A_{11} & A_{12} \\
+     *         A_{20} & A_{21} & A_{22}
+     *     \end{bmatrix}
+     *     =
+     *     \begin{bmatrix}
+     *         x' & y' & z'
+     *     \end{bmatrix}
+     * \f$
      *
      * @note Promotes the result to the wider type using @ref PromotedVec3<T, S>.
      *
@@ -1597,6 +1613,7 @@ namespace flcn
     /**
      * @brief Transform the @p Vec **row vector** by @p matrix.
      *        Perform the linear transformation:
+     *
      *        \f$
      *            \begin{bmatrix}
      *                x & y & z

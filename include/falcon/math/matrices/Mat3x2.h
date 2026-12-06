@@ -526,18 +526,19 @@ namespace flcn
 
         /**
          * @brief Transpose this matrix by swapping its rows and columns.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} \\
-         *                 A_{10} & A_{11} \\
-         *                 A_{20} & A_{21}
-         *            \end{bmatrix} ^ \top
-         *            =
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{10} & A_{20} \\
-         *                 A_{01} & A_{11} & A_{21}
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} \\
+         *          A_{10} & A_{11} \\
+         *          A_{20} & A_{21}
+         *     \end{bmatrix} ^ \top
+         *     =
+         *     \begin{bmatrix}
+         *          A_{00} & A_{10} & A_{20} \\
+         *          A_{01} & A_{11} & A_{21}
+         *     \end{bmatrix}
+         * \f$
          *
          * @return A new @ref Mat2x3 with its elements flipped along the diagonal.
          */
@@ -547,18 +548,19 @@ namespace flcn
 
         /**
          * @brief Transpose @p matrix by swapping its rows and columns.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} \\
-         *                 A_{10} & A_{11} \\
-         *                 A_{20} & A_{21}
-         *            \end{bmatrix} ^ \top
-         *            =
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{10} & A_{20} \\
-         *                 A_{01} & A_{11} & A_{21}
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} \\
+         *          A_{10} & A_{11} \\
+         *          A_{20} & A_{21}
+         *     \end{bmatrix} ^ \top
+         *     =
+         *     \begin{bmatrix}
+         *          A_{00} & A_{10} & A_{20} \\
+         *          A_{01} & A_{11} & A_{21}
+         *     \end{bmatrix}
+         * \f$
          *
          * @param[in] matrix The matrix to transpose.
          *
