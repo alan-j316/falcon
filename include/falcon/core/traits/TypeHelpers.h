@@ -14,12 +14,12 @@
 #include <type_traits>
 
 
-/** @addtogroup Falcon_Core_Types
- *  @{
- */
 
 namespace flcn::types
 {
+    /// @addtogroup Falcon_Core_Types
+    /// @{
+
     /// Return whether a given type is 32-bit floating point number.
     template <typename T>
     constexpr auto IsFP64 = std::is_same_v<T, double>;
@@ -95,6 +95,6 @@ namespace flcn::types
     template <typename T>
     using Mask_t = UInt_t<T>;
 
-} // namespace flcn::types
+    /// @}
 
-/** @} */
+} // namespace flcn::types

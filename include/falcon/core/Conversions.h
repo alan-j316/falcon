@@ -14,7 +14,8 @@
 
 namespace flcn
 {
-    /// @addtogroup Falcon_Core_Conversions @{
+    /// @addtogroup Falcon_Core_Conversions
+    /// @{
 
     /**
      * @brief Convert angle in degrees to radians.

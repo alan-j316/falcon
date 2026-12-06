@@ -17,7 +17,8 @@
 
 namespace flcn
 {
-    /// @addtogroup Falcon_Core_Scalar @{
+    /// @addtogroup Falcon_Core_Scalar
+    /// @{
 
     // SQRT, RSQRT, EXP, EXP2, LOG, LOG2, LOG10, SIN, COS, TAN, ASIN, ACOS, ATAN, ATAN2
     // CEIL, FLOOR, TRUNCATE, SIGNBIT, CLAMP

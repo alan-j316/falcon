@@ -16,7 +16,8 @@
 
 
 
-/// @addtogroup Falcon_Core_Preprocessors @{
+/// @addtogroup Falcon_Core_Preprocessors
+/// @{
 
 /**
  * @brief Triggers a compiler-specific breakpoint.

@@ -18,11 +18,13 @@
 #include <numbers>
 
 
-/// @addtogroup Falcon_Core_Types @{
+/// @addtogroup Falcon_Core_Types
+/// @{
 
 namespace flcn::constants
 {
-    /// @name Constants @{
+    /// @name Constants
+    /// @{
 
     /** @brief Positive infinity for single-precision floats. */
     inline constexpr float INFINITY_F = std::numeric_limits<float>::infinity();

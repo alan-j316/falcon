@@ -17,16 +17,8 @@
 
 namespace flcn
 {
-    /**
-     * @addtogroup Falcon_Concepts
-     * @{
-     */
-
-    /**************************************
-     *                                    *
-     *         ARITHMETIC CONCEPTS        *
-     *                                    *
-     **************************************/
+    /// @addtogroup Falcon_Core_Types
+    /// @{
 
     /** @brief Validates that a type is a standard numeric primitive (integral or floating-point). */
     template <typename T>
@@ -41,7 +33,6 @@ namespace flcn
     /**
      * @brief Validates that a type is a signed numeric primitive (integral or floating-point)
      *        suitable for linear algebra.
-     *
      * @note Excludes `bool` type to ensure logical inversions remain separate from algebraic inversions.
      */
     template <typename T>
@@ -70,22 +61,10 @@ namespace flcn
     concept WeakArithmetic = std::is_arithmetic_v<std::decay_t<T>>;
 
 
-    /**************************************
-     *                                    *
-     *            TYPE TRAITS             *
-     *                                    *
-     **************************************/
-
     /** @brief Centralized value promotion logic for all math types. */
     template <Arithmetic T, Arithmetic U>
     using PromotedValue_t = std::common_type_t<T, U>;
 
-
-    /**************************************
-     *                                    *
-     *          GAME MATH CONCEPTS        *
-     *                                    *
-     **************************************/
 
     /**
      * @brief Defines the requirements for a linear algebraic vector.
@@ -123,5 +102,6 @@ namespace flcn
         requires Arithmetic<T>
     using Magnitude = std::conditional_t<std::is_same_v<T, float>, float, double>;
 
-    /** @} */
+    /// @} Falcon_Core_Types
+
 } // namespace flcn
