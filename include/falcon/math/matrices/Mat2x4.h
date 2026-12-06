@@ -531,19 +531,20 @@ namespace flcn
 
         /**
          * @brief Transpose this matrix by swapping its rows and columns.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} & A_{03} \\
-         *                 A_{10} & A_{11} & A_{12} & A_{13}
-         *            \end{bmatrix} ^ \top
-         *            =
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{10} \\
-         *                 A_{01} & A_{11} \\
-         *                 A_{02} & A_{12} \\
-         *                 A_{03} & A_{13}
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} & A_{03} \\
+         *          A_{10} & A_{11} & A_{12} & A_{13}
+         *     \end{bmatrix} ^ \top
+         *     =
+         *     \begin{bmatrix}
+         *          A_{00} & A_{10} \\
+         *          A_{01} & A_{11} \\
+         *          A_{02} & A_{12} \\
+         *          A_{03} & A_{13}
+         *     \end{bmatrix}
+         * \f$
          *
          * @return A new @ref Mat4x2 with its elements flipped along the diagonal.
          */
@@ -553,19 +554,20 @@ namespace flcn
 
         /**
          * @brief Transpose @p matrix by swapping its rows and columns.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} & A_{02} & A_{03} \\
-         *                 A_{10} & A_{11} & A_{12} & A_{13}
-         *            \end{bmatrix} ^ \top
-         *            =
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{10} \\
-         *                 A_{01} & A_{11} \\
-         *                 A_{02} & A_{12} \\
-         *                 A_{03} & A_{13}
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} & A_{02} & A_{03} \\
+         *          A_{10} & A_{11} & A_{12} & A_{13}
+         *     \end{bmatrix} ^ \top
+         *     =
+         *     \begin{bmatrix}
+         *          A_{00} & A_{10} \\
+         *          A_{01} & A_{11} \\
+         *          A_{02} & A_{12} \\
+         *          A_{03} & A_{13}
+         *     \end{bmatrix}
+         * \f$
          *
          * @param[in] matrix The matrix to transpose.
          *
@@ -698,7 +700,7 @@ namespace flcn
     };
 
 
-    /// @addtogroup Falcon_Template_Alias
+    /// @addtogroup Falcon_Math_Template_Alias
     /// @{
 
     using Mat2x4b   = Mat2x4<int8_t>;   ///< Signed Byte (8-bit) matrix
@@ -714,7 +716,7 @@ namespace flcn
 
 
 
-    /// @addtogroup Falcon_Non_Member_Algebra
+    /// @addtogroup Falcon_Math_Non_Member_Algebra
     /// @{
 
     /**
@@ -736,7 +738,7 @@ namespace flcn
 
 
 
-    /// @addtogroup Falcon_Template_Deduction_Guides
+    /// @addtogroup Falcon_Math_Template_Deduction_Guides
     /// @{
 
     /** @brief Template deduction guide for Mat2x4(T, ...). */

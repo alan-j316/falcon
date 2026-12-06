@@ -17,7 +17,7 @@
 
 namespace flcn
 {
-    /// @ingroup Falcon_Core_Config
+    /// @ingroup Falcon_Math_Config
     /// Configuration for Falcon Math Library.
     struct Config
     {

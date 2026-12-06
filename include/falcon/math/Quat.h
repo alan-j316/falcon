@@ -914,7 +914,7 @@ namespace flcn
 
 
 
-    /// @addtogroup Falcon_Non_Member_Algebra
+    /// @addtogroup Falcon_Math_Non_Member_Algebra
     /// @{
 
     /**
@@ -935,7 +935,7 @@ namespace flcn
 
 
 
-    /// @addtogroup Falcon_Template_Alias
+    /// @addtogroup Falcon_Math_Template_Alias
     /// @{
 
     /** @brief Template deduction guide for Quaternion(T, T, T, T). */

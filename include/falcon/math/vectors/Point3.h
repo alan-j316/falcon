@@ -82,7 +82,7 @@ namespace flcn
 
 
 
-    /// @addtogroup Falcon_Template_Deduction_Guides
+    /// @addtogroup Falcon_Math_Template_Deduction_Guides
     /// @{
 
     /// @brief Template deduction guide for Point3(T, T, T).

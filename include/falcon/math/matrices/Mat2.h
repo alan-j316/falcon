@@ -385,20 +385,21 @@ namespace flcn
 
         /**
          * @brief Transform the @p Vec **column vector** by this matrix.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} \\
-         *                 A_{10} & A_{11}
-         *            \end{bmatrix}
-         *            \cdot
-         *            \begin{bmatrix}
-         *                  x \\ y
-         *            \end{bmatrix}
-         *            =
-         *            \begin{bmatrix}
-         *                  x' \\ y'
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} \\
+         *          A_{10} & A_{11}
+         *     \end{bmatrix}
+         *     \cdot
+         *     \begin{bmatrix}
+         *           x \\ y
+         *     \end{bmatrix}
+         *     =
+         *     \begin{bmatrix}
+         *           x' \\ y'
+         *     \end{bmatrix}
+         * \f$
          *
          * @note Promotes the result to the wider type using @ref PromotedVec2<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
@@ -416,22 +417,23 @@ namespace flcn
 
         /**
          * @brief Compose this matrix with @p rhs matrix to form a new matrix.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} \\
-         *                 A_{10} & A_{11}
-         *            \end{bmatrix}
-         *            \cdot
-         *            \begin{bmatrix}
-         *                  B_{00} & B_{01} \\
-         *                  B_{10} & B_{11}
-         *            \end{bmatrix}
-         *            =
-         *            \begin{bmatrix}
-         *                  C_{00} & C_{01} \\
-         *                  C_{10} & C_{11}
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} \\
+         *          A_{10} & A_{11}
+         *     \end{bmatrix}
+         *     \cdot
+         *     \begin{bmatrix}
+         *           B_{00} & B_{01} \\
+         *           B_{10} & B_{11}
+         *     \end{bmatrix}
+         *     =
+         *     \begin{bmatrix}
+         *           C_{00} & C_{01} \\
+         *           C_{10} & C_{11}
+         *     \end{bmatrix}
+         * \f$
          *
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
          * @note Promotes the result to the wider type using @ref PromotedMat2<T, U>.
@@ -449,22 +451,23 @@ namespace flcn
 
         /**
          * @brief Compose this matrix with @p rhs matrix in-place.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} \\
-         *                 A_{10} & A_{11}
-         *            \end{bmatrix}
-         *            \cdot
-         *            \begin{bmatrix}
-         *                  B_{00} & B_{01} \\
-         *                  B_{10} & B_{11}
-         *            \end{bmatrix}
-         *            =
-         *            \begin{bmatrix}
-         *                  C_{00} & C_{01} \\
-         *                  C_{10} & C_{11}
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} \\
+         *          A_{10} & A_{11}
+         *     \end{bmatrix}
+         *     \cdot
+         *     \begin{bmatrix}
+         *           B_{00} & B_{01} \\
+         *           B_{10} & B_{11}
+         *     \end{bmatrix}
+         *     =
+         *     \begin{bmatrix}
+         *           C_{00} & C_{01} \\
+         *           C_{10} & C_{11}
+         *     \end{bmatrix}
+         * \f$
          *
          * @note Promotes the result to the wider type using @ref PromotedMat2<T, U>.
          * @note Operation is restricted to numeric types via @ref StrictArithmetic.
@@ -632,9 +635,9 @@ namespace flcn
 
         /**
          * @brief Compute the determinant (scaling factor) of this matrix.
-         *        \f$
-         *            \text{det(A)} = A_{00} \cdot A_{11} - A_{01} \cdot A_{10}
-         *        \f$
+         * \f$
+         *     \text{det(A)} = A_{00} \cdot A_{11} - A_{01} \cdot A_{10}
+         * \f$
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
          *
          * @return A non-zero scalar if the matrix is non-singular, else zero.
@@ -645,9 +648,9 @@ namespace flcn
 
         /**
          * @brief Compute the determinant (scaling factor) of @p matrix.
-         *        \f$
-         *            \text{det(A)} = A_{00} \cdot A_{11} - A_{01} \cdot A_{10}
-         *        \f$
+         * \f$
+         *     \text{det(A)} = A_{00} \cdot A_{11} - A_{01} \cdot A_{10}
+         * \f$
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
          *
          * @param[in] matrix The matrix to compute the determinant of.
@@ -660,17 +663,18 @@ namespace flcn
 
         /**
          * @brief Transpose this matrix by swapping its rows and columns.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} \\
-         *                 A_{10} & A_{11}
-         *            \end{bmatrix} ^ \top
-         *            =
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{10} \\
-         *                 A_{01} & A_{11}
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} \\
+         *          A_{10} & A_{11}
+         *     \end{bmatrix} ^ \top
+         *     =
+         *     \begin{bmatrix}
+         *          A_{00} & A_{10} \\
+         *          A_{01} & A_{11}
+         *     \end{bmatrix}
+         * \f$
          *
          * @return A new @ref Mat2 with its elements flipped along the diagonal.
          */
@@ -680,17 +684,18 @@ namespace flcn
 
         /**
          * @brief Transpose @p matrix by swapping its rows and columns.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} \\
-         *                 A_{10} & A_{11}
-         *            \end{bmatrix} ^ \top
-         *            =
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{10} \\
-         *                 A_{01} & A_{11}
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} \\
+         *          A_{10} & A_{11}
+         *     \end{bmatrix} ^ \top
+         *     =
+         *     \begin{bmatrix}
+         *          A_{00} & A_{10} \\
+         *          A_{01} & A_{11}
+         *     \end{bmatrix}
+         * \f$
          *
          * @param[in] matrix The matrix to transpose.
          *
@@ -702,18 +707,19 @@ namespace flcn
 
         /**
          * @brief Compute the inverse of this matrix.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} \\
-         *                 A_{10} & A_{11}
-         *            \end{bmatrix}^{-1}
-         *            =
-         *            \frac{1}{det(A)}
-         *            \begin{bmatrix}
-         *                 A_{11} & -A_{01} \\
-         *                 -A_{10} & A_{00}
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} \\
+         *          A_{10} & A_{11}
+         *     \end{bmatrix}^{-1}
+         *     =
+         *     \frac{1}{det(A)}
+         *     \begin{bmatrix}
+         *          A_{11} & -A_{01} \\
+         *          -A_{10} & A_{00}
+         *     \end{bmatrix}
+         * \f$
          *
          * @note Promotes the result to a floating point result using @ref Magnitude.
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
@@ -728,18 +734,19 @@ namespace flcn
 
         /**
          * @brief Compute the inverse of a matrix.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} \\
-         *                 A_{10} & A_{11}
-         *            \end{bmatrix}^{-1}
-         *            =
-         *            \frac{1}{det(A)}
-         *            \begin{bmatrix}
-         *                 A_{11} & -A_{01} \\
-         *                 -A_{10} & A_{00}
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} \\
+         *          A_{10} & A_{11}
+         *     \end{bmatrix}^{-1}
+         *     =
+         *     \frac{1}{det(A)}
+         *     \begin{bmatrix}
+         *          A_{11} & -A_{01} \\
+         *          -A_{10} & A_{00}
+         *     \end{bmatrix}
+         * \f$
          *
          * @note Promotes the result to a floating point result using @ref Magnitude.
          * @note Operation is restricted to **signed** numeric types via @ref SignedStrictArithmetic.
@@ -756,18 +763,20 @@ namespace flcn
 
         /**
          * @brief Compute the inverse of this matrix.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} \\
-         *                 A_{10} & A_{11}
-         *            \end{bmatrix}^{-1}
-         *            =
-         *            \frac{1}{A_{00}A_{11} - A_{01}A_{10}}
-         *            \begin{bmatrix}
-         *                 A_{11} & -A_{01} \\
-         *                 -A_{10} & A_{00}
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} \\
+         *          A_{10} & A_{11}
+         *     \end{bmatrix}^{-1}
+         *     =
+         *     \frac{1}{A_{00}A_{11} - A_{01}A_{10}}
+         *     \begin{bmatrix}
+         *          A_{11} & -A_{01} \\
+         *          -A_{10} & A_{00}
+         *     \end{bmatrix}
+         * \f$
+         *
          * @note If the determinant is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
          * @note Promotes the result to a floating point result using @ref Magnitude.
@@ -786,18 +795,20 @@ namespace flcn
 
         /**
          * @brief Compute the inverse @p matrix.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} \\
-         *                 A_{10} & A_{11}
-         *            \end{bmatrix}^{-1}
-         *            =
-         *            \frac{1}{A_{00}A_{11} - A_{01}A_{10}}
-         *            \begin{bmatrix}
-         *                 A_{11} & -A_{01} \\
-         *                 -A_{10} & A_{00}
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} \\
+         *          A_{10} & A_{11}
+         *     \end{bmatrix}^{-1}
+         *     =
+         *     \frac{1}{A_{00}A_{11} - A_{01}A_{10}}
+         *     \begin{bmatrix}
+         *          A_{11} & -A_{01} \\
+         *          -A_{10} & A_{00}
+         *     \end{bmatrix}
+         * \f$
+         *
          * @note If the determinant is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
          * @note Promotes the result to a floating point result using @ref Magnitude.
@@ -817,18 +828,20 @@ namespace flcn
 
         /**
          * @brief Compute the inverse of this matrix and set @p status to the matrix inversion result.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} \\
-         *                 A_{10} & A_{11}
-         *            \end{bmatrix}^{-1}
-         *            =
-         *            \frac{1}{A_{00}A_{11} - A_{01}A_{10}}
-         *            \begin{bmatrix}
-         *                 A_{11} & -A_{01} \\
-         *                 -A_{10} & A_{00}
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} \\
+         *          A_{10} & A_{11}
+         *     \end{bmatrix}^{-1}
+         *     =
+         *     \frac{1}{A_{00}A_{11} - A_{01}A_{10}}
+         *     \begin{bmatrix}
+         *          A_{11} & -A_{01} \\
+         *          -A_{10} & A_{00}
+         *     \end{bmatrix}
+         * \f$
+         *
          * @note If the determinant is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
          * @note Promotes the result to a floating point result using @ref Magnitude.
@@ -850,18 +863,19 @@ namespace flcn
 
         /**
          * @brief Compute the inverse of @p matrix and set @p status to the matrix inversion result.
-         *        \f$
-         *            \begin{bmatrix}
-         *                 A_{00} & A_{01} \\
-         *                 A_{10} & A_{11}
-         *            \end{bmatrix}^{-1}
-         *            =
-         *            \frac{1}{A_{00}A_{11} - A_{01}A_{10}}
-         *            \begin{bmatrix}
-         *                 A_{11} & -A_{01} \\
-         *                 -A_{10} & A_{00}
-         *            \end{bmatrix}
-         *        \f$
+         *
+         * \f$
+         *     \begin{bmatrix}
+         *          A_{00} & A_{01} \\
+         *          A_{10} & A_{11}
+         *     \end{bmatrix}^{-1}
+         *     =
+         *     \frac{1}{A_{00}A_{11} - A_{01}A_{10}}
+         *     \begin{bmatrix}
+         *          A_{11} & -A_{01} \\
+         *          -A_{10} & A_{00}
+         *     \end{bmatrix}
+         * \f$
          *
          * @note If the determinant is zero (or below the epsilon threshold) or this matrix contains NaN elements,
          *       returns @p fallback.
@@ -1108,9 +1122,6 @@ namespace flcn
             requires flcn::StrictArithmetic<T>
         { return Mat2{ T(0), T(0), T(0), T(0) }; }
 
-
-        // NOLINTEND
-
         /// @}
 
 
@@ -1121,7 +1132,7 @@ namespace flcn
 
 
 
-    /// @addtogroup Falcon_Template_Alias
+    /// @addtogroup Falcon_Math_Template_Alias
     /// @{
 
     using Mat2b   = Mat2<int8_t>;   ///< Signed Byte (8-bit) matrix
@@ -1137,7 +1148,7 @@ namespace flcn
 
 
 
-    /// @addtogroup Falcon_Non_Member_Algebra
+    /// @addtogroup Falcon_Math_Non_Member_Algebra
     /// @{
 
     /**
@@ -1157,20 +1168,21 @@ namespace flcn
 
     /**
      * @brief Transform the @p Vec **row vector** by @p matrix.
-     *        \f$
-     *            \begin{bmatrix}
-     *                x & y
-     *            \end{bmatrix}
-     *            \cdot
-     *            \begin{bmatrix}
-     *                A_{00} & A_{01} \\
-     *                A_{10} & A_{11}
-     *            \end{bmatrix}
-     *            =
-     *            \begin{bmatrix}
-     *                x' & y'
-     *            \end{bmatrix}
-     *        \f$
+     *
+     * \f$
+     *     \begin{bmatrix}
+     *         x & y
+     *     \end{bmatrix}
+     *     \cdot
+     *     \begin{bmatrix}
+     *         A_{00} & A_{01} \\
+     *         A_{10} & A_{11}
+     *     \end{bmatrix}
+     *     =
+     *     \begin{bmatrix}
+     *         x' & y'
+     *     \end{bmatrix}
+     * \f$
      *
      * @note Promotes the result to the wider type using @ref PromotedVec2<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
@@ -1190,20 +1202,21 @@ namespace flcn
     /**
      * @brief Transform the @p Vec **row vector** by @p matrix.
      *        Perform the linear transformation:
-     *        \f$
-     *            \begin{bmatrix}
-     *                x & y
-     *            \end{bmatrix}
-     *            \cdot
-     *            \begin{bmatrix}
-     *                A_{00} & A_{01} \\
-     *                A_{10} & A_{11}
-     *            \end{bmatrix}
-     *            =
-     *            \begin{bmatrix}
-     *                x' & y'
-     *            \end{bmatrix}
-     *        \f$
+     *
+     * \f$
+     *     \begin{bmatrix}
+     *         x & y
+     *     \end{bmatrix}
+     *     \cdot
+     *     \begin{bmatrix}
+     *         A_{00} & A_{01} \\
+     *         A_{10} & A_{11}
+     *     \end{bmatrix}
+     *     =
+     *     \begin{bmatrix}
+     *         x' & y'
+     *     \end{bmatrix}
+     * \f$
      *
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
@@ -1223,7 +1236,7 @@ namespace flcn
 
 
 
-    /// @addtogroup Falcon_Template_Deduction_Guides
+    /// @addtogroup Falcon_Math_Template_Deduction_Guides
     /// @{
 
     /** @brief Template deduction guide for Mat2(T, ...). */

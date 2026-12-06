@@ -24,32 +24,18 @@
 #include "falcon/math/vectors/Vec4.h"
 
 
-
-/// TODO: Not implemented or tested
-// TODO: Add Groups
-// TODO: Transpose
-// Mat3x2
-// Mat3x4
-// Mat4x2
-// Mat4x3
-
-
 namespace flcn
 {
 
-    /**
-     * @addtogroup Falcon_Mat2x3_Geom
-     * @{
-     */
+    /// @addtogroup Falcon_Math_Matrix_Vec_Mul
+    /// @{
 
     /**
      * @brief Multiply a 2x3 matrix with a 3D column vector.
-     *
      * @note Promotes the result to the wider type using @ref PromotedVector2<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
      * @tparam U Numeric type of the column vector.
-     *
      * @param[in] mat The matrix to multiply.
      * @param[in] vec The column vector to multiply with.
      *
@@ -62,12 +48,10 @@ namespace flcn
 
     /**
      * @brief Multiply a 2D row vector with a 2x3 matrix.
-     *
      * @note Promotes the result to the wider type using @ref PromotedVec3<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
      * @tparam U Numeric type of the second matrix.
-     *
      * @param[in] vec The row vector to multiply.
      * @param[in] mat The matrix to multiply with.
      *
@@ -77,23 +61,13 @@ namespace flcn
         requires StrictSignedness<T, U>
     [[nodiscard]] constexpr PromotedVec3<T, U> operator*(const Vec2<T>& vec, const Mat2x3<U>& mat) noexcept;
 
-    /** @} */
-
-
-
-    /**
-     * @addtogroup Falcon_Mat2x4_Geom
-     * @{
-     */
 
     /**
      * @brief Multiply a 2x4 matrix with a 4D column vector.
-     *
      * @note Promotes the result to the wider type using @ref PromotedVector2<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
      * @tparam U Numeric type of the column vector.
-     *
      * @param[in] mat The matrix to multiply.
      * @param[in] vec The column vector to multiply with.
      *
@@ -106,12 +80,10 @@ namespace flcn
 
     /**
      * @brief Multiply a 2D row vector with a 2x4 matrix.
-     *
      * @note Promotes the result to the wider type using @ref PromotedVec4<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
      * @tparam U Numeric type of the second matrix.
-     *
      * @param[in] vec The row vector to multiply.
      * @param[in] mat The matrix to multiply with.
      *
@@ -121,23 +93,13 @@ namespace flcn
         requires StrictSignedness<T, U>
     [[nodiscard]] constexpr PromotedVec4<T, U> operator*(const Vec2<T>& vec, const Mat2x4<U>& mat) noexcept;
 
-    /** @} */
-
-
-
-    /**
-     * @addtogroup Falcon_Mat3x2_Geom
-     * @{
-     */
 
     /**
      * @brief Multiply a 3x2 matrix with a 2D column vector.
-     *
      * @note Promotes the result to the wider type using @ref PromotedVector3<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
      * @tparam U Numeric type of the column vector.
-     *
      * @param[in] mat The matrix to multiply.
      * @param[in] vec The column vector to multiply with.
      *
@@ -150,12 +112,10 @@ namespace flcn
 
     /**
      * @brief Multiply a 3D row vector with a 3x2 matrix.
-     *
      * @note Promotes the result to the wider type using @ref PromotedVec2<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
      * @tparam U Numeric type of the second matrix.
-     *
      * @param[in] vec The row vector to multiply.
      * @param[in] mat The matrix to multiply with.
      *
@@ -165,23 +125,13 @@ namespace flcn
         requires StrictSignedness<T, U>
     [[nodiscard]] constexpr PromotedVec2<T, U> operator*(const Vec3<T>& vec, const Mat3x2<U>& mat) noexcept;
 
-    /** @} */
-
-
-
-    /**
-     * @addtogroup Falcon_Mat3x4_Geom
-     * @{
-     */
 
     /**
      * @brief Multiply a 3x4 matrix with a 4D column vector.
-     *
      * @note Promotes the result to the wider type using @ref PromotedVector3<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
      * @tparam U Numeric type of the column vector.
-     *
      * @param[in] mat The matrix to multiply.
      * @param[in] vec The column vector to multiply with.
      *
@@ -194,12 +144,10 @@ namespace flcn
 
     /**
      * @brief Multiply a 3D row vector with a 3x4 matrix.
-     *
      * @note Promotes the result to the wider type using @ref PromotedVec4<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
      * @tparam U Numeric type of the second matrix.
-     *
      * @param[in] vec The row vector to multiply.
      * @param[in] mat The matrix to multiply with.
      *
@@ -210,23 +158,12 @@ namespace flcn
     [[nodiscard]] constexpr PromotedVec4<T, U> operator*(const Vec3<T>& vec, const Mat3x4<U>& mat) noexcept;
 
 
-    /** @} */
-
-
-
-    /**
-     * @addtogroup Falcon_Mat4x2_Geom
-     * @{
-     */
-
     /**
      * @brief Multiply a 4x2 matrix with a 2D column vector.
-     *
      * @note Promotes the result to the wider type using @ref PromotedVector4<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
      * @tparam U Numeric type of the column vector.
-     *
      * @param[in] mat The matrix to multiply.
      * @param[in] vec The column vector to multiply with.
      *
@@ -239,12 +176,10 @@ namespace flcn
 
     /**
      * @brief Multiply a 4D row vector with a 4x2 matrix.
-     *
      * @note Promotes the result to the wider type using @ref PromotedVec2<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
      * @tparam U Numeric type of the second matrix.
-     *
      * @param[in] vec The row vector to multiply.
      * @param[in] mat The matrix to multiply with.
      *
@@ -254,23 +189,13 @@ namespace flcn
         requires StrictSignedness<T, U>
     [[nodiscard]] constexpr PromotedVec2<T, U> operator*(const Vec4<T>& vec, const Mat4x2<U>& mat) noexcept;
 
-    /** @} */
-
-
-
-    /**
-     * @addtogroup Falcon_Mat4x3_Geom
-     * @{
-     */
 
     /**
      * @brief Multiply a 4x3 matrix with a 3D column vector.
-     *
      * @note Promotes the result to the wider type using @ref PromotedVector4<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
      * @tparam U Numeric type of the column vector.
-     *
      * @param[in] mat The matrix to multiply.
      * @param[in] vec The column vector to multiply with.
      *
@@ -283,12 +208,10 @@ namespace flcn
 
     /**
      * @brief Multiply a 4D row vector with a 4x3 matrix.
-     *
      * @note Promotes the result to the wider type using @ref PromotedVector3<T, U>.
      * @note Operation is restricted to numeric types via @ref StrictArithmetic.
      *
      * @tparam U Numeric type of the column vector.
-     *
      * @param[in] vec The row vector to multiply.
      * @param[in] mat The matrix to multiply with.
      *
@@ -296,9 +219,9 @@ namespace flcn
      */
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    [[nodiscard]] constexpr PromotedVec3<T, U> operator*( const Vec4<U>& vec, const Mat4x3<T>& mat) noexcept;
+    [[nodiscard]] constexpr PromotedVec3<T, U> operator*(const Vec4<U>& vec, const Mat4x3<T>& mat) noexcept;
 
-    /** @} */
+    /// @}
 
 } // namespace flcn
 

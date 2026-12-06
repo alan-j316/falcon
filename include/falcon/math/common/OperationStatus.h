@@ -17,11 +17,8 @@
 
 namespace flcn
 {
-
-    /**
-     * @addtogroup Falcon_Math_Common
-     * @{
-     */
+    /// @addtogroup Falcon_Math_Message
+    /// @{
 
     /** @brief Operation status flags used for flagging exceptions and unexpected behavior. */
     enum class OperationStatus : uint8_t
@@ -53,6 +50,6 @@ namespace flcn
         }
     }
 
-    /** @} */
+    /// @} Falcon_Math_Message
 
 } // namespace flcn

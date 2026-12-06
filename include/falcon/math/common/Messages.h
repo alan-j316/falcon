@@ -13,13 +13,11 @@
 #include <string_view>
 
 
-/**
- * @addtogroup Falcon_Messages
- * @{
- */
-
 namespace flcn::messages
 {
+    /// @addtogroup Falcon_Math_Message
+    /// @{
+
     namespace assertion
     {
         /** @brief Assertion message thrown when a matrix division by zero occurs. */
@@ -50,6 +48,6 @@ namespace flcn::messages
 
     } // namespace opstatus
 
-} // namespace flcn::messages
+    /// @} Falcon_Math_Message
 
-/** @} */
+} // namespace flcn::messages

@@ -709,7 +709,7 @@ namespace flcn
 
 
 
-    /// @addtogroup Falcon_Template_Alias
+    /// @addtogroup Falcon_Math_Template_Alias
     /// @{
 
     using Mat3x4b   = Mat3x4<int8_t>;   ///< Signed Byte (8-bit) matrix
@@ -725,7 +725,7 @@ namespace flcn
 
 
 
-    /// @addtogroup Falcon_Non_Member_Algebra
+    /// @addtogroup Falcon_Math_Non_Member_Algebra
     /// @{
 
     /**
@@ -749,7 +749,7 @@ namespace flcn
 
 
 
-    /// @addtogroup Falcon_Template_Deduction_Guides
+    /// @addtogroup Falcon_Math_Template_Deduction_Guides
     /// @{
 
     /** @brief Template deduction guide for Mat3x4(T, ...). */

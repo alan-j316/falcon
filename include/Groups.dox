@@ -22,12 +22,17 @@
  * @defgroup Falcon_Math Linear Algebra & Geometry
  * @brief High-level vectors, points, matrices, quaternions, and geometric utilities.
  * @{
- *   @defgroup Falcon_Math_Vectors                Vectors & Points
- *   @defgroup Falcon_Math_Matrices               Matrices & Transforms
- *   @defgroup Falcon_Math_Quaternions            Quaternions
- *   @defgroup Falcon_Math_Functions              Free-Function Math Utilities
- *   @defgroup Falcon_Template_Deduction_Guides   Template Deduction Guides
- *   @defgroup Falcon_Template_Alias              Explicit Template Instantiations(Aliases)
- *   @defgroup Falcon_Non_Member_Algebra          Non-Member Algebraic Functions
+ *   @defgroup Falcon_Math_Vectors                   Vectors & Points
+ *   @defgroup Falcon_Math_Matrices                  Matrices & Transforms
+ *   @defgroup Falcon_Math_Matrix_Comp               Cross Matrix Multiplications
+ *   @defgroup Falcon_Math_Matrix_Vec_Mul            Non-Square Matrix-Vector Multiplications
+ *   @defgroup Falcon_Math_Quaternions               Quaternions
+ *   @defgroup Falcon_Math_Functions                 Free-Function Math Utilities
+ *   @defgroup Falcon_Math_Template_Deduction_Guides Template Deduction Guides
+ *   @defgroup Falcon_Math_Template_Alias            Explicit Template Instantiations(Aliases)
+ *   @defgroup Falcon_Math_Non_Member_Algebra        Non-Member Algebraic Functions
+ *   @defgroup Falcon_Math_Config                    Math Library Specific Configuration
+ *   @defgroup Falcon_Math_Message                   Math Library Messages & Operations Statuses
+ *   @defgroup Falcon_Math_Types                     Math Types
  * @}
  */

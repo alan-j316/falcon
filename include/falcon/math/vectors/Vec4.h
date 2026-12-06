@@ -1701,7 +1701,7 @@ namespace flcn
 
 
 
-    /// @addtogroup Falcon_Non_Member_Algebra
+    /// @addtogroup Falcon_Math_Non_Member_Algebra
     /// @{
 
     /**
@@ -1724,7 +1724,7 @@ namespace flcn
 
 
 
-    /// @addtogroup Falcon_Template_Alias
+    /// @addtogroup Falcon_Math_Template_Alias
     /// @{
 
     using Vec4b   = Vec4<int8_t>;   ///< Signed Byte (8-bit) 4D vector
@@ -1740,7 +1740,7 @@ namespace flcn
 
 
 
-    /// @addtogroup Falcon_Template_Deduction_Guides
+    /// @addtogroup Falcon_Math_Template_Deduction_Guides
     /// @{
 
     /** @brief Template deduction guide for Vec4(T, T, T, T). */

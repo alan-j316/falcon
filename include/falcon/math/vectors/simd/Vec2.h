@@ -1600,7 +1600,7 @@ namespace flcn::simd
     /// |                            NON-MEMBER FUNCTIONS                                       |
     /// +---------------------------------------------------------------------------------------+
 
-    /// @addtogroup Falcon_Non_Member_Algebra
+    /// @addtogroup Falcon_Math_Non_Member_Algebra
     /// @{
 
     /**
@@ -1625,7 +1625,7 @@ namespace flcn::simd
 
 
 
-    /// @addtogroup Falcon_Template_Alias
+    /// @addtogroup Falcon_Math_Template_Alias
     /// @{
 
     using Vec2b   = Vec2<int8_t>;   ///< Signed Byte (8-bit) 2D (Simd) vector
@@ -1641,7 +1641,7 @@ namespace flcn::simd
 
 
 
-    /// @addtogroup Falcon_Template_Deduction_Guides
+    /// @addtogroup Falcon_Math_Template_Deduction_Guides
     /// @{
 
     /** @brief Template deduction guide for Vec2(T, T) */

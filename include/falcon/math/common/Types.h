@@ -14,22 +14,8 @@
 #include <falcon/core/traits/MathTraits.h>
 
 
-
-/**
- * @addtogroup Falcon_Types
- * @{
- */
-
-
-/**************************************
- *                                    *
- *       PROMOTED TYPE ALIAS          *
- *                                    *
- **************************************/
-
 namespace flcn
 {
-
     /// Forward declarations
     namespace simd
     {
@@ -96,6 +82,8 @@ namespace flcn
     struct Quat;
 
 
+    /// @addtogroup Falcon_Math_Types
+    /// @{
 
     /** @brief Alias for @ref Point2 with promoted value type. */
     template <Arithmetic T, Arithmetic U>
@@ -254,6 +242,7 @@ namespace flcn
         requires StrictArithmetic<PromotedValue_t<T, U>>
     using PromotedTransform4 = Transform4<PromotedValue_t<T, U>>;
 
+    /// @} Falcon_Math_Types
 
 } // namespace flcn
 
