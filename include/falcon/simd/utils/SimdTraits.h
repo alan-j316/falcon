@@ -77,6 +77,8 @@ namespace flcn
                 return "Advanced Vector Extensions 10 (AVX10)";
             case SimdBackend::ARCH_NEON:
                 return "Arm Neon";
+            case SimdBackend::ARCH_UNKNOWN:
+                return "Unknown/Scalar";
             default:
                 return "Unsupported SIMD Instruction set";
         }
