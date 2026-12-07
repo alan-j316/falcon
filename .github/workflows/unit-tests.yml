@@ -84,7 +84,8 @@ jobs:
           -D FALCON_CORE_TESTS=ON
           -D FALCON_COMBINED_TEST_RUN=ON
           -D FALCON_BENCHMARK=ON
-          -D FALCON_DOCS=ON
+          -D FALCON_DOCS=OFF
+          -D FALCON_ENABLE_ASAN=OFF
           -DSDL_UNIX_CONSOLE_BUILD=ON
           -S ${{ github.workspace }}
 

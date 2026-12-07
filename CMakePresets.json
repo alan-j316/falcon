@@ -13,7 +13,8 @@
         "FALCON_DOCS": "ON",
         "FALCON_STRICT_MODE": "ON",
         "FALCON_SIMD_TESTS": "ON",
-        "FALCON_CORE_TESTS": "ON"
+        "FALCON_CORE_TESTS": "ON",
+        "FALCON_ENABLE_ASAN": "OFF"
       }
     },
     {
