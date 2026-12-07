@@ -5,7 +5,7 @@ if (FALCON_ENABLE_ASAN)
     # Enables Address Sanitizer for all the projects globally.
     message(STATUS "[Falcon]: Turning on Address Sanitizer")
     if (MSVC AND NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-        add_compile_options(/fsanitize=address /Zi)
+        add_compile_options(/fsanitize=address /Z7)
         add_link_options(/INCREMENTAL:NO)
     elseif (MINGW AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
         message(WARNING "[Falcon]: Address Sanitizer not supported!")
@@ -20,6 +20,7 @@ if (FALCON_ENABLE_ASAN)
     endif ()
 endif ()
 
+# Resolve clang's asan dll(Windows only).
 if (WIN32 AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     execute_process(
             COMMAND ${CMAKE_CXX_COMPILER} --print-file-name=clang_rt.asan_dynamic-x86_64.dll

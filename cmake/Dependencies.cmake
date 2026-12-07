@@ -7,6 +7,7 @@ set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "Disable benchmark testing" FORCE)
 set(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL "Disable benchmark install" FORCE)
+set(BENCHMARK_ENABLE_WERROR OFF CACHE BOOL "Disable benchmark -werror" FORCE)
 
 set(VENDORS_DIR "Vendors")
 

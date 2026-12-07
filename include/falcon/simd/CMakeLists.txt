@@ -1,3 +1,4 @@
+option(FALCON_FORCE_HADD_INTRIN "Swaps out custom intrinsics for Horizontal Add with _mm<>_hadd_<>(Slower)" OFF)
 set(FALCON_SIMD_TARGET_NAME FalconSIMD${FLCN_INTERNAL_TARGET_SUFFIX})
 add_library(${FALCON_SIMD_TARGET_NAME} INTERFACE
         core/SimdCore.h
@@ -30,6 +31,7 @@ add_library(${FALCON_SIMD_TARGET_NAME} INTERFACE
 
         FalconSimd.h
 )
+add_library(${PROJECT_NAME}::Simd ALIAS ${FALCON_SIMD_TARGET_NAME})
 
 target_compile_features(${FALCON_SIMD_TARGET_NAME} INTERFACE cxx_std_20)
 target_link_libraries(${FALCON_SIMD_TARGET_NAME} INTERFACE
@@ -37,5 +39,9 @@ target_link_libraries(${FALCON_SIMD_TARGET_NAME} INTERFACE
         ${PROJECT_NAME}-StrictWarnings
         ${PROJECT_NAME}-ProjectSanitizers
 )
+if (FALCON_FORCE_HADD_INTRIN)
+    message(STATUS "[Falcon]: Native HAdd intrinsics enabled")
+    target_compile_definitions(${FALCON_SIMD_TARGET_NAME} INTERFACE FALCON_FORCE_HADD_INTRIN)
+endif ()
 
 target_include_directories(${FALCON_SIMD_TARGET_NAME} INTERFACE ${FALCON_LIBRARY_ROOT_DIR})

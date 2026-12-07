@@ -32,6 +32,11 @@ add_executable(FalconSIMDCoreTests
 target_compile_options(FalconSIMDCoreTests PRIVATE $<$<CXX_COMPILER_ID:MSVC>:/bigobj>)
 target_include_directories(FalconSIMDCoreTests PRIVATE "${FALCON_SIMD_TEST_ROOT_DIR}/include")
 
+if (FALCON_FORCE_HADD_INTRIN)
+    message(STATUS "[Falcon]: Native HAdd intrinsics enabled")
+    target_compile_definitions(FalconSIMDCoreTests PRIVATE FALCON_FORCE_HADD_INTRIN)
+endif ()
+
 # Enable Large objects for MinGW
 if (MINGW OR (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND WIN32))
     target_compile_options(FalconSIMDCoreTests PRIVATE "-Wa,-mbig-obj,-Og")
