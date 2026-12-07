@@ -20,14 +20,14 @@
 #include "falcon/core/Preprocessors.h"
 #include "falcon/core/traits/TypeHelpers.h"
 #include "falcon/simd/core/RegisterTraits.h"
-#include "falcon/simd/utils/SIMDUtils.h"
 #include "falcon/simd/utils/SimdTraits.h"
-#include <falcon/core/traits/MathTraits.h>
+#include "falcon/simd/utils/SimdUtils.h"
 
 #include <array>
 #include <bit>
 #include <bitset>
 #include <emmintrin.h>
+#include <falcon/core/traits/MathTraits.h>
 #include <format>
 #include <immintrin.h>
 #include <span>

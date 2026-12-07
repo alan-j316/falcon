@@ -1,6 +1,6 @@
 #pragma once
 /**
- * @file SIMDUtils.h
+ * @file SimdUtils.h
  * @author Alan Abraham P Kochumon
  * @date Created on: March 07, 2026
  *
@@ -58,30 +58,6 @@ namespace flcn::simd
                               .packedRegisterWidth = optimalRegisterWidth,
                               .registerCount       = numRegisters };
     }
-
-
-    // TODO: Add tests
-    template <typename T>
-    constexpr T getAllOnes()
-    {
-        if constexpr (std::is_integral_v<T>)
-        {
-            return static_cast<T>(-1);
-        }
-        else if constexpr (sizeof(T) == 4)
-        {
-            return std::bit_cast<T>(0xFFFFFFFF);
-        }
-        else if constexpr (sizeof(T) == 8)
-        {
-            return std::bit_cast<T>(0xFFFFFFFFFFFFFFFF);
-        }
-        else
-        {
-            return 1; // Shouldn't hit this path.
-        }
-    }
-
 
 
     /**

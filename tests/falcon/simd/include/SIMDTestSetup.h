@@ -15,6 +15,7 @@
 #include <bit>
 #include <cmath>
 #include <cstdint>
+#include <falcon/core/Bitwise.h>
 #include <falcon/simd/FalconSimd.h>
 #include <gtest/gtest.h>
 #include <limits>
@@ -91,55 +92,13 @@ constexpr void expectAnyEq(const T& expected, const T& actual)
 #define EXPECT_ANY_EQ(expected, actual) expectAnyEq(expected, actual);
 
 
-/// TODO: Add the below helpers to main library.
-/// Helper that returns all 1s bitwise(1111..1111) for the given type.
-template <typename T>
-constexpr T getAllOnes()
-{
-    if constexpr (std::is_integral_v<T>)
-    {
-        return static_cast<T>(-1);
-    }
-    else if constexpr (sizeof(T) == 4)
-    {
-        return std::bit_cast<T>(0xFFFFFFFF);
-    }
-    else if constexpr (sizeof(T) == 8)
-    {
-        return std::bit_cast<T>(0xFFFFFFFFFFFFFFFF);
-    }
-    else
-    {
-        return 1; // Shouldn't hit this path.
-    }
-}
-
-
-/// @brief Test whether a and b are equal bitwise.
-template <typename T>
-constexpr bool isEqualBitwise(T a, T b)
-{
-    if constexpr (std::is_same_v<T, double>)
-    {
-        return std::bit_cast<uint64_t>(a) == std::bit_cast<uint64_t>(b);
-    }
-    else if constexpr (std::is_same_v<T, float>)
-    {
-        return std::bit_cast<uint32_t>(a) == std::bit_cast<uint32_t>(b);
-    }
-    else
-    {
-        return a == b;
-    }
-}
-
 
 namespace simd::testing
 {
     /// A numeric primitive with all 1s(0b1111...111)
     /// @tparam T The numeric type of the primitive.
     template <typename T>
-    constexpr T ONE = getAllOnes<T>();
+    constexpr T ONE = flcn::getAllOnes<T>();
 
     /// Alias for signed and unsigned types to facilitate easier testing.
     using U8   = uint8_t;

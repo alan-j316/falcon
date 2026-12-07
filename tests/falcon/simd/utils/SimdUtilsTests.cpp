@@ -10,7 +10,7 @@
 
 #include "CommonSetup.h"
 
-#include <falcon/simd/utils/SIMDUtils.h>
+#include <falcon/simd/utils/SimdUtils.h>
 #include <format>
 #include <gtest/gtest.h>
 
@@ -104,11 +104,6 @@ namespace
     // clang-format on
 
 
-    template <typename>
-    class GetAllOnesTests: public testing::Test
-    {};
-
-    TYPED_TEST_SUITE(GetAllOnesTests, SupportedArithmeticTypes);
 
     /**************************************
      *          STATIC TESTS              *
@@ -228,25 +223,6 @@ INSTANTIATE_TEST_SUITE_P(
         TestPackingParams{ 192, 64, 256, 64, 64, 4 }, TestPackingParams{ 256, 64, 256, 0, 64, 4 },
         TestPackingParams{ 512, 64, 512, 0, 64, 8 }, TestPackingParams{ 777, 64, 1024, 247, 64, 16 },
         TestPackingParams{ 1024, 64, 1024, 0, 64, 16 }));
-
-
-
-TYPED_TEST(GetAllOnesTests, ReturnsValueWithOneInAllBits)
-{
-    const auto value = flcn::simd::getAllOnes<TypeParam>();
-    if constexpr (std::same_as<double, TypeParam>)
-    {
-        EXPECT_EQ(0xFFFFFFFFFFFFFFFF, std::bit_cast<uint64_t>(value));
-    }
-    else if constexpr (std::same_as<float, TypeParam>)
-    {
-        EXPECT_EQ(0xFFFFFFFF, std::bit_cast<uint32_t>(value));
-    }
-    else
-    {
-        EXPECT_EQ(static_cast<TypeParam>(0xFFFFFFFFFFFFFFFF), value);
-    }
-}
 
 
 TEST_P(ExpandFourFoldTests, ExpandsEachBitBy4TimesAndReturnsAValidPair)

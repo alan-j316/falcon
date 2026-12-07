@@ -10,7 +10,7 @@
  */
 
 
-#include "falcon/simd/utils/SIMDUtils.h"
+#include "falcon/simd/utils/SimdUtils.h"
 
 namespace flcn::details
 {

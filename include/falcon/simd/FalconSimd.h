@@ -12,5 +12,5 @@
 /// Library Includes
 #include "falcon/simd/core/RegisterTraits.h"
 #include "falcon/simd/core/SimdCore.h"
-#include "falcon/simd/utils/SIMDUtils.h"
 #include "falcon/simd/utils/SimdTraits.h"
+#include "falcon/simd/utils/SimdUtils.h"

@@ -12,9 +12,10 @@
 
 #include "CustomX86Intrin.inl"
 #include "falcon/simd/core/x86/Simd256SSE.h"
-#include "falcon/simd/utils/SIMDUtils.h"
+#include "falcon/simd/utils/SimdUtils.h"
 #include "internal/MaskHelpers.h"
 
+#include <falcon/core/Bitwise.h>
 #include <immintrin.h>
 
 namespace flcn::details
@@ -446,7 +447,7 @@ namespace flcn::details
 
     template <typename DataType, size_t Lane>
     FALCON_INLINE constexpr void Simd256<SimdBackend::ARCH_AVX, DataType, Lane>::setOne() noexcept
-    { broadcast(DataType(simd::getAllOnes<DataType>())); }
+    { broadcast(DataType(getAllOnes<DataType>())); }
 
 
     template <typename DataType, size_t Lane>
@@ -2888,7 +2889,7 @@ namespace flcn::details
                 auto hiLane = _mm256_extractf128_pd(_reg, 1);
 
                 return flcn::min(Simd128<SimdBackend::ARCH_SSE2, DataType, halfLane>(loLane).horizontalMin(),
-                                Simd128<SimdBackend::ARCH_SSE2, DataType, halfLane>(hiLane).horizontalMin());
+                                 Simd128<SimdBackend::ARCH_SSE2, DataType, halfLane>(hiLane).horizontalMin());
             }
             else if constexpr (types::IsFP32<DataType>)
             {
@@ -2896,7 +2897,7 @@ namespace flcn::details
                 auto hiLane = _mm256_extractf128_ps(_reg, 1);
 
                 return flcn::min(Simd128<SimdBackend::ARCH_SSE2, DataType, halfLane>(loLane).horizontalMin(),
-                                Simd128<SimdBackend::ARCH_SSE2, DataType, halfLane>(hiLane).horizontalMin());
+                                 Simd128<SimdBackend::ARCH_SSE2, DataType, halfLane>(hiLane).horizontalMin());
             }
             else if constexpr (std::is_integral_v<DataType>)
             {
@@ -2904,7 +2905,7 @@ namespace flcn::details
                 auto hiLane = _mm256_extracti128_si256(_reg, 1);
 
                 return flcn::min(Simd128<SimdBackend::ARCH_SSE2, DataType, halfLane>(loLane).horizontalMin(),
-                                Simd128<SimdBackend::ARCH_SSE2, DataType, halfLane>(hiLane).horizontalMin());
+                                 Simd128<SimdBackend::ARCH_SSE2, DataType, halfLane>(hiLane).horizontalMin());
             }
             else
             {
@@ -2932,7 +2933,7 @@ namespace flcn::details
                 auto hiLane = _mm256_extractf128_pd(_reg, 1);
 
                 return flcn::max(Simd128<SimdBackend::ARCH_SSE2, DataType, halfLane>(loLane).horizontalMax(),
-                                Simd128<SimdBackend::ARCH_SSE2, DataType, halfLane>(hiLane).horizontalMax());
+                                 Simd128<SimdBackend::ARCH_SSE2, DataType, halfLane>(hiLane).horizontalMax());
             }
             else if constexpr (types::IsFP32<DataType>)
             {
@@ -2940,7 +2941,7 @@ namespace flcn::details
                 auto hiLane = _mm256_extractf128_ps(_reg, 1);
 
                 return flcn::max(Simd128<SimdBackend::ARCH_SSE2, DataType, halfLane>(loLane).horizontalMax(),
-                                Simd128<SimdBackend::ARCH_SSE2, DataType, halfLane>(hiLane).horizontalMax());
+                                 Simd128<SimdBackend::ARCH_SSE2, DataType, halfLane>(hiLane).horizontalMax());
             }
             else if constexpr (std::is_integral_v<DataType>)
             {
@@ -2948,7 +2949,7 @@ namespace flcn::details
                 auto hiLane = _mm256_extracti128_si256(_reg, 1);
 
                 return flcn::max(Simd128<SimdBackend::ARCH_SSE2, DataType, halfLane>(loLane).horizontalMax(),
-                                Simd128<SimdBackend::ARCH_SSE2, DataType, halfLane>(hiLane).horizontalMax());
+                                 Simd128<SimdBackend::ARCH_SSE2, DataType, halfLane>(hiLane).horizontalMax());
             }
             else
             {

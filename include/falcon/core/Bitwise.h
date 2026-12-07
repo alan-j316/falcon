@@ -41,6 +41,31 @@ namespace flcn
             return a == b;
         }
     }
+
+    /// Get a number with all bits set to 1.
+    /// @tparam T Numeric type.
+    template <typename T>
+    constexpr T getAllOnes()
+    {
+        if constexpr (std::is_integral_v<T>)
+        {
+            return static_cast<T>(-1);
+        }
+        else if constexpr (sizeof(T) == 4)
+        {
+            return std::bit_cast<T>(0xFFFFFFFF);
+        }
+        else if constexpr (sizeof(T) == 8)
+        {
+            return std::bit_cast<T>(0xFFFFFFFFFFFFFFFF);
+        }
+        else
+        {
+            return 1; // Shouldn't hit this path.
+        }
+    }
+
+
 } // namespace flcn
 
 /// @}

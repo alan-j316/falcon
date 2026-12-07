@@ -144,7 +144,7 @@ TYPED_TEST(Simd128GetterSetterTests, SetOne_FillsTheLanesWithOnes)
 {
     using Type            = typename TypeParam::Type;
     constexpr size_t Lane = TypeParam::VALUE;
-    constexpr auto one    = getAllOnes<Type>();
+    constexpr auto one    = flcn::getAllOnes<Type>();
 
     auto reg = flcn::Simd128<Type, Lane>();
     reg.setOne();
@@ -158,7 +158,7 @@ TYPED_TEST(Simd128GetterSetterTests, SetOne_FillsTheLanesWithOnes)
         // bitwise comparison.
         if constexpr (std::is_floating_point_v<Type>)
         {
-            EXPECT_TRUE(isEqualBitwise(one, result[i]));
+            EXPECT_TRUE(flcn::bitEq(one, result[i]));
         }
         else
         {

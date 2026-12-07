@@ -25,7 +25,7 @@ add_library(${FALCON_SIMD_TARGET_NAME} INTERFACE
         core/scalar/Simd256ScalarMath.h
         core/scalar/Simd256ScalarMath.inl
 
-        utils/SIMDUtils.h
+        utils/SimdUtils.h
         utils/SimdTraits.h
 
         FalconSimd.h

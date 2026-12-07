@@ -41,7 +41,7 @@ namespace
         void SetUp() override
         {
             const Type False   = Type(0);
-            const Type True    = getAllOnes<Type>();
+            const Type True    = flcn::getAllOnes<Type>();
             constexpr auto max = std::numeric_limits<Type>::max();
             constexpr auto min = std::numeric_limits<Type>::min();
             if constexpr (std::is_signed_v<Type>)
@@ -126,7 +126,7 @@ TYPED_TEST(Simd256ComparisonTests, GreaterThanOperator_ReturnsAValidMask)
     resReg.store(result.data());
     for (size_t i = 0; i < TypeParam::VALUE; ++i)
     {
-        EXPECT_TRUE(isEqualBitwise(this->gtMask[i], result[i]))
+        EXPECT_TRUE(flcn::bitEq(this->gtMask[i], result[i]))
             << "Equality mismatch at index " << i << "\nExpected: " << this->gtMask[i] << "\nGot: " << result[i]
             << '\n';
     }
@@ -145,7 +145,7 @@ TYPED_TEST(Simd256ComparisonTests, GreaterThanOrEqualsOperator_ReturnsAValidMask
     resReg.store(result.data());
     for (size_t i = 0; i < TypeParam::VALUE; ++i)
     {
-        EXPECT_TRUE(isEqualBitwise(this->gteMask[i], result[i]))
+        EXPECT_TRUE(flcn::bitEq(this->gteMask[i], result[i]))
             << "Equality mismatch at index " << i << "\nExpected: " << this->gteMask[i] << "\nGot: " << result[i]
             << "\nLHS: " << this->lhsData[i] << "\nRHS: " << this->rhsData[i] << '\n';
     }
@@ -164,7 +164,7 @@ TYPED_TEST(Simd256ComparisonTests, LessThanOperator_ReturnsAValidMask)
     resReg.store(result.data());
     for (size_t i = 0; i < TypeParam::VALUE; ++i)
     {
-        EXPECT_TRUE(isEqualBitwise(this->ltMask[i], result[i]))
+        EXPECT_TRUE(flcn::bitEq(this->ltMask[i], result[i]))
             << "Equality mismatch at index " << i << "\nExpected: " << this->ltMask[i] << "\nGot: " << result[i]
             << "\nLHS: " << this->lhsData[i] << "\nRHS: " << this->rhsData[i] << '\n';
     }
@@ -183,7 +183,7 @@ TYPED_TEST(Simd256ComparisonTests, LessThanOrEqualsOperator_ReturnsAValidMask)
     resReg.store(result.data());
     for (size_t i = 0; i < TypeParam::VALUE; ++i)
     {
-        EXPECT_TRUE(isEqualBitwise(this->lteMask[i], result[i]))
+        EXPECT_TRUE(flcn::bitEq(this->lteMask[i], result[i]))
             << "Equality mismatch at index " << i << "\nExpected: " << this->lteMask[i] << "\nGot: " << result[i]
             << "\nLHS: " << this->lhsData[i] << "\nRHS: " << this->rhsData[i] << '\n';
     }
@@ -202,7 +202,7 @@ TYPED_TEST(Simd256ComparisonTests, DoubleEqualsOperator_ReturnsAValidMask)
     resReg.store(result.data());
     for (size_t i = 0; i < TypeParam::VALUE; ++i)
     {
-        EXPECT_TRUE(isEqualBitwise(this->eqMask[i], result[i]))
+        EXPECT_TRUE(flcn::bitEq(this->eqMask[i], result[i]))
             << "Equality mismatch at index " << i << "\nExpected: " << this->eqMask[i] << "\nGot: " << result[i]
             << "\nLHS: " << this->lhsData[i] << "\nRHS: " << this->rhsData[i] << '\n';
     }
@@ -221,7 +221,7 @@ TYPED_TEST(Simd256ComparisonTests, NotEqualsOperator_ReturnsAValidMask)
     resReg.store(result.data());
     for (size_t i = 0; i < TypeParam::VALUE; ++i)
     {
-        EXPECT_TRUE(isEqualBitwise(this->neqMask[i], result[i]))
+        EXPECT_TRUE(flcn::bitEq(this->neqMask[i], result[i]))
             << "Equality mismatch at index " << i << "\nExpected: " << this->neqMask[i] << "\nGot: " << result[i]
             << "\nLHS: " << this->lhsData[i] << "\nRHS: " << this->rhsData[i] << '\n';
     }
@@ -236,7 +236,7 @@ TYPED_TEST(Simd256ComparisonTests, NotEqualsOperator_ReturnsAValidMask)
 static constexpr float NaN = std::numeric_limits<float>::quiet_NaN();
 // TEST NOTE: For floats ~0 when static cast results in -1, which is not the mask
 //            returned. For comparisons of floats NaN is returned but since we use
-//            isBitwiseEqual, it will compare on a bitwise basis so the result will
+//            bitEq, it will compare on a bitwise basis so the result will
 //            be accurate only if we compare truthiness against NaN and not -1 or ~0.
 
 TEST(Simd256ComparisonTests, GreaterThanOperator_ReturnFalseForNaNComparisons)
@@ -251,14 +251,14 @@ TEST(Simd256ComparisonTests, GreaterThanOperator_ReturnFalseForNaNComparisons)
     const auto resReg = a > b;
     resReg.store(result.data());
 
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[0]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[1]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[2]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[3]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[4]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[5]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[6]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[7]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[0]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[1]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[2]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[3]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[4]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[5]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[6]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[7]));
 }
 
 
@@ -274,14 +274,14 @@ TEST(Simd256ComparisonTests, GreaterThanOrEqualsOperator_ReturnFalseForNaNCompar
     const auto resReg = a >= b;
     resReg.store(result.data());
 
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[0]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[1]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[2]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[3]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[4]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[5]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[6]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[7]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[0]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[1]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[2]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[3]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[4]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[5]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[6]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[7]));
 }
 
 
@@ -298,14 +298,14 @@ TEST(Simd256ComparisonTests, LessThanOperator_ReturnFalseForNaNComparisons)
     resReg.store(result.data());
 
 
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[0]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[1]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[2]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[3]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[4]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[5]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[6]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[7]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[0]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[1]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[2]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[3]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[4]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[5]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[6]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[7]));
 }
 
 
@@ -322,14 +322,14 @@ TEST(Simd256ComparisonTests, LessThanOrEqualsOperator_ReturnFalseForNaNCompariso
     resReg.store(result.data());
 
 
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[0]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[1]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[2]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[3]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[4]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[5]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[6]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[7]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[0]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[1]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[2]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[3]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[4]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[5]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[6]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[7]));
 }
 
 
@@ -346,14 +346,14 @@ TEST(Simd256ComparisonTests, NotEqualsOperator_ReturnTrueForNaNComparisons)
     resReg.store(result.data());
 
     // ONLY For != does NaN comparisons return a true.
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[0]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[1]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[2]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[3]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[4]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[5]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[6]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[7]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[0]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[1]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[2]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[3]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[4]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[5]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[6]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[7]));
 }
 
 
@@ -369,14 +369,14 @@ TEST(Simd256ComparisonTests, DoubleEqualsOperator_ReturnFalseForNaNComparisons)
     const auto resReg = a == b;
     resReg.store(result.data());
 
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[0]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[1]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[2]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[3]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[4]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[5]));
-    EXPECT_TRUE(isEqualBitwise(getAllOnes<float>(), result[6]));
-    EXPECT_TRUE(isEqualBitwise(static_cast<float>(0), result[7]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[0]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[1]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[2]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[3]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[4]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[5]));
+    EXPECT_TRUE(flcn::bitEq(flcn::getAllOnes<float>(), result[6]));
+    EXPECT_TRUE(flcn::bitEq(static_cast<float>(0), result[7]));
 }
 
 #endif

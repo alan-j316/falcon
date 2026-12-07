@@ -22,6 +22,7 @@
 #include "falcon/core/Preprocessors.h"
 
 #include <type_traits>
+#include <cstdint>
 
 
 /// @addtogroup Falcon_Simd_Core
