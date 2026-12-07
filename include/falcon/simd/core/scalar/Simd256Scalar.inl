@@ -24,7 +24,7 @@ namespace flcn::details
 
     template <typename DataType, size_t Lane>
     template <typename... Args>
-        requires(SimdSafeConvertible<Args, DataType> && ...)
+        requires(NumericSafeConvertible<Args, DataType> && ...)
     FALCON_INLINE constexpr Simd256<SimdBackend::ARCH_UNKNOWN, DataType, Lane>::Simd256(Args... data) noexcept
     {
         // If 1 argument broadcast, else load into the array.
@@ -472,21 +472,21 @@ namespace flcn::details
 
 
     template <typename DataType, size_t Lane>
-    template <BlendMask32_t Mask>
+    template <BlendMask32 Mask>
     FALCON_INLINE constexpr Simd256<SimdBackend::ARCH_UNKNOWN, DataType, Lane> Simd256<
         SimdBackend::ARCH_UNKNOWN, DataType, Lane>::blend(Simd256 other) const noexcept
     {
-        constexpr auto maskTypeBitSize = sizeof(BlendMask32_t) * 8;
+        constexpr auto maskTypeBitSize = sizeof(BlendMask32) * 8;
         constexpr auto maskWidth       = maskTypeBitSize / MAX_LANE_COUNT;
         // Create the extraction mask for extracting the bits for a given index.
         // 11111111 >> (bitSize - maskWidth) = 11111111 >> (8 - 2) = 00000011
-        constexpr auto extractMask = constants::TrueMask<BlendMask32_t> >> (maskTypeBitSize - maskWidth);
+        constexpr auto extractMask = constants::TrueMask<BlendMask32> >> (maskTypeBitSize - maskWidth);
         Simd256 retReg{};
         // Select the element from other register for a true mask value and from this register for a false value
         // on a per-lane basis.
         for (size_t i = 0; i < Lane; ++i)
         {
-            // Assuming an 8-bit mask for simplicity with MaxLanes of 4 and sizeof(BlendMask32_t) = 8 bits
+            // Assuming an 8-bit mask for simplicity with MaxLanes of 4 and sizeof(BlendMask32) = 8 bits
             // maskWidth = 8 / 4 = 2 bits.
             // Extract Mask = 00000011
             // Mask = 11000011

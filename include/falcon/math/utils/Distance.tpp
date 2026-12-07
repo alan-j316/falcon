@@ -15,19 +15,19 @@ namespace flcn
 
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr Magnitude<PromotedValue_t<T, U>> dist(const Vec2<T>& lhs, const Vec2<U>& rhs) noexcept
+    FALCON_INLINE constexpr Magnitude<PromotedValue<T, U>> dist(const Vec2<T>& lhs, const Vec2<U>& rhs) noexcept
     { return lhs.dist(rhs); }
 
 
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr Magnitude<PromotedValue_t<T, U>> dist(const Vec3<T>& lhs, const Vec3<U>& rhs) noexcept
+    FALCON_INLINE constexpr Magnitude<PromotedValue<T, U>> dist(const Vec3<T>& lhs, const Vec3<U>& rhs) noexcept
     { return lhs.dist(rhs); }
 
 
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr Magnitude<PromotedValue_t<T, U>> dist(const Vec4<T>& lhs, const Vec4<U>& rhs) noexcept
+    FALCON_INLINE constexpr Magnitude<PromotedValue<T, U>> dist(const Vec4<T>& lhs, const Vec4<U>& rhs) noexcept
     { return lhs.dist(rhs); }
 
 
@@ -43,18 +43,18 @@ namespace flcn
 
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> distSq(const Vec2<T>& lhs, const Vec2<U>& rhs) noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> distSq(const Vec2<T>& lhs, const Vec2<U>& rhs) noexcept
     { return lhs.distSq(rhs); }
 
 
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> distSq(const Vec3<T>& lhs, const Vec3<U>& rhs) noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> distSq(const Vec3<T>& lhs, const Vec3<U>& rhs) noexcept
     { return lhs.distSq(rhs); }
 
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> distSq(const Vec4<T>& lhs, const Vec4<U>& rhs) noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> distSq(const Vec4<T>& lhs, const Vec4<U>& rhs) noexcept
     { return lhs.distSq(rhs); }
 
 
@@ -70,19 +70,19 @@ namespace flcn
 
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> manhattanDist(const Vec2<T>& lhs, const Vec2<U>& rhs) noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> manhattanDist(const Vec2<T>& lhs, const Vec2<U>& rhs) noexcept
     { return lhs.manhattanDist(rhs); }
 
 
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> manhattanDist(const Vec3<T>& lhs, const Vec3<U>& rhs) noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> manhattanDist(const Vec3<T>& lhs, const Vec3<U>& rhs) noexcept
     { return lhs.manhattanDist(rhs); }
 
 
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> manhattanDist(const Vec4<T>& lhs, const Vec4<U>& rhs) noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> manhattanDist(const Vec4<T>& lhs, const Vec4<U>& rhs) noexcept
     { return lhs.manhattanDist(rhs); }
 
 
@@ -98,19 +98,19 @@ namespace flcn
 
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> chebyshevDist(const Vec2<T>& lhs, const Vec2<U>& rhs) noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> chebyshevDist(const Vec2<T>& lhs, const Vec2<U>& rhs) noexcept
     { return lhs.chebyshevDist(rhs); }
 
 
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> chebyshevDist(const Vec3<T>& lhs, const Vec3<U>& rhs) noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> chebyshevDist(const Vec3<T>& lhs, const Vec3<U>& rhs) noexcept
     { return lhs.chebyshevDist(rhs); }
 
 
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> chebyshevDist(const Vec4<T>& lhs, const Vec4<U>& rhs) noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> chebyshevDist(const Vec4<T>& lhs, const Vec4<U>& rhs) noexcept
     { return lhs.chebyshevDist(rhs); }
 
 

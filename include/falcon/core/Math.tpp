@@ -111,11 +111,11 @@ namespace flcn
 
 
     template <Arithmetic T, Arithmetic U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> diffAbs(T lhs, U rhs) noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> diffAbs(T lhs, U rhs) noexcept
     {
         // Only one side of the expression is evaluated to a non-zero number.
         // So, if either side of + underflows, it will be canceled out by the boolean expression.
-        return PromotedValue_t<T, U>((lhs - rhs) * (lhs >= rhs) + (rhs - lhs) * (lhs < rhs));
+        return PromotedValue<T, U>((lhs - rhs) * (lhs >= rhs) + (rhs - lhs) * (lhs < rhs));
     }
 
 

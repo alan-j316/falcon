@@ -12,10 +12,6 @@
 #include <falcon/core/traits/TypeHelpers.h>
 
 
-/** @addtogroup TFalcon_Type
- *  @{
- */
-
 namespace
 {
     /**************************************
@@ -162,5 +158,3 @@ namespace
 
     } // namespace static_tests
 } // namespace
-
-/** @} */

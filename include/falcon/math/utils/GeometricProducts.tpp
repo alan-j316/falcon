@@ -13,18 +13,18 @@ namespace flcn
 {
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> dot(const Vec2<T>& lhs, const Vec2<U>& rhs) noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> dot(const Vec2<T>& lhs, const Vec2<U>& rhs) noexcept
     { return lhs.dot(rhs); }
 
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> dot(const Vec3<T>& lhs, const Vec3<U>& rhs) noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> dot(const Vec3<T>& lhs, const Vec3<U>& rhs) noexcept
     { return lhs.dot(rhs); }
 
 
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> dot(const Vec4<T>& lhs, const Vec4<U>& rhs) noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> dot(const Vec4<T>& lhs, const Vec4<U>& rhs) noexcept
     { return lhs.dot(rhs); }
 
 
@@ -39,7 +39,7 @@ namespace flcn
 
 
     template <SignedStrictArithmetic T, SignedStrictArithmetic U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> cross(const Vec2<T>& lhs, const Vec2<U>& rhs) noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> cross(const Vec2<T>& lhs, const Vec2<U>& rhs) noexcept
     { return lhs.cross(rhs); }
 
 

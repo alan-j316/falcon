@@ -16,7 +16,7 @@ namespace flcn::details
 {
     template <typename DataType, size_t Lane>
     template <typename... Args>
-        requires(SimdSafeConvertible<Args, DataType> && ...)
+        requires(NumericSafeConvertible<Args, DataType> && ...)
     FALCON_INLINE constexpr Simd256<SimdBackend::ARCH_SSE2, DataType, Lane>::Simd256(Args&&... data) noexcept
     {
         /// If only single argument is provided then it will be broadcast otherwise the data will be filled
@@ -60,7 +60,7 @@ namespace flcn::details
     template <typename DataType, size_t Lane>
     template <typename... Args>
         requires(sizeof...(Args) <= Lane) && (std::same_as<Args, DataType> && ...) &&
-        (SimdSafeConvertible<Args, DataType> && ...)
+        (NumericSafeConvertible<Args, DataType> && ...)
     FALCON_INLINE constexpr Simd256<SimdBackend::ARCH_SSE2, DataType, Lane>& Simd256<SimdBackend::ARCH_SSE2, DataType,
                                                                                      Lane>::set(Args... args)
     {
@@ -522,26 +522,26 @@ namespace flcn::details
 
 
     template <typename DataType, size_t Lane>
-    template <BlendMask32_t Mask>
+    template <BlendMask32 Mask>
     FALCON_INLINE constexpr Simd256<SimdBackend::ARCH_SSE2, DataType, Lane> Simd256<
         SimdBackend::ARCH_SSE2, DataType, Lane>::blend(const Simd256 other) const noexcept
     {
         // Lower Mask only takes into account the lower 16-bits(expanded to 32-bits).
         // Upper mask the upper 16-bits but shifted to to the lower lane(expanded to 32-bits).
-        constexpr auto lowerMask = static_cast<BlendMask32_t>(simd::expandTwoFold(Mask & 0x0000FFFF));
-        constexpr auto upperMask = static_cast<BlendMask32_t>(simd::expandTwoFold(Mask >> 16));
+        constexpr auto lowerMask = static_cast<BlendMask32>(simd::expandTwoFold(Mask & 0x0000FFFF));
+        constexpr auto upperMask = static_cast<BlendMask32>(simd::expandTwoFold(Mask >> 16));
         return Simd256(_lower.template blend<lowerMask>(other._lower), _upper.template blend<upperMask>(other._upper));
     }
 
     namespace internal
     {
         // template <size_t Size>
-        // consteval BlendMask32_t _Simd256SSE_Permute_makeIndex(size_t offset, size_t numIterations, const uint8_t
+        // consteval BlendMask32 _Simd256SSE_Permute_makeIndex(size_t offset, size_t numIterations, const uint8_t
         // (&indices)[Size]) noexcept
         // {
         //     return simd::makeBlendMask32<MAX128_BIT_LANE_COUNT,
         //                                  (ShuffleIndices[Offset + Index] >= MAX128_BIT_LANE_COUNT)...>();
-        //     BlendMask32_t mask;
+        //     BlendMask32 mask;
         //     for (size_t i =0; i < numIterations; ++i)
         //     {
         //         mask
@@ -592,9 +592,9 @@ namespace flcn::details
                                              (ShuffleIndices[Offset + Index] >= MAX128_BIT_LANE_COUNT)...>();
             };
             // [up_mask1, up_mask0, lo_mask1, lo_mask0]
-            constexpr BlendMask32_t upperMask =
+            constexpr BlendMask32 upperMask =
                 makeMask.template operator()<MAX128_BIT_LANE_COUNT>(std::make_index_sequence<MAX128_BIT_LANE_COUNT>{});
-            constexpr BlendMask32_t lowerMask =
+            constexpr BlendMask32 lowerMask =
                 makeMask.template operator()<0>(std::make_index_sequence<MAX128_BIT_LANE_COUNT>{});
 
             // low          hi

@@ -10,12 +10,11 @@
  */
 
 
-#include "TypeTraits.h"
-
 #include <algorithm>
 #include <bit>
 #include <cstddef>
 #include <falcon/core/Math.h>
+#include <falcon/core/traits/MathTraits.h>
 #include <type_traits>
 
 namespace flcn::simd
@@ -108,7 +107,7 @@ namespace flcn::simd
      * @return A 32-bit integral mask usable across Simd128/256/512 const blending.
      */
     template <size_t MaxLaneCount, bool... Mask>
-    constexpr BlendMask32_t makeBlendMask32() noexcept
+    constexpr BlendMask32 makeBlendMask32() noexcept
     {
         static_assert(std::has_single_bit(sizeof...(Mask)));
         static_assert(sizeof...(Mask) >= 2);
@@ -169,7 +168,7 @@ namespace flcn::simd
      * @param[in] mask The 32-bit mask to expand/unfold.
      * @return A custom @ref uint128_t type with the expanded values.
      */
-    constexpr u128 expandFourFold(BlendMask32_t mask)
+    constexpr U128 expandFourFold(BlendMask32 mask)
     {
         const auto expandByFour = [&]<size_t... Index>(size_t Offset, std::index_sequence<Index...>) -> size_t {
             constexpr size_t trueMask  = 0b1111ULL;
@@ -183,7 +182,7 @@ namespace flcn::simd
 #undef FLCN_EXP4_MASKED_EXTRACT
         };
 
-        return u128{ .upper = expandByFour(16, std::make_index_sequence<16>{}),
+        return U128{ .upper = expandByFour(16, std::make_index_sequence<16>{}),
                      .lower = expandByFour(0, std::make_index_sequence<16>{}) };
     }
 
@@ -194,7 +193,7 @@ namespace flcn::simd
      * @param[in] mask The 32-bit mask to expand/unfold.
      * @return A custom @ref u256 type with the expanded values.
      */
-    constexpr u256 expandEightFold(BlendMask32_t mask)
+    constexpr U256 expandEightFold(BlendMask32 mask)
     {
         const auto expandByEight = [&]<size_t... Index>(size_t Offset, std::index_sequence<Index...>) -> size_t {
             constexpr size_t trueMask  = 0xFF;
@@ -209,7 +208,7 @@ namespace flcn::simd
         };
 
         // Take each 8 bit(8 iterations index sequence) and offset each by 8 bits to get the next quad part.
-        return u256{ .quad3 = expandByEight(24, std::make_index_sequence<8>{}),
+        return U256{ .quad3 = expandByEight(24, std::make_index_sequence<8>{}),
                      .quad2 = expandByEight(16, std::make_index_sequence<8>{}),
                      .quad1 = expandByEight(8, std::make_index_sequence<8>{}),
                      .quad0 = expandByEight(0, std::make_index_sequence<8>{}) };
@@ -223,7 +222,7 @@ namespace flcn::simd
      * @param[in] mask The 32-bit mask to expand/unfold.
      * @return A 64-bit BlendMask type with the expanded values.
      */
-    constexpr BlendMask64_t expandTwoFold(BlendMask32_t mask)
+    constexpr BlendMask64 expandTwoFold(BlendMask32 mask)
     {
         const auto expandByTwo = [&]<size_t... Index>(size_t Offset, std::index_sequence<Index...>) -> size_t {
             constexpr size_t trueMask  = 0b11ULL;
@@ -256,12 +255,12 @@ namespace flcn::simd
      */
     template <size_t N>
         requires(N >= 2 && N <= 16 && std::has_single_bit(N))
-    constexpr BlendMask32_t packToNBits(const BlendMask32_t mask)
+    constexpr BlendMask32 packToNBits(const BlendMask32 mask)
     {
         // Group Size = datatype size in bits / (number of bits to compress to)
         // This would imply for compressing 32-bits(uint32_t) to 4-bits we take each group of 8,
         // and extract its LSB.
-        constexpr auto groupSize = (sizeof(BlendMask32_t) * 8) / N;
+        constexpr auto groupSize = (sizeof(BlendMask32) * 8) / N;
         // For compression, we only regard the Least Significant Bit(LSB) from each of groups
         // and then shift them into place.
         // 1111 0000 1111 1111 -> 0000 0000 0000 1011(pack to 4-bits, showing 16-bit for simplicity)
@@ -271,7 +270,7 @@ namespace flcn::simd
         };
 
 #undef FLCN_BIT_EXTRACT
-        return static_cast<BlendMask32_t>(compress(std::make_index_sequence<N>{}));
+        return static_cast<BlendMask32>(compress(std::make_index_sequence<N>{}));
     }
 
     /// @} Falcon_Simd_Utils

@@ -188,7 +188,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedMat2x4<T, U> Mat2x4<T>::operator+(const Mat2x4<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat2x4<R>(_data[0] + rhs[0], _data[1] + rhs[1], _data[2] + rhs[2], _data[3] + rhs[3]);
     }
 
@@ -213,7 +213,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedMat2x4<T, U> Mat2x4<T>::operator-(const Mat2x4<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat2x4<R>(_data[0] - rhs[0], _data[1] - rhs[1], _data[2] - rhs[2], _data[3] - rhs[3]);
     }
 
@@ -243,7 +243,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedMat2x4<T, S> Mat2x4<T>::operator*(const S scalar) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, S>;
+        using R = PromotedValue<T, S>;
         return Mat2x4<R>(scalar * _data[0], scalar * _data[1], scalar * _data[2], scalar * _data[3]);
     }
 
@@ -266,7 +266,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedMat2x4<T, S> Mat2x4<T>::operator/(S scalar) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, S>;
+        using R = PromotedValue<T, S>;
         if constexpr (std::is_floating_point_v<R>)
         {
             FALCON_ASSERT_MSG(flcn::abs(R(scalar)) > Config::EPSILON<R>, messages::assertion::MAT_DIV_BY_ZERO);
@@ -288,7 +288,7 @@ namespace flcn
         requires StrictArithmetic<T>
     {
 
-        using R = PromotedValue_t<T, S>;
+        using R = PromotedValue<T, S>;
 
         FALCON_ASSERT_MSG(flcn::abs(scalar) > Config::EPSILON<S>, messages::assertion::MAT_DIV_BY_ZERO);
 
@@ -327,7 +327,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedMat2x4<T, S> Mat2x4<T>::safeDiv(const S scalar, Mat2x4 fallback) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, S>;
+        using R = PromotedValue<T, S>;
 
         if constexpr (std::is_floating_point_v<R>)
         {
@@ -362,7 +362,7 @@ namespace flcn
                                                                 Mat2x4 fallback) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, S>;
+        using R = PromotedValue<T, S>;
 
         if constexpr (std::is_floating_point_v<R>)
         { // TODO: Check || vs | with benchmarks

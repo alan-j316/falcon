@@ -22,7 +22,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat2<T, U> operator*(const Mat2x3<T>& lhs, const Mat3x2<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat2{ // Row 1
                      R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0) + lhs(0, 2) * rhs(2, 0)),
                      R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1) + lhs(0, 2) * rhs(2, 1)),
@@ -37,7 +37,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat2x3<T, U> operator*(const Mat2x3<T>& lhs, const Mat3<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat2x3{ // Row 1
                        R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0) + lhs(0, 2) * rhs(2, 0)),
                        R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1) + lhs(0, 2) * rhs(2, 1)),
@@ -54,7 +54,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat2x4<T, U> operator*(const Mat2x3<T>& lhs, const Mat3x4<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat2x4{ // Row 1
                        R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0) + lhs(0, 2) * rhs(2, 0)),
                        R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1) + lhs(0, 2) * rhs(2, 1)),
@@ -73,7 +73,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat2x3<T, U> operator*(const Mat2<T>& lhs, const Mat2x3<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat2x3{
             // Row 1
             R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0)), R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1)),
@@ -96,7 +96,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat2<T, U> operator*(const Mat2x4<T>& lhs, const Mat4x2<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat2{ // Row 1
                      R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0) + lhs(0, 2) * rhs(2, 0) + lhs(0, 3) * rhs(3, 0)),
                      R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1) + lhs(0, 2) * rhs(2, 1) + lhs(0, 3) * rhs(3, 1)),
@@ -111,7 +111,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat2x3<T, U> operator*(const Mat2x4<T>& lhs, const Mat4x3<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat2x3{ // Row 1
                        R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0) + lhs(0, 2) * rhs(2, 0) + lhs(0, 3) * rhs(3, 0)),
                        R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1) + lhs(0, 2) * rhs(2, 1) + lhs(0, 3) * rhs(3, 1)),
@@ -128,7 +128,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat2x4<T, U> operator*(const Mat2x4<T>& lhs, const Mat4<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat2x4{ // Row 1
                        R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0) + lhs(0, 2) * rhs(2, 0) + lhs(0, 3) * rhs(3, 0)),
                        R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1) + lhs(0, 2) * rhs(2, 1) + lhs(0, 3) * rhs(3, 1)),
@@ -147,7 +147,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat2x4<T, U> operator*(const Mat2<T>& lhs, const Mat2x4<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat2x4{
             // Row 1
             R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0)), R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1)),
@@ -171,7 +171,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat3x2<T, U> operator*(const Mat3x2<T>& lhs, const Mat2<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat3x2{
             // Row 1
             R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0)), R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1)),
@@ -187,7 +187,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat3<T, U> operator*(const Mat3x2<T>& lhs, const Mat2x3<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat3{ // Row 1
                      R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0)), R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1)),
                      R(lhs(0, 0) * rhs(0, 2) + lhs(0, 1) * rhs(1, 2)),
@@ -205,7 +205,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat3x4<T, U> operator*(const Mat3x2<T>& lhs, const Mat2x4<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat3x4{
             // Row 1
             R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0)), R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1)),
@@ -224,7 +224,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat3x2<T, U> operator*(const Mat3<T>& lhs, const Mat3x2<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat3x2{ // Row 1
                        R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0) + lhs(0, 2) * rhs(2, 0)),
                        R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1) + lhs(0, 2) * rhs(2, 1)),
@@ -249,7 +249,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat3x2<T, U> operator*(const Mat3x4<T>& lhs, const Mat4x2<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat3x2{ // Row 1
                        R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0) + lhs(0, 2) * rhs(2, 0) + lhs(0, 3) * rhs(3, 0)),
                        R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1) + lhs(0, 2) * rhs(2, 1) + lhs(0, 3) * rhs(3, 1)),
@@ -267,7 +267,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat3<T, U> operator*(const Mat3x4<T>& lhs, const Mat4x3<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat3{
             // Row 1
             R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0) + lhs(0, 2) * rhs(2, 0) + lhs(0, 3) * rhs(3, 0)),
@@ -289,7 +289,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat3x4<T, U> operator*(const Mat3x4<T>& lhs, const Mat4<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat3x4{ // Row 1
                        R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0) + lhs(0, 2) * rhs(2, 0) + lhs(0, 3) * rhs(3, 0)),
                        R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1) + lhs(0, 2) * rhs(2, 1) + lhs(0, 3) * rhs(3, 1)),
@@ -313,7 +313,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat3x4<T, U> operator*(const Mat3<T>& lhs, const Mat3x4<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat3x4{ // Row 1
                        R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0) + lhs(0, 2) * rhs(2, 0)),
                        R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1) + lhs(0, 2) * rhs(2, 1)),
@@ -344,7 +344,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat4x2<T, U> operator*(const Mat4x2<T>& lhs, const Mat2<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat4x2{
             // Row 1
             R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0)), R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1)),
@@ -362,7 +362,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat4x3<T, U> operator*(const Mat4x2<T>& lhs, const Mat2x3<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat4x3{
             // Row 1
             R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0)), R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1)),
@@ -384,7 +384,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat4<T, U> operator*(const Mat4x2<T>& lhs, const Mat2x4<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat4{ // Row 1
                      R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0)), R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1)),
                      R(lhs(0, 0) * rhs(0, 2) + lhs(0, 1) * rhs(1, 2)), R(lhs(0, 0) * rhs(0, 3) + lhs(0, 1) * rhs(1, 3)),
@@ -405,7 +405,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat4x2<T, U> operator*(const Mat4<T>& lhs, const Mat4x2<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat4x2{
             // Row 1
             R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0) + lhs(0, 2) * rhs(2, 0) + lhs(0, 3) * rhs(3, 0)),
@@ -434,7 +434,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat4x2<T, U> operator*(const Mat4x3<T>& lhs, const Mat3x2<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat4x2{ // Row 1
                        R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0) + lhs(0, 2) * rhs(2, 0)),
                        R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1) + lhs(0, 2) * rhs(2, 1)),
@@ -455,7 +455,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat4x3<T, U> operator*(const Mat4x3<T>& lhs, const Mat3<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat4x3{
             // Row 1
             R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0) + lhs(0, 2) * rhs(2, 0)),
@@ -481,7 +481,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat4<T, U> operator*(const Mat4x3<T>& lhs, const Mat3x4<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat4{ // Row 1
                      R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0) + lhs(0, 2) * rhs(2, 0)),
                      R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1) + lhs(0, 2) * rhs(2, 1)),
@@ -510,7 +510,7 @@ namespace flcn
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedMat4x3<T, U> operator*(const Mat4<T>& lhs, const Mat4x3<U>& rhs) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat4x3{ // Row 1
                        R(lhs(0, 0) * rhs(0, 0) + lhs(0, 1) * rhs(1, 0) + lhs(0, 2) * rhs(2, 0) + lhs(0, 3) * rhs(3, 0)),
                        R(lhs(0, 0) * rhs(0, 1) + lhs(0, 1) * rhs(1, 1) + lhs(0, 2) * rhs(2, 1) + lhs(0, 3) * rhs(3, 1)),

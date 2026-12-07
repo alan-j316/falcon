@@ -47,23 +47,23 @@ namespace
     /// +-----------------------------------------------------------------------------------------------------------+
 
     /// @brief Test fixture for @ref flcn::expandFourFold.
-    class ExpandFourFoldTests: public testing::TestWithParam<std::pair<flcn::BlendMask32_t, flcn::u128>>
+    class ExpandFourFoldTests: public testing::TestWithParam<std::pair<flcn::BlendMask32, flcn::U128>>
     {};
 
 
     INSTANTIATE_TEST_SUITE_P(
         ExpandFourFoldTests, ExpandFourFoldTests,
         testing::Values(
-            std::make_pair(0x0000FFFF, flcn::u128{ .upper = 0x0000000000000000, .lower = 0xFFFFFFFFFFFFFFFF }),
-            std::make_pair(0xFFFFFFFF, flcn::u128{ .upper = 0xFFFFFFFFFFFFFFFF, .lower = 0xFFFFFFFFFFFFFFFF }),
-            std::make_pair(0x00000000, flcn::u128{ .upper = 0x0000000000000000, .lower = 0x0000000000000000 }),
-            std::make_pair(0xFFFF0000, flcn::u128{ .upper = 0xFFFFFFFFFFFFFFFF, .lower = 0x0000000000000000 }),
-            std::make_pair(0x0F0F0F0F, flcn::u128{ .upper = 0x0000FFFF0000FFFF, .lower = 0x0000FFFF0000FFFF }),
-            std::make_pair(0xF0F0F0F0, flcn::u128{ .upper = 0xFFFF0000FFFF0000, .lower = 0xFFFF0000FFFF0000 }),
-            std::make_pair(0x79151FEE, flcn::u128{ .upper = 0x0FFFF00F000F0F0F, .lower = 0x000FFFFFFFF0FFF0 }),
-            std::make_pair(0x2AC1FC11, flcn::u128{ .upper = 0x00F0F0F0FF00000F, .lower = 0xFFFFFF00000F000F }),
-            std::make_pair(0xB8A6A044, flcn::u128{ .upper = 0xF0FFF000F0F00FF0, .lower = 0xF0F000000F000F00 }),
-            std::make_pair(0xFE8D8D40, flcn::u128{ .upper = 0xFFFFFFF0F000FF0F, .lower = 0xF000FF0F0F000000 })),
+            std::make_pair(0x0000FFFF, flcn::U128{ .upper = 0x0000000000000000, .lower = 0xFFFFFFFFFFFFFFFF }),
+            std::make_pair(0xFFFFFFFF, flcn::U128{ .upper = 0xFFFFFFFFFFFFFFFF, .lower = 0xFFFFFFFFFFFFFFFF }),
+            std::make_pair(0x00000000, flcn::U128{ .upper = 0x0000000000000000, .lower = 0x0000000000000000 }),
+            std::make_pair(0xFFFF0000, flcn::U128{ .upper = 0xFFFFFFFFFFFFFFFF, .lower = 0x0000000000000000 }),
+            std::make_pair(0x0F0F0F0F, flcn::U128{ .upper = 0x0000FFFF0000FFFF, .lower = 0x0000FFFF0000FFFF }),
+            std::make_pair(0xF0F0F0F0, flcn::U128{ .upper = 0xFFFF0000FFFF0000, .lower = 0xFFFF0000FFFF0000 }),
+            std::make_pair(0x79151FEE, flcn::U128{ .upper = 0x0FFFF00F000F0F0F, .lower = 0x000FFFFFFFF0FFF0 }),
+            std::make_pair(0x2AC1FC11, flcn::U128{ .upper = 0x00F0F0F0FF00000F, .lower = 0xFFFFFF00000F000F }),
+            std::make_pair(0xB8A6A044, flcn::U128{ .upper = 0xF0FFF000F0F00FF0, .lower = 0xF0F000000F000F00 }),
+            std::make_pair(0xFE8D8D40, flcn::U128{ .upper = 0xFFFFFFF0F000FF0F, .lower = 0xF000FF0F0F000000 })),
         [](const testing::TestParamInfo<ExpandFourFoldTests::ParamType>& info) {
             const auto inParam = info.param.first;
             const auto upper   = info.param.second.upper;
@@ -77,22 +77,22 @@ namespace
     /// +-----------------------------------------------------------------------------------------------------------+
 
     /// @brief Test fixture for @ref flcn::expandEightFold.
-    class ExpandEightFoldTests: public testing::TestWithParam<std::pair<flcn::BlendMask32_t, flcn::u256>>
+    class ExpandEightFoldTests: public testing::TestWithParam<std::pair<flcn::BlendMask32, flcn::U256>>
     {};
 
     INSTANTIATE_TEST_SUITE_P(ExpandEightFoldTests, ExpandEightFoldTests,
                              // clang-format off
         testing::Values(
-            std::make_pair(0x0000FFFF, flcn::u256{ .quad3 = 0x0000000000000000, .quad2 = 0x0000000000000000, .quad1 = 0xFFFFFFFFFFFFFFFF, .quad0 = 0xFFFFFFFFFFFFFFFF }),
-            std::make_pair(0xFFFFFFFF, flcn::u256{ .quad3 = 0xFFFFFFFFFFFFFFFF, .quad2 = 0xFFFFFFFFFFFFFFFF, .quad1 = 0xFFFFFFFFFFFFFFFF, .quad0 = 0xFFFFFFFFFFFFFFFF }),
-            std::make_pair(0x00000000, flcn::u256{ .quad3 = 0x0000000000000000, .quad2 = 0x0000000000000000, .quad1 = 0x0000000000000000, .quad0 = 0x0000000000000000 }),
-            std::make_pair(0xFFFF0000, flcn::u256{ .quad3 = 0xFFFFFFFFFFFFFFFF, .quad2 = 0xFFFFFFFFFFFFFFFF, .quad1 = 0x0000000000000000, .quad0 = 0x0000000000000000 }),
-            std::make_pair(0x0F0F0F0F, flcn::u256{ .quad3 = 0x00000000FFFFFFFF, .quad2 = 0x00000000FFFFFFFF, .quad1 = 0x00000000FFFFFFFF, .quad0 = 0x00000000FFFFFFFF }),
-            std::make_pair(0xF0F0F0F0, flcn::u256{ .quad3 = 0xFFFFFFFF00000000, .quad2 = 0xFFFFFFFF00000000, .quad1 = 0xFFFFFFFF00000000, .quad0 = 0xFFFFFFFF00000000 }),
-            std::make_pair(0xC467E58A, flcn::u256{ .quad3 = 0xFFFF000000FF0000, .quad2 = 0x00FFFF0000FFFFFF, .quad1 = 0xFFFFFF0000FF00FF, .quad0 = 0xFF000000FF00FF00 }),
-            std::make_pair(0xF2289174, flcn::u256{ .quad3 = 0xFFFFFFFF0000FF00, .quad2 = 0x0000FF00FF000000, .quad1 = 0xFF0000FF000000FF, .quad0 = 0x00FFFFFF00FF0000 }),
-            std::make_pair(0x8AA344C7, flcn::u256{ .quad3 = 0xFF000000FF00FF00, .quad2 = 0xFF00FF000000FFFF, .quad1 = 0x00FF000000FF0000, .quad0 = 0xFFFF000000FFFFFF }),
-            std::make_pair(0xAC728129, flcn::u256{ .quad3 = 0xFF00FF00FFFF0000, .quad2 = 0x00FFFFFF0000FF00, .quad1 = 0xFF000000000000FF, .quad0 = 0x0000FF00FF0000FF })),
+            std::make_pair(0x0000FFFF, flcn::U256{ .quad3 = 0x0000000000000000, .quad2 = 0x0000000000000000, .quad1 = 0xFFFFFFFFFFFFFFFF, .quad0 = 0xFFFFFFFFFFFFFFFF }),
+            std::make_pair(0xFFFFFFFF, flcn::U256{ .quad3 = 0xFFFFFFFFFFFFFFFF, .quad2 = 0xFFFFFFFFFFFFFFFF, .quad1 = 0xFFFFFFFFFFFFFFFF, .quad0 = 0xFFFFFFFFFFFFFFFF }),
+            std::make_pair(0x00000000, flcn::U256{ .quad3 = 0x0000000000000000, .quad2 = 0x0000000000000000, .quad1 = 0x0000000000000000, .quad0 = 0x0000000000000000 }),
+            std::make_pair(0xFFFF0000, flcn::U256{ .quad3 = 0xFFFFFFFFFFFFFFFF, .quad2 = 0xFFFFFFFFFFFFFFFF, .quad1 = 0x0000000000000000, .quad0 = 0x0000000000000000 }),
+            std::make_pair(0x0F0F0F0F, flcn::U256{ .quad3 = 0x00000000FFFFFFFF, .quad2 = 0x00000000FFFFFFFF, .quad1 = 0x00000000FFFFFFFF, .quad0 = 0x00000000FFFFFFFF }),
+            std::make_pair(0xF0F0F0F0, flcn::U256{ .quad3 = 0xFFFFFFFF00000000, .quad2 = 0xFFFFFFFF00000000, .quad1 = 0xFFFFFFFF00000000, .quad0 = 0xFFFFFFFF00000000 }),
+            std::make_pair(0xC467E58A, flcn::U256{ .quad3 = 0xFFFF000000FF0000, .quad2 = 0x00FFFF0000FFFFFF, .quad1 = 0xFFFFFF0000FF00FF, .quad0 = 0xFF000000FF00FF00 }),
+            std::make_pair(0xF2289174, flcn::U256{ .quad3 = 0xFFFFFFFF0000FF00, .quad2 = 0x0000FF00FF000000, .quad1 = 0xFF0000FF000000FF, .quad0 = 0x00FFFFFF00FF0000 }),
+            std::make_pair(0x8AA344C7, flcn::U256{ .quad3 = 0xFF000000FF00FF00, .quad2 = 0xFF00FF000000FFFF, .quad1 = 0x00FF000000FF0000, .quad0 = 0xFFFF000000FFFFFF }),
+            std::make_pair(0xAC728129, flcn::U256{ .quad3 = 0xFF00FF00FFFF0000, .quad2 = 0x00FFFFFF0000FF00, .quad1 = 0xFF000000000000FF, .quad0 = 0x0000FF00FF0000FF })),
             [](const testing::TestParamInfo<ExpandEightFoldTests::ParamType>& info) {
                 const auto inParam = info.param.first;
                 const auto quad3   = info.param.second.quad3;

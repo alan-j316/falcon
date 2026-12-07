@@ -14,4 +14,3 @@
 #include "falcon/simd/core/SimdCore.h"
 #include "falcon/simd/utils/SIMDUtils.h"
 #include "falcon/simd/utils/SimdTraits.h"
-#include "falcon/simd/utils/TypeTraits.h"

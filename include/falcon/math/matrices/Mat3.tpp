@@ -188,7 +188,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedMat3<T, U> Mat3<T>::operator+(const Mat3<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat3<R>(_data[0] + rhs[0], _data[1] + rhs[1], _data[2] + rhs[2]);
     }
 
@@ -212,7 +212,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedMat3<T, U> Mat3<T>::operator-(const Mat3<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat3<R>(_data[0] - rhs[0], _data[1] - rhs[1], _data[2] - rhs[2]);
     }
 
@@ -235,7 +235,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedMat3<T, S> Mat3<T>::operator*(const S scalar) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, S>;
+        using R = PromotedValue<T, S>;
         return Mat3<R>(scalar * _data[0], scalar * _data[1], scalar * _data[2]);
     }
 
@@ -263,7 +263,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedVec3<T, U> Mat3<T>::operator*(const Vec3<U>& vec) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
 #if defined(FP_FAST_FMA) || defined(FP_FAST_FMAF) || defined(__FMA__) || defined(__AVX2__)
         // #error "FMA ACTIVE!" // For checking if FMA execution path is active.
         if constexpr (std::is_floating_point_v<R>)
@@ -298,7 +298,7 @@ namespace flcn
     template <StrictArithmetic T, StrictArithmetic U>
     FALCON_INLINE constexpr PromotedVec3<T, U> operator*(const Vec3<T>& vec, const Mat3<U>& matrix) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
 #if defined(FP_FAST_FMA) || defined(FP_FAST_FMAF) || defined(__FMA__) || defined(__AVX2__)
         // #error "FMA ACTIVE!" // For checking if FMA execution path is active.
         if constexpr (std::is_floating_point_v<R>)
@@ -337,7 +337,7 @@ namespace flcn
     template <StrictArithmetic T, StrictArithmetic U>
     FALCON_INLINE constexpr Vec3<T>& operator*=(Vec3<T>& vec, const Mat3<U>& matrix) noexcept
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
 #if defined(FP_FAST_FMA) || defined(FP_FAST_FMAF) || defined(__FMA__) || defined(__AVX2__)
         // #error "FMA ACTIVE!" // For checking if FMA execution path is active.
         if constexpr (std::is_floating_point_v<R>)
@@ -388,7 +388,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedMat3<T, U> Mat3<T>::operator*(const Mat3<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Mat3<R>(*this * rhs[0], *this * rhs[1], *this * rhs[2]);
     }
 
@@ -412,7 +412,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedMat3<T, S> Mat3<T>::operator/(const S scalar) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, S>;
+        using R = PromotedValue<T, S>;
         if constexpr (std::is_floating_point_v<R>)
         {
             FALCON_ASSERT_MSG(flcn::abs(R(scalar)) > Config::EPSILON<R>, messages::assertion::MAT_DIV_BY_ZERO);
@@ -434,7 +434,7 @@ namespace flcn
         requires StrictArithmetic<T>
     {
 
-        using R = PromotedValue_t<T, S>;
+        using R = PromotedValue<T, S>;
 
         FALCON_ASSERT_MSG(flcn::abs(scalar) > Config::EPSILON<S>, messages::assertion::MAT_DIV_BY_ZERO);
 
@@ -477,7 +477,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedMat3<T, S> Mat3<T>::safeDiv(const S scalar, Mat3 fallback) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, S>;
+        using R = PromotedValue<T, S>;
 
         if constexpr (std::is_floating_point_v<R>)
         {
@@ -511,7 +511,7 @@ namespace flcn
                                                                Mat3 fallback) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, S>;
+        using R = PromotedValue<T, S>;
 
         if constexpr (std::is_floating_point_v<R>)
         {
@@ -774,7 +774,7 @@ namespace flcn
     FALCON_INLINE constexpr Mat3<T> Mat3<T>::makeRotationX(U angle) noexcept
         requires SignedStrictArithmetic<T>
     {
-        using R  = PromotedValue_t<T, U>;
+        using R  = PromotedValue<T, U>;
         R cosine = std::cos(angle);
         R sine   = std::sin(angle);
 #ifdef FALCON_LEFT_HANDED
@@ -790,7 +790,7 @@ namespace flcn
     FALCON_INLINE constexpr Mat3<T> Mat3<T>::makeRotationY(U angle) noexcept
         requires SignedStrictArithmetic<T>
     {
-        using R  = PromotedValue_t<T, U>;
+        using R  = PromotedValue<T, U>;
         R cosine = std::cos(angle);
         R sine   = std::sin(angle);
 #ifdef FALCON_LEFT_HANDED
@@ -806,7 +806,7 @@ namespace flcn
     FALCON_INLINE constexpr Mat3<T> Mat3<T>::makeRotationZ(U angle) noexcept
         requires SignedStrictArithmetic<T>
     {
-        using R  = PromotedValue_t<T, U>;
+        using R  = PromotedValue<T, U>;
         R cosine = std::cos(angle);
         R sine   = std::sin(angle);
 
@@ -823,7 +823,7 @@ namespace flcn
     FALCON_INLINE constexpr Mat3<T> Mat3<T>::makeRotation(U angle, const Vec2<T>& center) noexcept
         requires SignedStrictArithmetic<T>
     {
-        using R  = PromotedValue_t<T, U>;
+        using R  = PromotedValue<T, U>;
         R cosine = std::cos(angle);
         R sine   = std::sin(angle);
 

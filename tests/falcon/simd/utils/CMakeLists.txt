@@ -1,5 +1,4 @@
 add_executable(FalconSIMDUtilsTests
-        TypeTraitsTests.cpp
         SimdUtilsTests.cpp
 )
 

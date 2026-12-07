@@ -9,9 +9,9 @@
  */
 
 
-#include <falcon/core/traits/MathTraits.h>
 #include <array>
 #include <cstdint>
+#include <falcon/core/traits/MathTraits.h>
 #include <vector>
 
 
@@ -188,6 +188,134 @@ namespace
         static_assert(flcn::StrictSignedness<uint32_t, int64_t> == false);
         static_assert(flcn::StrictSignedness<uint64_t, int64_t> == false);
 
+    } // namespace
+
+
+
+    /// @test Verify that @ref flcn::SimdSafeConvertible return appropriate values depending on type narrow.
+    namespace
+    {
+        using namespace flcn;
+
+        // uint8_t
+        static_assert(NumericSafeConvertible<uint8_t, uint8_t>);
+        static_assert(NumericSafeConvertible<uint8_t, uint16_t>);
+        static_assert(NumericSafeConvertible<uint8_t, uint32_t>);
+        static_assert(NumericSafeConvertible<uint8_t, uint64_t>);
+        static_assert(NumericSafeConvertible<uint8_t, int8_t>); // Narrowing
+        static_assert(NumericSafeConvertible<uint8_t, int16_t>);
+        static_assert(NumericSafeConvertible<uint8_t, int32_t>);
+        static_assert(NumericSafeConvertible<uint8_t, int64_t>);
+        static_assert(NumericSafeConvertible<uint8_t, float>);
+        static_assert(NumericSafeConvertible<uint8_t, double>);
+
+        // uint16_t
+        static_assert(!NumericSafeConvertible<uint16_t, uint8_t>); // Narrowing
+        static_assert(NumericSafeConvertible<uint16_t, uint16_t>);
+        static_assert(NumericSafeConvertible<uint16_t, uint32_t>);
+        static_assert(NumericSafeConvertible<uint16_t, uint64_t>);
+        static_assert(!NumericSafeConvertible<uint16_t, int8_t>); // Narrowing
+        static_assert(NumericSafeConvertible<uint16_t, int16_t>);
+        static_assert(NumericSafeConvertible<uint16_t, int32_t>);
+        static_assert(NumericSafeConvertible<uint16_t, int64_t>);
+        static_assert(NumericSafeConvertible<uint16_t, float>);
+        static_assert(NumericSafeConvertible<uint16_t, double>);
+
+        // uint32_t
+        static_assert(!NumericSafeConvertible<uint32_t, uint8_t>);  // Narrowing
+        static_assert(!NumericSafeConvertible<uint32_t, uint16_t>); // Narrowing
+        static_assert(NumericSafeConvertible<uint32_t, uint32_t>);
+        static_assert(NumericSafeConvertible<uint32_t, uint64_t>);
+        static_assert(!NumericSafeConvertible<uint32_t, int8_t>);  // Narrowing
+        static_assert(!NumericSafeConvertible<uint32_t, int16_t>); // Narrowing
+        static_assert(NumericSafeConvertible<uint32_t, int32_t>);
+        static_assert(NumericSafeConvertible<uint32_t, int64_t>);
+        static_assert(NumericSafeConvertible<uint32_t, float>);
+        static_assert(NumericSafeConvertible<uint32_t, double>);
+
+        // uint64_t
+        static_assert(!NumericSafeConvertible<uint64_t, uint8_t>);  // Narrowing
+        static_assert(!NumericSafeConvertible<uint64_t, uint16_t>); // Narrowing
+        static_assert(!NumericSafeConvertible<uint64_t, uint32_t>); // Narrowing
+        static_assert(NumericSafeConvertible<uint64_t, uint64_t>);
+        static_assert(!NumericSafeConvertible<uint64_t, int8_t>);  // Narrowing
+        static_assert(!NumericSafeConvertible<uint64_t, int16_t>); // Narrowing
+        static_assert(!NumericSafeConvertible<uint64_t, int32_t>); // Narrowing
+        static_assert(NumericSafeConvertible<uint64_t, int64_t>);
+        static_assert(!NumericSafeConvertible<uint64_t, float>); // Narrowing
+        static_assert(NumericSafeConvertible<uint64_t, double>);
+
+        // int8_t
+        static_assert(NumericSafeConvertible<int8_t, uint8_t>);
+        static_assert(NumericSafeConvertible<int8_t, uint16_t>);
+        static_assert(NumericSafeConvertible<int8_t, uint32_t>);
+        static_assert(NumericSafeConvertible<int8_t, uint64_t>);
+        static_assert(NumericSafeConvertible<int8_t, int8_t>);
+        static_assert(NumericSafeConvertible<int8_t, int16_t>);
+        static_assert(NumericSafeConvertible<int8_t, int32_t>);
+        static_assert(NumericSafeConvertible<int8_t, int64_t>);
+        static_assert(NumericSafeConvertible<int8_t, float>);
+        static_assert(NumericSafeConvertible<int8_t, double>);
+
+        // int16_t
+        static_assert(!NumericSafeConvertible<int16_t, uint8_t>); // Narrowing
+        static_assert(NumericSafeConvertible<int16_t, uint16_t>);
+        static_assert(NumericSafeConvertible<int16_t, uint32_t>);
+        static_assert(NumericSafeConvertible<int16_t, uint64_t>);
+        static_assert(!NumericSafeConvertible<int16_t, int8_t>); // Narrowing
+        static_assert(NumericSafeConvertible<int16_t, int16_t>);
+        static_assert(NumericSafeConvertible<int16_t, int32_t>);
+        static_assert(NumericSafeConvertible<int16_t, int64_t>);
+        static_assert(NumericSafeConvertible<int16_t, float>);
+        static_assert(NumericSafeConvertible<int16_t, double>);
+
+        // int32_t
+        static_assert(!NumericSafeConvertible<int32_t, uint8_t>);  // Narrowing
+        static_assert(!NumericSafeConvertible<int32_t, uint16_t>); // Narrowing
+        static_assert(NumericSafeConvertible<int32_t, uint32_t>);
+        static_assert(NumericSafeConvertible<int32_t, uint64_t>);
+        static_assert(!NumericSafeConvertible<int32_t, int8_t>);  // Narrowing
+        static_assert(!NumericSafeConvertible<int32_t, int16_t>); // Narrowing
+        static_assert(NumericSafeConvertible<int32_t, int32_t>);
+        static_assert(NumericSafeConvertible<int32_t, int64_t>);
+        static_assert(NumericSafeConvertible<int32_t, float>);
+        static_assert(NumericSafeConvertible<int32_t, double>);
+
+        // int64_t
+        static_assert(!NumericSafeConvertible<int64_t, uint8_t>);  // Narrowing
+        static_assert(!NumericSafeConvertible<int64_t, uint16_t>); // Narrowing
+        static_assert(!NumericSafeConvertible<int64_t, uint32_t>); // Narrowing
+        static_assert(NumericSafeConvertible<int64_t, uint64_t>);
+        static_assert(!NumericSafeConvertible<int64_t, int8_t>);  // Narrowing
+        static_assert(!NumericSafeConvertible<int64_t, int16_t>); // Narrowing
+        static_assert(!NumericSafeConvertible<int64_t, int32_t>); // Narrowing
+        static_assert(NumericSafeConvertible<int64_t, int64_t>);
+        static_assert(!NumericSafeConvertible<int64_t, float>);
+        static_assert(NumericSafeConvertible<int64_t, double>);
+
+        // float
+        static_assert(!NumericSafeConvertible<float, uint8_t>);
+        static_assert(!NumericSafeConvertible<float, uint16_t>);
+        static_assert(!NumericSafeConvertible<float, uint32_t>);
+        static_assert(!NumericSafeConvertible<float, uint64_t>);
+        static_assert(!NumericSafeConvertible<float, int8_t>);
+        static_assert(!NumericSafeConvertible<float, int16_t>);
+        static_assert(!NumericSafeConvertible<float, int32_t>);
+        static_assert(!NumericSafeConvertible<float, int64_t>);
+        static_assert(NumericSafeConvertible<float, float>);
+        static_assert(NumericSafeConvertible<float, double>);
+
+        // double
+        static_assert(!NumericSafeConvertible<double, uint8_t>);  // Narrowing
+        static_assert(!NumericSafeConvertible<double, uint16_t>); // Narrowing
+        static_assert(!NumericSafeConvertible<double, uint32_t>); // Narrowing
+        static_assert(!NumericSafeConvertible<double, uint64_t>); // Narrowing
+        static_assert(!NumericSafeConvertible<double, int8_t>);   // Narrowing
+        static_assert(!NumericSafeConvertible<double, int16_t>);  // Narrowing
+        static_assert(!NumericSafeConvertible<double, int32_t>);  // Narrowing
+        static_assert(!NumericSafeConvertible<double, int64_t>);  // Narrowing
+        static_assert(!NumericSafeConvertible<double, float>);    // Narrowing
+        static_assert(NumericSafeConvertible<double, double>);
     } // namespace
 
 } // namespace

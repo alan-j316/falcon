@@ -85,7 +85,7 @@ namespace flcn
      * @return The absolute difference, safely promoted to the wider of the two types.
      */
     template <Arithmetic T, Arithmetic U>
-    constexpr PromotedValue_t<T, U> diffAbs(T lhs, U rhs) noexcept;
+    constexpr PromotedValue<T, U> diffAbs(T lhs, U rhs) noexcept;
 
 
     /**

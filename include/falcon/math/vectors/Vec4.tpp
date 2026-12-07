@@ -485,7 +485,7 @@ namespace flcn
     FALCON_INLINE constexpr Vec4<bool> Vec4<T>::lte(const Vec4<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = Magnitude<PromotedValue_t<T, U>>;
+        using R = Magnitude<PromotedValue<T, U>>;
         return Vec4<bool>(
             static_cast<R>(_data[0]) <= static_cast<R>(rhs[0]), static_cast<R>(_data[1]) <= static_cast<R>(rhs[1]),
             static_cast<R>(_data[2]) <= static_cast<R>(rhs[2]), static_cast<R>(_data[3]) <= static_cast<R>(rhs[3]));
@@ -601,7 +601,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedVec4<T, U> Vec4<T>::operator+(const Vec4<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Vec4<R>(_data[0] + rhs[0], _data[1] + rhs[1], _data[2] + rhs[2], _data[3] + rhs[3]);
     }
 
@@ -632,7 +632,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedVec4<T, U> Vec4<T>::operator-(const Vec4<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Vec4<R>(_data[0] - rhs[0], _data[1] - rhs[1], _data[2] - rhs[2], _data[3] - rhs[3]);
     }
 
@@ -674,7 +674,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedVec4<T, S> Vec4<T>::operator*(const S scalar) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, S>;
+        using R = PromotedValue<T, S>;
         return Vec4<R>(_data[0] * scalar, _data[1] * scalar, _data[2] * scalar, _data[3] * scalar);
     }
 
@@ -703,7 +703,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedVec4<T, U> Vec4<T>::operator*(const Vec4<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         return Vec4<R>{ static_cast<R>(_data[0] * rhs[0]), static_cast<R>(_data[1] * rhs[1]),
                         static_cast<R>(_data[2] * rhs[2]), static_cast<R>(_data[3] * rhs[3]) };
     }
@@ -733,7 +733,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedVec4<T, S> Vec4<T>::operator/(const S scalar) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, S>;
+        using R = PromotedValue<T, S>;
         if constexpr (std::is_floating_point_v<R>)
         {
             FALCON_ASSERT_MSG(flcn::abs(scalar) >= flcn::Config::EPSILON<R>,
@@ -756,7 +756,7 @@ namespace flcn
     FALCON_INLINE constexpr Vec4<T>& Vec4<T>::operator/=(const S scalar) noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, S>;
+        using R = PromotedValue<T, S>;
 
         FALCON_ASSERT_MSG(flcn::abs(scalar) > flcn::Config::EPSILON<S>, flcn::messages::assertion::VEC_DIV_BY_ZERO);
         if constexpr (std::is_floating_point_v<R>)
@@ -785,7 +785,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedVec4<T, S> Vec4<T>::safeDiv(const S scalar) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, S>;
+        using R = PromotedValue<T, S>;
 
         if constexpr (std::is_floating_point_v<R>)
         {
@@ -811,7 +811,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedVec4<T, S> Vec4<T>::tryDiv(S scalar, OperationStatus& status) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, S>;
+        using R = PromotedValue<T, S>;
 
         if constexpr (std::is_floating_point_v<R>)
         {
@@ -852,11 +852,11 @@ namespace flcn
     template <Arithmetic T>
     template <StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> Vec4<T>::dot(const Vec4<U>& rhs) const noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> Vec4<T>::dot(const Vec4<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     {
 #if defined(FP_FAST_FMA) || defined(FP_FAST_FMAF) || defined(__FMA__) || defined(__FMA4__) || defined(__AVX2__)
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         if constexpr (std::is_floating_point_v<R>)
         {
             return std::fma(static_cast<R>(_data[0]), static_cast<R>(rhs[0]),
@@ -949,10 +949,10 @@ namespace flcn
     template <Arithmetic T>
     template <StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr Magnitude<PromotedValue_t<T, U>> Vec4<T>::dist(const Vec4<U>& rhs) const noexcept
+    FALCON_INLINE constexpr Magnitude<PromotedValue<T, U>> Vec4<T>::dist(const Vec4<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     {
-        using R       = Magnitude<PromotedValue_t<T, U>>;
+        using R       = Magnitude<PromotedValue<T, U>>;
         const auto dx = flcn::diffAbs(_data[0], rhs[0]);
         const auto dy = flcn::diffAbs(_data[1], rhs[1]);
         const auto dz = flcn::diffAbs(_data[2], rhs[2]);
@@ -965,7 +965,7 @@ namespace flcn
     template <Arithmetic T>
     template <StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> Vec4<T>::distSq(const Vec4<U>& rhs) const noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> Vec4<T>::distSq(const Vec4<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     {
         const auto dx = flcn::diffAbs(_data[0], rhs[0]);
@@ -987,7 +987,7 @@ namespace flcn
     template <Arithmetic T>
     template <StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> Vec4<T>::manhattanDist(const Vec4<U>& rhs) const noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> Vec4<T>::manhattanDist(const Vec4<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     {
         return flcn::diffAbs(_data[0], rhs[0]) + flcn::diffAbs(_data[1], rhs[1]) + flcn::diffAbs(_data[2], rhs[2]) +
@@ -1005,7 +1005,7 @@ namespace flcn
     template <Arithmetic T>
     template <StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> Vec4<T>::chebyshevDist(const Vec4<U>& rhs) const noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> Vec4<T>::chebyshevDist(const Vec4<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     {
         return flcn::max(flcn::max(flcn::diffAbs(_data[0], rhs[0]), flcn::diffAbs(_data[1], rhs[1])),
@@ -1085,7 +1085,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedFloatVec4<T, U> Vec4<T>::project(const Vec4<U>& onto) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
         /** @note Static cast ensures integral type dots don't lose much precision */
         const auto b2 = static_cast<Magnitude<R>>(onto.dot(onto));
         FALCON_ASSERT_MSG(b2 >= flcn::Config::EPSILON_SQUARE<Magnitude<R>>,
@@ -1111,7 +1111,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedFloatVec4<T, U> Vec4<T>::safeProject(const Vec4<U>& onto) const noexcept
         requires StrictArithmetic<T>
     {
-        using R       = PromotedValue_t<T, U>;
+        using R       = PromotedValue<T, U>;
         using MagType = Magnitude<R>;
 
         /** @note Static cast ensures integral type dots don't lose much precision */
@@ -1137,7 +1137,7 @@ namespace flcn
     FALCON_INLINE constexpr PromotedVec4<T, U> Vec4<T>::safeProjectNorm(const Vec4<U>& onto) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
 
         if (hasNaN() || onto.hasNaN())
         {
@@ -1154,7 +1154,7 @@ namespace flcn
                                                                         OperationStatus& status) const noexcept
         requires StrictArithmetic<T>
     {
-        using R       = PromotedValue_t<T, U>;
+        using R       = PromotedValue<T, U>;
         using MagType = Magnitude<R>;
 
         /** @note Static cast ensures integral type dots don't lose much precision */
@@ -1184,7 +1184,7 @@ namespace flcn
                                                                        OperationStatus& status) const noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, U>;
+        using R = PromotedValue<T, U>;
 
         if (hasNaN() || onto.hasNaN())
         {
@@ -1225,7 +1225,7 @@ namespace flcn
     {
         if (hasNaN() || from.hasNaN())
         {
-            return Vec4<Magnitude<PromotedValue_t<T, U>>>::zero();
+            return Vec4<Magnitude<PromotedValue<T, U>>>::zero();
         }
 
         return static_cast<PromotedFloatVec4<T, U>>(*this) - safeProject(from);
@@ -1240,7 +1240,7 @@ namespace flcn
     {
         if (hasNaN() || from.hasNaN())
         {
-            return Vec4<PromotedValue_t<T, U>>::zero();
+            return Vec4<PromotedValue<T, U>>::zero();
         }
 
         return *this - safeProjectNorm(from);
@@ -1257,7 +1257,7 @@ namespace flcn
         if (hasNaN() || from.hasNaN())
         {
             status = OperationStatus::NANOPERAND;
-            return Vec4<Magnitude<PromotedValue_t<T, U>>>::zero();
+            return Vec4<Magnitude<PromotedValue<T, U>>>::zero();
         }
 
         return static_cast<PromotedFloatVec4<T, U>>(*this) - this->tryProject(from, status);
@@ -1274,7 +1274,7 @@ namespace flcn
         if (hasNaN() || from.hasNaN())
         {
             status = OperationStatus::NANOPERAND;
-            return Vec4<PromotedValue_t<T, U>>::zero();
+            return Vec4<PromotedValue<T, U>>::zero();
         }
 
         return *this - this->tryProjectNorm(from, status);

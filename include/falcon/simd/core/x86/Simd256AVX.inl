@@ -27,7 +27,7 @@ namespace flcn::details
 
     template <typename DataType, size_t Lane>
     template <typename... Args>
-        requires(SimdSafeConvertible<Args, DataType> && ...)
+        requires(NumericSafeConvertible<Args, DataType> && ...)
     FALCON_INLINE constexpr Simd256<SimdBackend::ARCH_AVX, DataType, Lane>::Simd256(Args&&... data) noexcept
     {
         /// If only single argument is provided then it will be broadcast otherwise the data will be filled
@@ -298,7 +298,7 @@ namespace flcn::details
     template <typename DataType, size_t Lane>
     template <typename... Args>
         requires(sizeof...(Args) <= Lane) && (std::same_as<Args, DataType> && ...) &&
-        (SimdSafeConvertible<Args, DataType> && ...)
+        (NumericSafeConvertible<Args, DataType> && ...)
     FALCON_INLINE constexpr Simd256<SimdBackend::ARCH_AVX, DataType, Lane>& Simd256<SimdBackend::ARCH_AVX, DataType,
                                                                                     Lane>::set(Args... args)
     {
@@ -2411,7 +2411,7 @@ namespace flcn::details
 
 
     template <typename DataType, size_t Lane>
-    template <BlendMask32_t Mask>
+    template <BlendMask32 Mask>
     FALCON_INLINE constexpr Simd256<SimdBackend::ARCH_AVX, DataType, Lane> Simd256<
         SimdBackend::ARCH_AVX, DataType, Lane>::blend(const Simd256 other) const noexcept
     {

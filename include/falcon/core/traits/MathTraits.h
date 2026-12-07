@@ -12,6 +12,7 @@
 
 #include <concepts>
 #include <cstddef>
+#include <cstdint>
 #include <type_traits>
 
 
@@ -63,7 +64,7 @@ namespace flcn
 
     /** @brief Centralized value promotion logic for all math types. */
     template <Arithmetic T, Arithmetic U>
-    using PromotedValue_t = std::common_type_t<T, U>;
+    using PromotedValue = std::common_type_t<T, U>;
 
 
     /**
@@ -101,6 +102,53 @@ namespace flcn
     template <typename T>
         requires Arithmetic<T>
     using Magnitude = std::conditional_t<std::is_same_v<T, float>, float, double>;
+
+
+    /**
+     * Concept for constraining mixed type usage without explicit casting.
+     * @tparam From The incoming numeric type.
+     * @tparam To   The expected numeric type.
+     */
+    template <typename From, typename To>
+    concept NumericSafeConvertible = requires {
+        requires std::is_convertible_v<From, To>;
+        // Floating points cannot be converted to integrals due to precision loss.
+        requires !(std::is_floating_point_v<From> && std::is_integral_v<To>);
+        // The types must guarantee to fit.
+        requires sizeof(From) <= sizeof(To);
+    };
+
+    /// @name Blend Mask Types
+
+    using BlendMask64 = uint64_t; /// 64-bit integral mask using full 64-bit bits for masking.
+    using BlendMask32 = uint32_t; /// 32-bit integral mask using full 32-bit bits for masking.
+    using BlendMask16 = uint32_t; /// 16-bit integral mask using lower 16-bits for masking.
+    using BlendMask8  = uint32_t; /// 8-bit integral mask using lower 8-bits for masking.
+    using BlendMask4  = uint32_t; /// 4-bit integral mask using lower 4-bits for masking.
+
+    /// @} Blend Mask Types
+
+
+
+    /// @name Storage Types
+    /// @{
+
+    /// Structure for holding 128-bit unsigned integers.
+    struct U128
+    {
+        uint64_t upper;
+        uint64_t lower;
+    };
+
+
+    /// Structure for holding 256-bit unsigned integers.
+    struct U256
+    {
+        // Quad3 is the most significant part and Quad0 the least.
+        uint64_t quad3, quad2, quad1, quad0;
+    };
+
+    /// @} Storage Types
 
     /// @} Falcon_Core_Types
 

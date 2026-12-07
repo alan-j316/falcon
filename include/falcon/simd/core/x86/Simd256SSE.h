@@ -86,7 +86,7 @@ namespace flcn::details
          *       and rest filled with zeroes.
          */
         template <typename... Args>
-            requires(SimdSafeConvertible<Args, DataType> && ...)
+            requires(NumericSafeConvertible<Args, DataType> && ...)
         constexpr explicit Simd256(Args&&... data) noexcept;
 
         // TODO: Add test
@@ -152,7 +152,7 @@ namespace flcn::details
          */
         template <typename... Args>
             requires(sizeof...(Args) <= Lane) && (std::same_as<Args, DataType> && ...) &&
-            (SimdSafeConvertible<Args, DataType> && ...)
+            (NumericSafeConvertible<Args, DataType> && ...)
         constexpr Simd256& set(Args... args);
 
 
@@ -742,7 +742,7 @@ namespace flcn::details
          */
         template <bool... Mask>
             requires(std::has_single_bit(sizeof...(Mask)) && sizeof...(Mask) >= 2 && sizeof...(Mask) <= Lane)
-        static constexpr BlendMask32_t makeBlendMask() noexcept
+        static constexpr BlendMask32 makeBlendMask() noexcept
         { return simd::makeBlendMask32<MAX_LANE_COUNT, Mask...>(); }
 
 
@@ -790,7 +790,7 @@ namespace flcn::details
          *
          * @return Return a new register with blended values.
          */
-        template <BlendMask32_t Mask>
+        template <BlendMask32 Mask>
         [[nodiscard]] constexpr Simd256 blend(Simd256 other) const noexcept;
 
 

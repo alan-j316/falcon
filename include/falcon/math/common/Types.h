@@ -87,56 +87,56 @@ namespace flcn
 
     /** @brief Alias for @ref Point2 with promoted value type. */
     template <Arithmetic T, Arithmetic U>
-        requires Arithmetic<PromotedValue_t<T, U>>
-    using PromotedPoint2 = Point2<PromotedValue_t<T, U>>;
+        requires Arithmetic<PromotedValue<T, U>>
+    using PromotedPoint2 = Point2<PromotedValue<T, U>>;
 
 
     /** @brief Alias for @ref Point3 with promoted value type. */
     template <Arithmetic T, Arithmetic U>
-        requires Arithmetic<PromotedValue_t<T, U>>
-    using PromotedPoint3 = Point3<PromotedValue_t<T, U>>;
+        requires Arithmetic<PromotedValue<T, U>>
+    using PromotedPoint3 = Point3<PromotedValue<T, U>>;
 
 
     /** @brief Alias for @ref Vec2 with promoted value type. */
     template <Arithmetic T, Arithmetic U>
-        requires Arithmetic<PromotedValue_t<T, U>>
-    using PromotedVec2 = Vec2<PromotedValue_t<T, U>>;
+        requires Arithmetic<PromotedValue<T, U>>
+    using PromotedVec2 = Vec2<PromotedValue<T, U>>;
 
 
     /** @brief Alias for @ref Vec2 with a `ValueType` of @ref Magnitude of the wider type. */
     template <Arithmetic T, Arithmetic U>
-        requires Arithmetic<PromotedValue_t<T, U>>
-    using PromotedFloatVec2 = Vec2<Magnitude<PromotedValue_t<T, U>>>;
+        requires Arithmetic<PromotedValue<T, U>>
+    using PromotedFloatVec2 = Vec2<Magnitude<PromotedValue<T, U>>>;
 
 
     /** @brief Alias for @ref Vec3 with promoted value type. */
     template <Arithmetic T, Arithmetic U>
-        requires Arithmetic<PromotedValue_t<T, U>>
-    using PromotedVec3 = Vec3<PromotedValue_t<T, U>>;
+        requires Arithmetic<PromotedValue<T, U>>
+    using PromotedVec3 = Vec3<PromotedValue<T, U>>;
 
 
     /** @brief Alias for @ref Vec3 with a `ValueType` of @ref Magnitude of the wider type. */
     template <Arithmetic T, Arithmetic U>
-        requires Arithmetic<PromotedValue_t<T, U>>
-    using PromotedFloatVec3 = Vec3<Magnitude<PromotedValue_t<T, U>>>;
+        requires Arithmetic<PromotedValue<T, U>>
+    using PromotedFloatVec3 = Vec3<Magnitude<PromotedValue<T, U>>>;
 
 
     /** @brief Alias for @ref Vec4 with promoted value type. */
     template <Arithmetic T, Arithmetic U>
-        requires Arithmetic<PromotedValue_t<T, U>>
-    using PromotedVec4 = Vec4<PromotedValue_t<T, U>>;
+        requires Arithmetic<PromotedValue<T, U>>
+    using PromotedVec4 = Vec4<PromotedValue<T, U>>;
 
 
     /** @brief Alias for @ref Vec4 with a `ValueType` of @ref Magnitude of the wider type. */
     template <Arithmetic T, Arithmetic U>
-        requires Arithmetic<PromotedValue_t<T, U>>
-    using PromotedFloatVec4 = Vec4<Magnitude<PromotedValue_t<T, U>>>;
+        requires Arithmetic<PromotedValue<T, U>>
+    using PromotedFloatVec4 = Vec4<Magnitude<PromotedValue<T, U>>>;
 
 
     /** @brief Alias for @ref Mat2 with promoted value type. */
     template <Arithmetic T, Arithmetic U>
-        requires Arithmetic<PromotedValue_t<T, U>>
-    using PromotedMat2 = Mat2<PromotedValue_t<T, U>>;
+        requires Arithmetic<PromotedValue<T, U>>
+    using PromotedMat2 = Mat2<PromotedValue<T, U>>;
 
 
     /** @brief Alias for @ref Mat2 with a `ValueType` of @ref Magnitude of the wider type. */
@@ -145,8 +145,8 @@ namespace flcn
 
     /** @brief Alias for @ref Mat2x3 with promoted value type. */
     template <Arithmetic T, Arithmetic U>
-        requires Arithmetic<PromotedValue_t<T, U>>
-    using PromotedMat2x3 = Mat2x3<PromotedValue_t<T, U>>;
+        requires Arithmetic<PromotedValue<T, U>>
+    using PromotedMat2x3 = Mat2x3<PromotedValue<T, U>>;
 
 
     /** @brief Alias for @ref Mat2x3 with a `ValueType` of @ref Magnitude of the wider type. */
@@ -156,8 +156,8 @@ namespace flcn
 
     /** @brief Alias for @ref Mat2x4 with promoted value type. */
     template <Arithmetic T, Arithmetic U>
-        requires Arithmetic<PromotedValue_t<T, U>>
-    using PromotedMat2x4 = Mat2x4<PromotedValue_t<T, U>>;
+        requires Arithmetic<PromotedValue<T, U>>
+    using PromotedMat2x4 = Mat2x4<PromotedValue<T, U>>;
 
 
     /** @brief Alias for @ref Mat2x4 with a `ValueType` of @ref Magnitude of the wider type. */
@@ -167,8 +167,8 @@ namespace flcn
 
     /** @brief Alias for @ref Mat3 with promoted value type. */
     template <Arithmetic T, Arithmetic U>
-        requires Arithmetic<PromotedValue_t<T, U>>
-    using PromotedMat3 = Mat3<PromotedValue_t<T, U>>;
+        requires Arithmetic<PromotedValue<T, U>>
+    using PromotedMat3 = Mat3<PromotedValue<T, U>>;
 
 
     /** @brief Alias for @ref Mat3 with a `ValueType` of @ref Magnitude of the wider type. */
@@ -178,8 +178,8 @@ namespace flcn
 
     /** @brief Alias for @ref Mat3x2 with promoted value type. */
     template <Arithmetic T, Arithmetic U>
-        requires Arithmetic<PromotedValue_t<T, U>>
-    using PromotedMat3x2 = Mat3x2<PromotedValue_t<T, U>>;
+        requires Arithmetic<PromotedValue<T, U>>
+    using PromotedMat3x2 = Mat3x2<PromotedValue<T, U>>;
 
 
     /** @brief Alias for @ref Mat3x2 with a `ValueType` of @ref Magnitude of the wider type. */
@@ -189,8 +189,8 @@ namespace flcn
 
     /** @brief Alias for @ref Mat3x4 with promoted value type. */
     template <Arithmetic T, Arithmetic U>
-        requires Arithmetic<PromotedValue_t<T, U>>
-    using PromotedMat3x4 = Mat3x4<PromotedValue_t<T, U>>;
+        requires Arithmetic<PromotedValue<T, U>>
+    using PromotedMat3x4 = Mat3x4<PromotedValue<T, U>>;
 
 
     /** @brief Alias for @ref Mat3x4 with a `ValueType` of @ref Magnitude of the wider type. */
@@ -200,8 +200,8 @@ namespace flcn
 
     /** @brief Alias for @ref Mat4x2 with promoted value type. */
     template <Arithmetic T, Arithmetic U>
-        requires Arithmetic<PromotedValue_t<T, U>>
-    using PromotedMat4x2 = Mat4x2<PromotedValue_t<T, U>>;
+        requires Arithmetic<PromotedValue<T, U>>
+    using PromotedMat4x2 = Mat4x2<PromotedValue<T, U>>;
 
 
     /** @brief Alias for @ref Mat4x2 with a `ValueType` of @ref Magnitude of the wider type. */
@@ -211,8 +211,8 @@ namespace flcn
 
     /** @brief Alias for @ref Mat4x3 with promoted value type. */
     template <Arithmetic T, Arithmetic U>
-        requires Arithmetic<PromotedValue_t<T, U>>
-    using PromotedMat4x3 = Mat4x3<PromotedValue_t<T, U>>;
+        requires Arithmetic<PromotedValue<T, U>>
+    using PromotedMat4x3 = Mat4x3<PromotedValue<T, U>>;
 
 
     /** @brief Alias for @ref Mat4x3 with a `ValueType` of @ref Magnitude of the wider type. */
@@ -222,8 +222,8 @@ namespace flcn
 
     /** @brief Alias for @ref Mat4 with promoted value type. */
     template <Arithmetic T, Arithmetic U>
-        requires Arithmetic<PromotedValue_t<T, U>>
-    using PromotedMat4 = Mat4<PromotedValue_t<T, U>>;
+        requires Arithmetic<PromotedValue<T, U>>
+    using PromotedMat4 = Mat4<PromotedValue<T, U>>;
 
 
     /** @brief Alias for @ref Mat4 with a `ValueType` of @ref Magnitude of the wider type. */
@@ -233,14 +233,14 @@ namespace flcn
 
     /** @brief Alias for @ref Quaternion with promoted value type. */
     template <Arithmetic T, Arithmetic U>
-        requires Arithmetic<PromotedValue_t<T, U>>
-    using PromotedQuaternion = Quat<PromotedValue_t<T, U>>;
+        requires Arithmetic<PromotedValue<T, U>>
+    using PromotedQuaternion = Quat<PromotedValue<T, U>>;
 
 
     /** @brief Alias for @ref Transform4 with promoted value type. */
     template <StrictArithmetic T, StrictArithmetic U>
-        requires StrictArithmetic<PromotedValue_t<T, U>>
-    using PromotedTransform4 = Transform4<PromotedValue_t<T, U>>;
+        requires StrictArithmetic<PromotedValue<T, U>>
+    using PromotedTransform4 = Transform4<PromotedValue<T, U>>;
 
     /// @} Falcon_Math_Types
 

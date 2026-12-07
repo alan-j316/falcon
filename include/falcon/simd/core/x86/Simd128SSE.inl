@@ -21,7 +21,7 @@ namespace flcn::details
 
     template <typename DataType, size_t Lane>
     template <typename... Args>
-        requires(SimdSafeConvertible<Args, DataType> && ...)
+        requires(NumericSafeConvertible<Args, DataType> && ...)
     FALCON_INLINE constexpr Simd128<SimdBackend::ARCH_SSE2, DataType, Lane>::Simd128(Args... data) noexcept
     {
         static_assert(sizeof...(Args) <= Lane && "Number of argument exceeded the register lane count");
@@ -2633,7 +2633,7 @@ namespace flcn::details
 
 
     template <typename DataType, size_t Lane>
-    template <BlendMask32_t Mask>
+    template <BlendMask32 Mask>
     FALCON_INLINE constexpr Simd128<SimdBackend::ARCH_SSE2, DataType, Lane> Simd128<
         SimdBackend::ARCH_SSE2, DataType, Lane>::blend(const Simd128 other) const noexcept
     {

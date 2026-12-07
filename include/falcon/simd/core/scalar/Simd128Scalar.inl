@@ -12,6 +12,7 @@
 
 #include <falcon/core/Bitwise.h>
 #include <falcon/core/Constants.h>
+#include <falcon/core/traits/MathTraits.h>
 
 #include <bit>
 #include <cmath>
@@ -25,7 +26,7 @@ namespace flcn::details
 
     template <typename DataType, size_t Lane>
     template <typename... Args>
-        requires(SimdSafeConvertible<Args, DataType> && ...)
+        requires(NumericSafeConvertible<Args, DataType> && ...)
     FALCON_INLINE constexpr Simd128<SimdBackend::ARCH_UNKNOWN, DataType, Lane>::Simd128(Args... data) noexcept
     {
         // If 1 argument broadcast, else load into the array.
@@ -473,15 +474,15 @@ namespace flcn::details
 
 
     template <typename DataType, size_t Lane>
-    template <BlendMask32_t Mask>
+    template <BlendMask32 Mask>
     FALCON_INLINE constexpr Simd128<SimdBackend::ARCH_UNKNOWN, DataType, Lane> Simd128<
         SimdBackend::ARCH_UNKNOWN, DataType, Lane>::blend(Simd128 other) const noexcept
     {
-        constexpr auto maskTypeBitSize = sizeof(BlendMask32_t) * 8;
+        constexpr auto maskTypeBitSize = sizeof(BlendMask32) * 8;
         constexpr auto maskWidth       = maskTypeBitSize / MAX_LANE_COUNT;
         // Create the extraction mask for extracting the bits for a given index.
         // 11111111 >> (bitSize - maskWidth) = 11111111 >> (8 - 2) = 00000011
-        constexpr auto extractMask = constants::TrueMask<BlendMask32_t> >> (maskTypeBitSize - maskWidth);
+        constexpr auto extractMask = constants::TrueMask<BlendMask32> >> (maskTypeBitSize - maskWidth);
         Simd128 retReg{};
         // Select the element from other register for a true mask value and from this register for a false value
         // on a per-lane basis.

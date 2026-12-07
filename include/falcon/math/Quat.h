@@ -805,7 +805,7 @@ namespace flcn
          */
         template <StrictArithmetic U>
             requires StrictSignedness<T, U>
-        [[nodiscard]] constexpr PromotedValue_t<T, U> dot(const Quat<U>& rhs) const noexcept
+        [[nodiscard]] constexpr PromotedValue<T, U> dot(const Quat<U>& rhs) const noexcept
             requires StrictArithmetic<T>;
 
 
@@ -824,7 +824,7 @@ namespace flcn
          */
         template <StrictArithmetic U>
             requires StrictSignedness<T, U>
-        [[nodiscard]] static constexpr PromotedValue_t<T, U> dot(const Quat& lhs, const Quat<U>& rhs) noexcept
+        [[nodiscard]] static constexpr PromotedValue<T, U> dot(const Quat& lhs, const Quat<U>& rhs) noexcept
             requires StrictArithmetic<T>;
 
         /// @}

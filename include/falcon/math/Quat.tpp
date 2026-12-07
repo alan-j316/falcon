@@ -328,7 +328,7 @@ namespace flcn
     template <Arithmetic T>
     template <StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> Quat<T>::dot(const Quat<U>& rhs) const noexcept
+    FALCON_INLINE constexpr PromotedValue<T, U> Quat<T>::dot(const Quat<U>& rhs) const noexcept
         requires StrictArithmetic<T>
     {
         using R = std::common_type_t<T, U>;
@@ -339,7 +339,7 @@ namespace flcn
     template <Arithmetic T>
     template <StrictArithmetic U>
         requires StrictSignedness<T, U>
-    FALCON_INLINE constexpr PromotedValue_t<T, U> Quat<T>::dot(const Quat& lhs,
+    FALCON_INLINE constexpr PromotedValue<T, U> Quat<T>::dot(const Quat& lhs,
                                                                   const Quat<U>& rhs) noexcept
         requires StrictArithmetic<T>
     { return lhs.dot(rhs); }
@@ -352,7 +352,7 @@ namespace flcn
         requires StrictArithmetic<T>
     {
 
-        using R = PromotedValue_t<T, S>;
+        using R = PromotedValue<T, S>;
 
 
         if constexpr (std::is_floating_point_v<R>)
@@ -378,7 +378,7 @@ namespace flcn
     FALCON_INLINE constexpr Quat<T>& Quat<T>::operator/=(S scalar) noexcept
         requires StrictArithmetic<T>
     {
-        using R = PromotedValue_t<T, S>;
+        using R = PromotedValue<T, S>;
 
         if constexpr (std::is_floating_point_v<R>)
         {

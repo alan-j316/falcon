@@ -1004,7 +1004,7 @@ namespace flcn
          */
         template <StrictArithmetic U>
             requires StrictSignedness<T, U>
-        [[nodiscard]] constexpr PromotedValue_t<T, U> dot(const Vec4<U>& rhs) const noexcept
+        [[nodiscard]] constexpr PromotedValue<T, U> dot(const Vec4<U>& rhs) const noexcept
             requires StrictArithmetic<T>;
 
 
@@ -1093,7 +1093,7 @@ namespace flcn
          */
         template <StrictArithmetic U>
             requires StrictSignedness<T, U>
-        [[nodiscard]] constexpr Magnitude<PromotedValue_t<T, U>> dist(const Vec4<U>& rhs) const noexcept
+        [[nodiscard]] constexpr Magnitude<PromotedValue<T, U>> dist(const Vec4<U>& rhs) const noexcept
             requires StrictArithmetic<T>;
 
 
@@ -1110,7 +1110,7 @@ namespace flcn
          */
         template <StrictArithmetic U>
             requires StrictSignedness<T, U>
-        [[nodiscard]] constexpr PromotedValue_t<T, U> distSq(const Vec4<U>& rhs) const noexcept
+        [[nodiscard]] constexpr PromotedValue<T, U> distSq(const Vec4<U>& rhs) const noexcept
             requires StrictArithmetic<T>;
 
 
@@ -1127,7 +1127,7 @@ namespace flcn
          */
         template <StrictArithmetic U>
             requires StrictSignedness<T, U>
-        [[nodiscard]] constexpr PromotedValue_t<T, U> manhattanDist(const Vec4<U>& rhs) const noexcept
+        [[nodiscard]] constexpr PromotedValue<T, U> manhattanDist(const Vec4<U>& rhs) const noexcept
             requires StrictArithmetic<T>;
 
 
@@ -1145,7 +1145,7 @@ namespace flcn
          */
         template <StrictArithmetic U>
             requires StrictSignedness<T, U>
-        [[nodiscard]] constexpr PromotedValue_t<T, U> chebyshevDist(const Vec4<U>& rhs) const noexcept
+        [[nodiscard]] constexpr PromotedValue<T, U> chebyshevDist(const Vec4<U>& rhs) const noexcept
             requires StrictArithmetic<T>;
 
         /// @}

@@ -51,17 +51,17 @@ namespace flcn
      */
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    [[nodiscard]] constexpr PromotedValue_t<T, U> dot(const Vec2<T>& lhs, const Vec2<U>& rhs) noexcept;
+    [[nodiscard]] constexpr PromotedValue<T, U> dot(const Vec2<T>& lhs, const Vec2<U>& rhs) noexcept;
 
     /// @overload
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    [[nodiscard]] constexpr PromotedValue_t<T, U> dot(const Vec3<T>& lhs, const Vec3<U>& rhs) noexcept;
+    [[nodiscard]] constexpr PromotedValue<T, U> dot(const Vec3<T>& lhs, const Vec3<U>& rhs) noexcept;
 
     /// @overload
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
-    [[nodiscard]] constexpr PromotedValue_t<T, U> dot(const Vec4<T>& lhs, const Vec4<U>& rhs) noexcept;
+    [[nodiscard]] constexpr PromotedValue<T, U> dot(const Vec4<T>& lhs, const Vec4<U>& rhs) noexcept;
 
 
     /**
@@ -101,7 +101,7 @@ namespace flcn
      * @return The pseudo-cross product of the two vectors.
      */
     template <SignedStrictArithmetic T, SignedStrictArithmetic U>
-    [[nodiscard]] constexpr PromotedValue_t<T, U> cross(const Vec2<T>& lhs, const Vec2<U>& rhs) noexcept;
+    [[nodiscard]] constexpr PromotedValue<T, U> cross(const Vec2<T>& lhs, const Vec2<U>& rhs) noexcept;
 
 
     /**
