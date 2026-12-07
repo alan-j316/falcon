@@ -82,7 +82,7 @@ function(AddCompilerFlag Target Visibility Config)
         #-------------------
         # TEST PROGRAM RUNS
         #-------------------
-        message(STATUS "Running AVX512 Extension Tests")
+        message(STATUS "[Falcon]: Running AVX512 Extension Tests")
         try_run(
                 AVX512EX_RUNS
                 AVX512EX_COMPILES
@@ -94,13 +94,13 @@ function(AddCompilerFlag Target Visibility Config)
                 COMPILE_DEFINITIONS ${TEST_FLAG_AVX512EX}
         )
         if (AVX512EX_RUNS EQUAL 0)
-            message(STATUS "AVX512BW/VL/DQ detection success!")
+            message(STATUS "[Falcon]: AVX512BW/VL/DQ detection success!")
         else ()
-            message(STATUS "AVX512BW/VL/DQ detection failed!")
+            message(STATUS "[Falcon]: AVX512BW/VL/DQ detection failed!")
         endif ()
         #        message(WARNING "AVX512EX Status: ${AVX512EX_COMPILES}")
 
-        message(STATUS "Running AVX512 Foundation Tests")
+        message(STATUS "[Falcon]: Running AVX512 Foundation Tests")
         try_run(
                 AVX512F_RUNS
                 AVX512F_COMPILES
@@ -112,9 +112,9 @@ function(AddCompilerFlag Target Visibility Config)
                 COMPILE_DEFINITIONS ${TEST_FLAG_AVX512F}
         )
         if (AVX512F_RUNS EQUAL 0)
-            message(STATUS "AVX512F detection success!")
+            message(STATUS "[Falcon]: AVX512F detection success!")
         else ()
-            message(STATUS "AVX512F detection failed!")
+            message(STATUS "[Falcon]: AVX512F detection failed!")
         endif ()
 
         # AVX10 Has to be manually enabled
@@ -127,7 +127,7 @@ function(AddCompilerFlag Target Visibility Config)
         #                    RUN_OUTPUT_VARIABLE AVX10_RUN_OUTPUT
         #            )
 
-        message(STATUS "Running AVX2 Tests")
+        message(STATUS "[Falcon]: Running AVX2 Tests")
         try_run(
                 AVX2_RUNS
                 AVX2_COMPILES
@@ -139,12 +139,12 @@ function(AddCompilerFlag Target Visibility Config)
                 COMPILE_DEFINITIONS ${TEST_FLAG_AVX2}
         )
         if (AVX2_RUNS EQUAL 0)
-            message(STATUS "AVX2 detection success!")
+            message(STATUS "[Falcon]: AVX2 detection success!")
         else ()
-            message(STATUS "AVX2 detection failed!")
+            message(STATUS "[Falcon]: AVX2 detection failed!")
         endif ()
 
-        message(STATUS "Running AVX Tests")
+        message(STATUS "[Falcon]: Running AVX Tests")
         try_run(
                 AVX_RUNS
                 AVX_COMPILES
@@ -156,12 +156,12 @@ function(AddCompilerFlag Target Visibility Config)
                 COMPILE_DEFINITIONS ${TEST_FLAG_AVX}
         )
         if (AVX_RUNS EQUAL 0)
-            message(STATUS "AVX detection success!")
+            message(STATUS "[Falcon]: AVX detection success!")
         else ()
-            message(STATUS "AVX detection failed!")
+            message(STATUS "[Falcon]: AVX detection failed!")
         endif ()
 
-        message(STATUS "Running SSE4 Tests")
+        message(STATUS "[Falcon]: Running SSE4 Tests")
         try_run(
                 SSE4_RUNS
                 SSE4_COMPILES
@@ -173,12 +173,12 @@ function(AddCompilerFlag Target Visibility Config)
                 COMPILE_DEFINITIONS ${TEST_FLAG_SSE4}
         )
         if (SSE4_RUNS EQUAL 0)
-            message(STATUS "SSE4 detection success!")
+            message(STATUS "[Falcon]: SSE4 detection success!")
         else ()
-            message(STATUS "SSE4 detection failed!")
+            message(STATUS "[Falcon]: SSE4 detection failed!")
         endif ()
 
-        message(STATUS "Running SSE2 Tests")
+        message(STATUS "[Falcon]: Running SSE2 Tests")
         try_run(
                 SSE2_RUNS
                 SSE2_COMPILES
@@ -190,12 +190,12 @@ function(AddCompilerFlag Target Visibility Config)
                 COMPILE_DEFINITIONS ${TEST_FLAG_SSE2}
         )
         if (SSE2_RUNS EQUAL 0)
-            message(STATUS "SSE2 detection success!")
+            message(STATUS "[Falcon]: SSE2 detection success!")
         else ()
-            message(STATUS "SSE2 detection failed!")
+            message(STATUS "[Falcon]: SSE2 detection failed!")
         endif ()
 
-        message(STATUS "Running ARM Neon Tests")
+        message(STATUS "[Falcon]: Running ARM Neon Tests")
         try_run(
                 NEON_RUNS
                 NEON_COMPILES
@@ -205,18 +205,18 @@ function(AddCompilerFlag Target Visibility Config)
                 "-DCMAKE_CXX_STANDARD=17"
         )
         if (NEON_RUNS EQUAL 0)
-            message(STATUS "Neon detection success!")
+            message(STATUS "[Falcon]: Neon detection success!")
         else ()
-            message(STATUS "Neon detection failed!")
+            message(STATUS "[Falcon]: Neon detection failed!")
         endif ()
 
 
-        # message(STATUS "COMPILATION")
-        # message(STATUS "SSE2 ${SSE2_COMPILES}")
-        # message(STATUS "SSE4 ${SSE4_COMPILES}")
-        # message(STATUS "AVX ${AVX_COMPILES}")
-        # message(STATUS "AVX2 ${AVX2_COMPILES}")
-        # message(STATUS "AVX512 ${AVX512F_COMPILES}")
+        # message(STATUS "[Falcon]: COMPILATION")
+        # message(STATUS "[Falcon]: SSE2 ${SSE2_COMPILES}")
+        # message(STATUS "[Falcon]: SSE4 ${SSE4_COMPILES}")
+        # message(STATUS "[Falcon]: AVX ${AVX_COMPILES}")
+        # message(STATUS "[Falcon]: AVX2 ${AVX2_COMPILES}")
+        # message(STATUS "[Falcon]: AVX512 ${AVX512F_COMPILES}")
         #-----------------------------------------------
         # CONFIGURING CONFIG FLAG BASED ON PROGRAM RUNS
         #-----------------------------------------------
@@ -247,23 +247,23 @@ function(AddCompilerFlag Target Visibility Config)
     if (Config STREQUAL "FALCON_ENABLE_AVX512EX")
         set(MSVCCompilerFlag "/arch:AVX512")
         set(CompilerFlag "-mavx512f;-mavx512cd;-mavx512bw;-mavx512dq;-mavx512vl;-mavx512vbmi2;-mavx512fp16;")
-        message(STATUS "Turned on AVX512BW/DQ/VL")
+        message(STATUS "[Falcon]: Turned on AVX512BW/DQ/VL")
     elseif (Config STREQUAL "FALCON_ENABLE_AVX512F")
         set(MSVCCompilerFlag "/arch:AVX512")
         set(CompilerFlag "-mavx512f")
-        message(STATUS "Turned on AVX512F")
+        message(STATUS "[Falcon]: Turned on AVX512F")
     elseif (Config STREQUAL "FALCON_ENABLE_AVX10")
         set(MSVCCompilerFlag "/arch:AVX10.1")
         set(CompilerFlag "-mavx10.1")
-        message(STATUS "Turned on AVX10")
+        message(STATUS "[Falcon]: Turned on AVX10")
     elseif (Config STREQUAL "FALCON_ENABLE_AVX2")
         set(MSVCCompilerFlag "/arch:AVX2")
         set(CompilerFlag "-mavx2")
-        message(STATUS "Turned on AVX2")
+        message(STATUS "[Falcon]: Turned on AVX2")
     elseif (Config STREQUAL "FALCON_ENABLE_AVX")
         set(MSVCCompilerFlag "/arch:AVX")
         set(CompilerFlag "-mavx")
-        message(STATUS "Turned on AVX")
+        message(STATUS "[Falcon]: Turned on AVX")
     elseif (Config STREQUAL "FALCON_ENABLE_SSE4")
         check_cxx_compiler_flag("/arch:SSE4.2" COMPILER_SUPPORTS_SSE4)
         if (COMPILER_SUPPORTS_SSE4)
@@ -272,16 +272,16 @@ function(AddCompilerFlag Target Visibility Config)
             list(APPEND CompilerFlags "/arch:AVX")
         endif ()
         set(CompilerFlag "-msse4.2")
-        message(STATUS "Turned on SSE4.2")
+        message(STATUS "[Falcon]: Turned on SSE4.2")
     elseif (Config STREQUAL "FALCON_ENABLE_SSE2")
         set(MSVCCompilerFlag "/arch:SSE2")
         set(CompilerFlag "-msse2")
-        message(STATUS "Turned on SSE2")
+        message(STATUS "[Falcon]: Turned on SSE2")
     elseif (Config STREQUAL "FALCON_ENABLE_NEON")
         # AARCH64 comes with Neon Mandatory so need to switch flags
-        message(STATUS "Turned on ARM Neon")
+        message(STATUS "[Falcon]: Turned on ARM Neon")
     elseif (Config STREQUAL "FALCON_DISABLE_SIMD")
-        message(STATUS "SIMD is disabled.")
+        message(STATUS "[Falcon]: SIMD is disabled.")
     else ()
         message(WARNING "Unsupported SIMD Flag. Refer docs for supported flags, or use 'AUTO' for automatically detecting based on system.")
         return() # Returning so that the flag will not get added!
@@ -309,12 +309,12 @@ function(AddCompilerFlag Target Visibility Config)
                 elseif (ARCH_NATIVE_FLAG_SUPPORTED)
                     set(TEST_FLAG_FMA "-mavx;-march=native")
                 else ()
-                    message(STATUS "Compiler doesn't support FMA flags. FMA disabled.")
+                    message(STATUS "[Falcon]: Compiler doesn't support FMA flags. FMA disabled.")
                 endif ()
             endif ()
 
             if (TEST_FLAG_FMA)
-                message(STATUS "Running FMA Extension Tests")
+                message(STATUS "[Falcon]: Running FMA Extension Tests")
                 try_run(
                         FMA_RUNS
                         FMA_COMPILES
@@ -327,9 +327,9 @@ function(AddCompilerFlag Target Visibility Config)
                 )
                 # Turn appropriate FMA Flags if supported
                 if (FMA_RUNS EQUAL 0)
-                    message(STATUS "FMA detection success!")
+                    message(STATUS "[Falcon]: FMA detection success!")
                 else ()
-                    message(STATUS "FMA detection failed!")
+                    message(STATUS "[Falcon]: FMA detection failed!")
                 endif ()
                 if (FMA_RUNS EQUAL 0)
                     set(FMA_Config FALCON_ENABLE_FMA)
@@ -361,7 +361,7 @@ function(AddCompilerFlag Target Visibility Config)
             string(APPEND CompilerFlag ";-mfma4")
         endif ()
     else ()
-        message(STATUS "FMA disabled since SIMD was disabled")
+        message(STATUS "[Falcon]: FMA disabled since SIMD was disabled")
     endif ()
 
 

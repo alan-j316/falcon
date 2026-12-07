@@ -12,14 +12,14 @@ if (CLANG_FORMATTER)
         add_custom_target(${PROJECT_NAME}-Format
                 COMMAND "${CLANG_FORMATTER}" -i -style=file ${ALL_SOURCE_FILES}
                 WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
-                COMMENT "Formatting source files..."
+                COMMENT "[Falcon]: Formatting source files..."
                 VERBATIM
         )
         set_target_properties(${PROJECT_NAME}-Format PROPERTIES FOLDER ${DevToolsDir})
     else ()
-        message(STATUS "No source files found for formatting.")
+        message(STATUS "[Falcon]: No source files found for formatting.")
     endif ()
 
 else ()
-    message(WARNING "clang-format not found")
+    message(WARNING "[Falcon]: clang-format not found")
 endif ()

@@ -25,7 +25,6 @@ target_precompile_headers(
         <cstddef>
         <type_traits>
 )
-
 target_link_libraries(FalconCoreTests PRIVATE FalconTestSetup Falcon::Falcon)
 
 if (FALCON_COMBINED_TEST_RUN)
@@ -33,3 +32,5 @@ if (FALCON_COMBINED_TEST_RUN)
 else ()
     gtest_discover_tests(FalconCoreTests DISCOVERY_MODE POST_BUILD DISCOVERY_TIMEOUT 180)
 endif ()
+
+CopyASanDllToTarget(FalconCoreTests)

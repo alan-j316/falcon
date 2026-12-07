@@ -28,3 +28,5 @@ if (FALCON_COMBINED_TEST_RUN)
 else ()
     gtest_discover_tests(FalconMathCommonTests DISCOVERY_MODE POST_BUILD DISCOVERY_TIMEOUT 180)
 endif ()
+
+CopyASanDllToTarget(FalconMathCommonTests)

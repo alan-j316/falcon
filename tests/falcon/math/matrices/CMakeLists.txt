@@ -99,3 +99,6 @@ else ()
     gtest_discover_tests(FalconMathMatrixTests DISCOVERY_MODE POST_BUILD DISCOVERY_TIMEOUT 180)
     gtest_discover_tests(FalconMathMatrixDeathTests DISCOVERY_MODE POST_BUILD DISCOVERY_TIMEOUT 180)
 endif ()
+
+CopyASanDllToTarget(FalconMathMatrixTests)
+CopyASanDllToTarget(FalconMathMatrixDeathTests)

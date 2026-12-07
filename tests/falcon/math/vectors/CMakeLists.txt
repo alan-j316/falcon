@@ -142,6 +142,7 @@ else ()
     gtest_discover_tests(FalconMathVectorTests DISCOVERY_MODE POST_BUILD DISCOVERY_TIMEOUT 180)
     gtest_discover_tests(FalconMathVectorDeathTests DISCOVERY_MODE POST_BUILD DISCOVERY_TIMEOUT 180)
 endif ()
-
+CopyASanDllToTarget(FalconMathVectorTests)
+CopyASanDllToTarget(FalconMathVectorDeathTests)
 
 
