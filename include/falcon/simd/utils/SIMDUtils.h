@@ -113,7 +113,7 @@ namespace flcn::simd
         static_assert(std::has_single_bit(sizeof...(Mask)));
         static_assert(sizeof...(Mask) >= 2);
 
-        constexpr bool maskArr[]{ Mask... };
+        constexpr bool maskArr[]{ Mask... }; // NOLINT
         // Creates the mask with appropriate shifts.
         // We create a mask by selecting an appropriate mask (0b11..11 if true, 0b0 otherwise)
         // and shifting by width required per mask for saturating the full 32-bits.
@@ -163,7 +163,7 @@ namespace flcn::simd
     // TODO: Make it more generalized later(2, 4, 8, 16...) and various types.
     // TODO: Update typename to Blend128_t?
     /**
-     * @brief Expand a 32-bit BlendMask into 128-bit integer by performing bit expansion.
+     * @brief Expand a 32-bit BlendMask into 128-bit integer by performing a bit of expansion.
      *        For e.g: When `10` is expanded, we get `1111 0000`.
      *
      * @param[in] mask The 32-bit mask to expand/unfold.
@@ -176,11 +176,11 @@ namespace flcn::simd
             constexpr size_t falseMask = 0b0000ULL;
             // For performing the expansion we can mask extract each bit and expand the bit value by 4,
             // and shift it into place.
-#define __FLCN_EXP4_MASKED_EXTRACT (0b1ULL << (Index + Offset))
-            return ((((mask & __FLCN_EXP4_MASKED_EXTRACT) == __FLCN_EXP4_MASKED_EXTRACT ? trueMask : falseMask)
+#define FLCN_EXP4_MASKED_EXTRACT (0b1ULL << (Index + Offset))
+            return ((((mask & FLCN_EXP4_MASKED_EXTRACT) == FLCN_EXP4_MASKED_EXTRACT ? trueMask : falseMask)
                      << (Index * 4)) |
                     ...);
-#undef __FLCN_EXP4_MASKED_EXTRACT
+#undef FLCN_EXP4_MASKED_EXTRACT
         };
 
         return u128{ .upper = expandByFour(16, std::make_index_sequence<16>{}),
@@ -201,11 +201,11 @@ namespace flcn::simd
             constexpr size_t falseMask = 0x00;
 // For performing the expansion we can mask extract each bit and expand the bit value by 8,
 // and shift it into place.
-#define __FLCN_EXP8_MASKED_EXTRACT (0b1ULL << (Index + Offset))
-            return ((((mask & __FLCN_EXP8_MASKED_EXTRACT) == __FLCN_EXP8_MASKED_EXTRACT ? trueMask : falseMask)
+#define FLCN_EXP8_MASKED_EXTRACT (0b1ULL << (Index + Offset))
+            return ((((mask & FLCN_EXP8_MASKED_EXTRACT) == FLCN_EXP8_MASKED_EXTRACT ? trueMask : falseMask)
                      << (Index * 8)) |
                     ...);
-#undef __FLCN_EXP8_MASKED_EXTRACT
+#undef FLCN_EXP8_MASKED_EXTRACT
         };
 
         // Take each 8 bit(8 iterations index sequence) and offset each by 8 bits to get the next quad part.
@@ -230,13 +230,14 @@ namespace flcn::simd
             constexpr size_t falseMask = 0b00ULL;
 // For performing the expansion we can mask extract each bit and expand the bit value by 2,
 // and shift it into place.
-#define __FLCN_EXP2_MASKED_EXTRACT (0b1ULL << (Index + Offset))
-            return ((((mask & __FLCN_EXP2_MASKED_EXTRACT) == __FLCN_EXP2_MASKED_EXTRACT ? trueMask : falseMask)
+#define FLCN_EXP2_MASKED_EXTRACT (0b1ULL << (Index + Offset))
+            return ((((mask & FLCN_EXP2_MASKED_EXTRACT) == FLCN_EXP2_MASKED_EXTRACT ? trueMask : falseMask)
                      << (Index * 2)) |
                     ...);
-#undef __FLCN_EXP2_MASKED_EXTRACT
+#undef FLCN_EXP2_MASKED_EXTRACT
         };
 
+        // NOLINTNEXTLINE
         return expandByTwo(0, std::make_index_sequence<32>{});
     }
 
@@ -264,12 +265,12 @@ namespace flcn::simd
         // For compression, we only regard the Least Significant Bit(LSB) from each of groups
         // and then shift them into place.
         // 1111 0000 1111 1111 -> 0000 0000 0000 1011(pack to 4-bits, showing 16-bit for simplicity)
-#define _FLCN_BIT_EXTRACT (mask & (0x1U << (Index * groupSize)))
+#define FLCN_BIT_EXTRACT (mask & (0x1U << (Index * groupSize)))
         const auto compress = [&]<size_t... Index>(std::index_sequence<Index...>) {
-            return ((_FLCN_BIT_EXTRACT >> ((groupSize - 1) * Index)) | ...);
+            return ((FLCN_BIT_EXTRACT >> ((groupSize - 1) * Index)) | ...);
         };
 
-#undef _FLCN_BIT_EXTRACT
+#undef FLCN_BIT_EXTRACT
         return static_cast<BlendMask32_t>(compress(std::make_index_sequence<N>{}));
     }
 

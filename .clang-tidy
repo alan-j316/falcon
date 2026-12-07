@@ -9,6 +9,8 @@ HeaderFilterRegex: ""
 ExcludeHeaderFilterRegex: ""
 FormatStyle: none
 CheckOptions:
+  - { key: bugprone-easily-swappable-parameters.MinimumLength, value: 3 }
+
   - { key: readability-identifier-naming.DefaultCase, value: camelBack }
   - { key: readability-identifier-naming.NamespaceCase, value: lower_case }
 
