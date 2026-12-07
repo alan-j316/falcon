@@ -28,7 +28,6 @@ if (WIN32 AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
             OUTPUT_STRIP_TRAILING_WHITESPACE
             RESULT_VARIABLE CLANG_CMD_RESULT
     )
-
     if (CLANG_CMD_RESULT EQUAL 0)
         message(STATUS "[Falcon]: Resolved file path: ${CLANG_DLL_FILE_PATH}")
     else ()

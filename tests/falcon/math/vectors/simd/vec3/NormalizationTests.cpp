@@ -18,6 +18,7 @@
 #include "NormalizationTestFixture.h"
 
 
+
 /**************************************
  *        NORMALIZATION TESTS         *
  **************************************/

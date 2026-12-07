@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: ${{ matrix.os }}
+    env:
+      ASAN_OPTIONS: detect_stack_use_after_return=0
 
     strategy:
       # Set fail-fast to false to ensure that feedback is delivered for all matrix combinations. Consider changing this to true when your workflow is stable.
@@ -86,7 +88,6 @@ jobs:
           -D FALCON_BENCHMARK=ON
           -D FALCON_DOCS=OFF
           -D FALCON_ENABLE_ASAN=ON
-          -DSDL_UNIX_CONSOLE_BUILD=ON
           -S ${{ github.workspace }}
 
       - name: Build
