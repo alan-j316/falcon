@@ -21,6 +21,7 @@ _Requires C++20 or above_
 - **FALCON_STRICT_MODE**: Enables Strict Warnings, treating warnings as errors.
 - **FALCON_ASAN**: Enables Address Sanitizer in Strict Mode.
 - **FALCON_FORCE_LEFT_HANDED**: Switches Library to use Left Handed Coordinate System (Right-Handed by default).
+- **FALCON_FORCE_HADD_INTRIN**: Enable Native HAdd x86 intrinsics, which can be slower than the given implementation.
 
 ### Testing and Benchmarks
 
