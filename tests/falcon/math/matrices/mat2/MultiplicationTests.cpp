@@ -12,10 +12,7 @@
 #include "Mat2TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat2x2_Multiplication
- * @{
- */
+
 
 namespace
 {
@@ -542,4 +539,4 @@ TEST(Mat2MatrixMultiplicationTests, TimesEqualsOperator_EnsuresMinimalPrecisionL
 }
 
 
-/** @} */
+

@@ -15,10 +15,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat4x2_String_Repr
- * @{
- */
+
 
 namespace
 {
@@ -82,4 +79,4 @@ TEST_F(Mat4x2StringRepresentationTests, DoublePrecisionFloatingPointMatrix_Retur
               "|0.000000000000000 5.750000000000000|\n");
 }
 
-/** @} */
+

@@ -14,10 +14,7 @@
 #include <numbers>
 
 
-/**
- * @addtogroup T_Falcon_Mat4x4_Transforms
- * @{
- */
+
 
 namespace
 {
@@ -90,4 +87,4 @@ TYPED_TEST(Mat4TranslationTests, Scalars_ReturnsAValid3DTranslationMatrix)
                                                          this->translationVec[2]));
 }
 
-/** @} */
+

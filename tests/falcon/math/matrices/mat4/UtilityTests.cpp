@@ -12,10 +12,7 @@
 #include "Mat4TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat4x4_Utils
- * @{
- */
+
 
 namespace
 {
@@ -262,4 +259,4 @@ TYPED_TEST(Mat4UtilsIntTests, StaticWrapper_HasNaN_ReturnsFalseForIntegrals)
     EXPECT_FALSE(flcn::Mat4<TypeParam>::hasNaN(flcn::Mat4(value, value, value, value)));
 }
 
-/** @} */
+

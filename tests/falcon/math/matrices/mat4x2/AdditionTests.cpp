@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat4x2_Addition
- * @{
- */
+
 
 namespace
 {
@@ -117,4 +114,4 @@ TEST(Mat4x2AdditionTests, PlusEqualsOperator_MixedType_DoesNotPromoteType)
     static_assert(std::is_same_v<decltype(mat1)::ValueType, float>);
 }
 
-/** @} */
+

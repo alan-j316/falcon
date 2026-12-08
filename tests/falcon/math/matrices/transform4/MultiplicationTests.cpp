@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Transform4_Multiplication
- * @{
- */
+
 
 namespace
 {
@@ -274,4 +271,4 @@ TEST(Transform4TransformMultiplicationTests, TimesEqualOperator_MixedTypes_DoesN
     static_assert(std::is_same_v<decltype(transformA)::ValueType, int>);
 }
 
-/** @} */
+

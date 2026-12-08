@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat4x3_Type_Conv
- * @{
- */
+
 
 /**************************************
  *           STATIC TESTS             *
@@ -86,4 +83,4 @@ TEST(Mat4x3TypeConversionTests, ConversionCtor_DemotesType)
     static_assert(std::is_same_v<decltype(mat2)::ValueType, float>);
 }
 
-/** @} */
+

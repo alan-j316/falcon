@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat2x2_Trace
- * @{
- */
+
 
 namespace
 {
@@ -77,4 +74,4 @@ TYPED_TEST(Mat2TraceTests, ReturnsSumOfDiagonalElements) { EXPECT_MAG_EQ(this->_
 TYPED_TEST(Mat2TraceTests, StaticWrapper_ReturnsSumOfDiagonalElements)
 { EXPECT_MAG_EQ(this->_expectedSum, flcn::Mat2<TypeParam>::trace(this->_mat)); }
 
-/** @} */
+

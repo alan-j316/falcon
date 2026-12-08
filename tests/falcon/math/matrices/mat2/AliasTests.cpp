@@ -14,12 +14,6 @@
 #include <cstdint>
 
 
-
-/**
- * @addtogroup T_Falcon_Mat2x2_Alias
- * @{
- */
-
 namespace
 {
     /** @test Verify @ref flcn::Mat2b has `int8_t` ValueType. */
@@ -65,4 +59,4 @@ namespace
 
 } // namespace
 
-/** @} */
+

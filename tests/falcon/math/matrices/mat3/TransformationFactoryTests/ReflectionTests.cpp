@@ -11,10 +11,7 @@
 
 #include "../Mat3TestSetup.h"
 
-/**
- * @addtogroup T_Falcon_Mat3x3_Transforms
- * @{
- */
+
 
 
 namespace
@@ -301,4 +298,4 @@ TYPED_TEST(Mat3ReflectionTests, PlaneNormalReflection_Z_ReturnsXYReflectionMatri
 TYPED_TEST(Mat3ReflectionArbitraryPlaneTests, ReturnsCorrectReflectionMatrix)
 { EXPECT_MAT_EQ(this->_expectedNormReflect, flcn::Mat3<TypeParam>::makeReflection(this->_norm)); }
 
-/** @} */
+

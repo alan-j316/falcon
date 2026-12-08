@@ -15,10 +15,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat3x2_Alias
- * @{
- */
+
 
 /** @test Verify that flcn::Mat3x2[] are alias wrappers for integral and floating-point 4D matrix. */
 namespace
@@ -66,4 +63,4 @@ namespace
 
 } // namespace
 
-/** @} */
+

@@ -26,12 +26,6 @@
 
 namespace testutils
 {
-
-    /**
-     * @addtogroup Vector_Utils
-     * @{
-     */
-
     /**
      * @brief Perform a component-wise equality comparison between two vectors of the same dimensions.
      *
@@ -412,7 +406,5 @@ namespace testutils
             EXPECT_TRUE(std::isinf((vec).x()) && std::signbit((vec).x())); \
             EXPECT_TRUE(std::isinf((vec).y()) && std::signbit((vec).y()));
     // clang-format on
-
-    /** @} */
 
 } // namespace testutils

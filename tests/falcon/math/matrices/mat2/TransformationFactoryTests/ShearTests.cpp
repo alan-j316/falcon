@@ -12,10 +12,7 @@
 #include "../Mat2TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat2x2_Transforms
- * @{
- */
+
 
 namespace
 {
@@ -87,4 +84,4 @@ TYPED_TEST(Mat2ShearTests, ShearX_ReturnsAValid2DShearMatrix)
 TYPED_TEST(Mat2ShearTests, ShearY_ReturnsAValid2DShearMatrix)
 { EXPECT_MAT_EQ(this->_shearY, flcn::Mat2<TypeParam>::makeShearY(this->_shearFactor)); }
 
-/** @} */
+

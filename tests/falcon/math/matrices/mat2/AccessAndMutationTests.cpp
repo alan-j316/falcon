@@ -12,10 +12,7 @@
 #include "Mat2TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat2x2_Access
- * @{
- */
+
 
 namespace
 {
@@ -108,4 +105,4 @@ TEST(Mat2MutationTests, ColumnsCanBeMutatedUsingIndex)
     EXPECT_VEC_EQ(col1, mat[1]);
 }
 
-/** @} */
+

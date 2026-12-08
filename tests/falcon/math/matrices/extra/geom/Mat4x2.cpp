@@ -21,10 +21,7 @@ using namespace testutils;
 
 
 
-/**
- * @addtogroup T_Falcon_Mat4x2_Geom
- * @{
- */
+
 
 namespace
 {
@@ -135,4 +132,4 @@ TYPED_TEST(Mat4x2GeometricOpsTests, 4DRowVectorTimesMat4x2_ReturnsAValid2DRowVec
     }
 }
 
-/** @} */
+

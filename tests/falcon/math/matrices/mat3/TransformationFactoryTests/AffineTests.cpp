@@ -15,10 +15,7 @@
 #include <falcon/math/matrices/Mat2.h>
 
 
-/**
- * @addtogroup T_Falcon_Mat3x3_Transforms
- * @{
- */
+
 
 namespace
 {
@@ -87,4 +84,4 @@ namespace
 TYPED_TEST(Mat3AffineTests, ReturnsCombinedLinearTransformAndTranslation)
 { EXPECT_MAT_EQ(this->_expectedMat, flcn::Mat3<TypeParam>::makeAffine(this->_linearTransform, this->_translation)); }
 
-/** @} */
+

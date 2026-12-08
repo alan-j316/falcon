@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat4x4_Transforms
- * @{
- */
+
 
 namespace
 {
@@ -395,4 +392,4 @@ TYPED_TEST(Mat4FloatRotationTests, AxisAligned_NonOriginCenter_ReturnsAValidRota
 }
 
 
-/** @} */
+

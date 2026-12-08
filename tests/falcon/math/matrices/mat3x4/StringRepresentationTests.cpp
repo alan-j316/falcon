@@ -15,10 +15,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat3x4_String_Repr
- * @{
- */
+
 
 namespace
 {
@@ -87,4 +84,4 @@ TEST_F(Mat3x4StringRepresentationTests, DoublePrecisionFloatingPointMatrix_Retur
               "|0.234578977700000 5.912384912300000 12.123948213000000 5.191238400000000|\n");
 }
 
-/** @} */
+

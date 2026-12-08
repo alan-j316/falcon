@@ -13,10 +13,7 @@
 #include "../Mat3TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat3x3_Transforms
- * @{
- */
+
 namespace
 {
     /**************************************
@@ -188,4 +185,4 @@ TYPED_TEST(Mat3ScaleFactoryDirectionVectorIntTests, YAxis_ReturnsIdentityMatrixW
 TYPED_TEST(Mat3ScaleFactoryDirectionVectorIntTests, ZAxis_ReturnsIdentityMatrixWithScaleAppliedAlongTheThirdRow)
 { EXPECT_MAT_EQ(this->_expectedMatZ, flcn::Mat3<TypeParam>::makeScale(this->_scale, this->_zAxis)); }
 
-/** @} */
+

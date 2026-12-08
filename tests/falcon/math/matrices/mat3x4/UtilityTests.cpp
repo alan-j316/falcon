@@ -12,10 +12,7 @@
 #include "Mat3x4TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat3x4_Utils
- * @{
- */
+
 
 namespace
 {
@@ -262,4 +259,4 @@ TYPED_TEST(Mat3x4UtilsIntTests, StaticWrapper_HasNaN_ReturnsFalseForIntegrals)
         flcn::Mat3x4(value, value, value, value, value, value, value, value, value, value, value, value)));
 }
 
-/** @} */
+

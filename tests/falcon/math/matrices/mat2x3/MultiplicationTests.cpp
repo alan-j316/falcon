@@ -11,10 +11,7 @@
 
 #include "Mat2x3TestSetup.h"
 
-/**
- * @addtogroup T_Falcon_Mat2x3_Multiplication
- * @{
- */
+
 
 namespace
 {
@@ -201,4 +198,4 @@ TEST(Mat2x3ScalarMultiplicationTests, TimesEqualsOperator_MixedType_EnsuresMinim
     EXPECT_MAT_EQ(expected, mat);
 }
 
-/** @} */
+

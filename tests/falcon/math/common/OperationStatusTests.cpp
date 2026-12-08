@@ -33,10 +33,6 @@ namespace
 } // namespace
 
 
-/**
- * @addtogroup T_Op_Status
- * @{
- */
 
 TEST_P(OperationStatusMappingTests, GetStatusMessage_ReturnsCorrectMessage)
 {
@@ -53,5 +49,3 @@ INSTANTIATE_TEST_SUITE_P(
                       OperationStatusMappingParams{ flcn::OperationStatus::NANOPERAND,
                                                     "Failure: NaN operand encountered" },
                       OperationStatusMappingParams{ static_cast<flcn::OperationStatus>(7), "Failure: Unknown error" }));
-
-/** @} */

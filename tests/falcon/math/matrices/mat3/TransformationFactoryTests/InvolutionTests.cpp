@@ -13,10 +13,7 @@
 #include "../Mat3TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat3x3_Transforms
- * @{
- */
+
 
 namespace
 {
@@ -119,4 +116,4 @@ TYPED_TEST(Mat3InvolutionFactoryIntTests, YAxis_ReturnsIdentityMatrixWithNegated
 TYPED_TEST(Mat3InvolutionFactoryIntTests, ZAxis_IdentityMatrixWithNegatedXAndY)
 { EXPECT_MAT_EQ(this->_expectedInvolutionZ, flcn::Mat3<TypeParam>::makeInvolution(this->_zAxis)); }
 
-/** @} */
+

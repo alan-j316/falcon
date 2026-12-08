@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat4x2_Utils
- * @{
- */
+
 
 namespace
 {
@@ -199,4 +196,4 @@ TYPED_TEST(Mat4x2IntegralUtilityTests, StaticWrapper_HasNaN_ReturnsFalseForInteg
     EXPECT_FALSE(flcn::Mat4x2<TypeParam>::hasNaN(flcn::Mat4x2(value, value, value, value, value, value, value, value)));
 }
 
-/** @} */
+

@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat4x4_Constant
- * @{
- */
+
 
 namespace
 {
@@ -98,4 +95,4 @@ TYPED_TEST(Mat4ConstantsTests, Identity_ReturnsIdentityMatrix)
 
 TYPED_TEST(Mat4ConstantsTests, Zero_ReturnsZeroMatrix) { EXPECT_MAT_ZERO(flcn::Mat4<TypeParam>::zero()); }
 
-/** @} */
+

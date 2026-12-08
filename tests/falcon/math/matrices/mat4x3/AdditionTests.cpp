@@ -13,10 +13,7 @@
 #include "Mat4x3TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat4x3_Addition
- * @{
- */
+
 
 namespace
 {
@@ -118,4 +115,4 @@ TEST(Mat4x3AdditionTests, PlusEqualsOperator_MixedType_DoesNotPromoteType)
     static_assert(std::is_same_v<decltype(mat1)::ValueType, float>);
 }
 
-/** @} */
+

@@ -11,10 +11,7 @@
 
 #include "Mat4TestSetup.h"
 
-/**
- * @addtogroup T_Falcon_Mat4x4_Access
- * @{
- */
+
 
 namespace
 {
@@ -181,4 +178,4 @@ TEST(Mat4MutationTests, ColumnsCanBeMutatedUsingIndex)
     EXPECT_VEC_EQ(col3, mat[3]);
 }
 
-/** @} */
+

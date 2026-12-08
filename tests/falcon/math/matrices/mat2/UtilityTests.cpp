@@ -12,10 +12,7 @@
 #include "Mat2TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat2x2_Utils
- * @{
- */
+
 
 namespace
 {
@@ -175,4 +172,4 @@ TYPED_TEST(Mat2UtilsIntTests, StaticWrapper_HasNaN_ReturnsFalseForIntegralMatrix
     EXPECT_FALSE(flcn::Mat2<TypeParam>::hasNaN(flcn::Mat2(value, value)));
 }
 
-/** @} */
+

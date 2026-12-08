@@ -11,10 +11,7 @@
 
 #include "Mat2TestSetup.h"
 
-/**
- * @addtogroup T_Falcon_Mat2x2_Constant
- * @{
- */
+
 
 namespace
 {
@@ -65,4 +62,4 @@ TYPED_TEST(Mat2ConstantsTests, Identity_ReturnsIdentityMatrix) { EXPECT_MAT_IDEN
 
 TYPED_TEST(Mat2ConstantsTests, Zero_ReturnsZeroMatrix) { EXPECT_MAT_ZERO(flcn::Mat2<TypeParam>::zero()); }
 
-/** @} */
+

@@ -12,10 +12,7 @@
 #include "Mat4TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat4x4_Multiplication
- * @{
- */
+
 
 namespace
 {
@@ -644,4 +641,4 @@ TEST(Mat4MultiplicationTests, TimesEqualsOperator_EnsuresMinimalPrecisionLoss)
     EXPECT_MAT_EQ(expectedMatrix, matA);
 }
 
-/** @} */
+

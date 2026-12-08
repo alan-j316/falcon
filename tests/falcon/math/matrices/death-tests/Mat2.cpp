@@ -18,10 +18,7 @@
 
 #ifdef ENABLE_DEBUG_TESTS
 
-/**
- * @addtogroup T_Falcon_Mat2x2_Assertion
- * @{
- */
+
 
 namespace
 {
@@ -169,7 +166,7 @@ TEST_P(Mat2InverseNaNTests, StaticWrapper_Inverse_TriggersAssertionInDebugMode)
     EXPECT_DEBUG_DEATH(static_cast<void>(flcn::Mat2<float>::inverse(matrix)), "");
 }
 
-/** @} */
+
 
 #endif
 

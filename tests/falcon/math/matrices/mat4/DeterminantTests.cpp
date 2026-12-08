@@ -14,10 +14,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat4x4_Det
- * @{
- */
+
 
 namespace
 {
@@ -120,4 +117,4 @@ TEST_P(SingularMat4DeterminantTests, StaticWrapper_SingularMatrixReturnsZero)
     EXPECT_MAG_EQ(0.0f, flcn::Mat4<float>::determinant(matrix));
 }
 
-/** @} */
+

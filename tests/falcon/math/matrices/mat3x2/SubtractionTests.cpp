@@ -12,10 +12,7 @@
 #include "Mat3x2TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat3x2_Subtraction
- * @{
- */
+
 
 namespace
 {
@@ -109,4 +106,4 @@ TEST(Mat3x2SubtractionTests, MinusEqualsOperator_MixedType_DoesNotPromoteType)
     static_assert(std::is_same_v<decltype(mat1)::ValueType, float>);
 }
 
-/** @} */
+

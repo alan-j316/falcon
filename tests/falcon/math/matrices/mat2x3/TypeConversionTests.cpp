@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat2x3_Type_Conv
- * @{
- */
+
 
 namespace
 {
@@ -80,4 +77,4 @@ TEST(Mat2x3ConversionConstructorTests, ConversionCtor_DemotesType)
     static_assert(std::is_same_v<decltype(mat2)::ValueType, float>);
 }
 
-/** @} */
+

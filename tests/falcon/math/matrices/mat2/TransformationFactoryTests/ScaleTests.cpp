@@ -13,10 +13,7 @@
 #include "../Mat2TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat2x2_Transforms
- * @{
- */
+
 namespace
 {
     /**************************************
@@ -107,4 +104,4 @@ TYPED_TEST(Mat2NonUniformScaleFactoryTests, ReturnsValidScaleMatrix)
 { EXPECT_MAT_EQ(this->_expectedMat, flcn::Mat2<TypeParam>::makeScale(this->_scaleX, this->_scaleY)); }
 
 
-/** @} */
+

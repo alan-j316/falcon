@@ -14,10 +14,7 @@
 #include <sstream>
 
 
-/**
- * @addtogroup T_Falcon_Mat4x3_String_Repr
- * @{
- */
+
 
 namespace
 {
@@ -84,4 +81,4 @@ TEST_F(Mat4x3StringRepresentationTests, DoublePrecisionFloatingPointMatrix_Retur
               "|2.000000000000000 3.000000000000000 1.125000000000000|\n");
 }
 
-/** @} */
+

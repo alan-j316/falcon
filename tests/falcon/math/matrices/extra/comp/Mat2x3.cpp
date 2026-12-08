@@ -20,10 +20,7 @@ using namespace testutils;
 
 
 
-/**
- * @addtogroup T_Falcon_Mat2x3_Comp
- * @{
- */
+
 
 namespace
 {
@@ -208,4 +205,4 @@ TYPED_TEST(Mat2x3CompositionTests, Mat2x2TimesMat2x3_ReturnsAValid2x3Matrix)
 }
 
 
-/** @} */
+

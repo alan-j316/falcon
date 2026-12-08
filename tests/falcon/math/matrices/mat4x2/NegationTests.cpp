@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat4x2_Negation
- * @{
- */
+
 
 namespace
 {
@@ -80,4 +77,4 @@ TYPED_TEST(Mat4x2NegationTests, ReturnsElementWiseNegatedMatrix)
     EXPECT_MAT_EQ(this->_expectedMat, negMat);
 }
 
-/** @} */
+

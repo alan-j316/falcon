@@ -12,10 +12,7 @@
 #include "Transform4TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Transform4_Access
- * @{
- */
+
 
 namespace
 {
@@ -123,14 +120,11 @@ TEST_F(Transform4AccessTests, GetTranslation_ReturnsLastColumnAsPoint3)
 }
 
 
-/** @} */
 
 
 
-/**
- * @addtogroup T_Falcon_Transform4_Mutation
- * @{
- */
+
+
 
 /**************************************
  *           MUTATION TESTS           *
@@ -196,4 +190,4 @@ TEST_F(Transform4MutationTests, SetTranslationMutatesTheLastColumn)
     EXPECT_FLOAT_EQ(translation.z(), mat(2, 3));
 }
 
-/** @} */
+

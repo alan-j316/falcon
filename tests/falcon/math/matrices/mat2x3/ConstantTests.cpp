@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat2x3x4_Constant
- * @{
- */
+
 
 namespace
 {
@@ -77,4 +74,4 @@ TYPED_TEST(Mat2x3ConstantsTests, One_ReturnsOneMatrix) { EXPECT_MAT_ONE(flcn::Ma
 
 TYPED_TEST(Mat2x3ConstantsTests, Zero_ReturnsZeroMatrix) { EXPECT_MAT_ZERO(flcn::Mat2x3<TypeParam>::zero()); }
 
-/** @} */
+

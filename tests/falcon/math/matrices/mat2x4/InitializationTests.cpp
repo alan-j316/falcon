@@ -12,10 +12,7 @@
 #include "Mat2x4TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat2x4_Init
- * @{
- */
+
 
 namespace
 {
@@ -135,4 +132,4 @@ TYPED_TEST(Mat2x4InitializationTests, CanBeConstructedWithBracedInitialization)
     EXPECT_MAT_CONTAINS(this->_elements, matrix);
 }
 
-/** @} */
+

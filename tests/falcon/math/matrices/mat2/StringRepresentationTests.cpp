@@ -15,10 +15,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat2x2_String_Repr
- * @{
- */
+
 
 namespace
 
@@ -77,4 +74,4 @@ TEST_F(Mat2StringRepresentationTests, DoublePrecisionFloatingPointMatrix_Returns
     EXPECT_EQ(ss.str(), "|1.234578977700000 2.658310000000000|\n|2.000000000000000 4.000000000000000|\n");
 }
 
-/** @} */
+

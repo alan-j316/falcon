@@ -16,10 +16,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat3x3_Equality
- * @{
- */
+
 
 namespace
 {
@@ -479,4 +476,4 @@ TEST_P(Mat3PerElementInequalityTests, NotEqualsOperator_VerifiesElementwiseInequ
     EXPECT_EQ(expected, firstMat != secondMat);
 }
 
-/** @} */
+

@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat3x3_Division
- * @{
- */
+
 
 namespace
 {
@@ -388,4 +385,4 @@ TEST_P(Mat3DivisionNaNTests, StaticWrapper_TryDiv_ReturnsPassedInFallbackMatrix)
     EXPECT_EQ(flcn::OperationStatus::NANOPERAND, flag);
 }
 
-/** @} */
+

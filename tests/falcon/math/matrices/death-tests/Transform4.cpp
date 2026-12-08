@@ -15,10 +15,7 @@
 #include <falcon/math/matrices/Transform4.h>
 #include <utility>
 
-/**
- * @addtogroup T_Falcon_Mat2x4_Assertion
- * @{
- */
+
 
 #ifdef ENABLE_DEBUG_TESTS
 
@@ -118,4 +115,4 @@ TEST_P(Transform4InverseSingularTests, StaticWrapper_TriggersAssertionInDebugMod
 }
 #endif
 
-/** @} */
+

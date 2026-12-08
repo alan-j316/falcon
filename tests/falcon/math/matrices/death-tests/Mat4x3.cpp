@@ -18,10 +18,7 @@
 
 #ifdef ENABLE_DEBUG_TESTS
 
-/**
- * @addtogroup T_Falcon_Mat4x3_Assertion
- * @{
- */
+
 
 namespace
 {
@@ -150,6 +147,6 @@ TYPED_TEST(Mat4x3DivisionTests, DivideOperator_ByZeroTriggersAssertInDebugMode)
 TYPED_TEST(Mat4x3DivisionTests, DivideEqualsOperator_ByZeroTriggersAssertInDebugMode)
 { EXPECT_DEBUG_DEATH(this->_matrix /= 0, ""); }
 
-/** @} */
+
 
 #endif

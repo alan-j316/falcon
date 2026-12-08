@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat3x2_Negation
- * @{
- */
+
 
 namespace
 {
@@ -76,4 +73,4 @@ TYPED_TEST(Mat3x2NegationTests, ReturnsElementWiseNegatedMatrix)
     EXPECT_MAT_EQ(this->_expectedMat, negMat);
 }
 
-/** @} */
+

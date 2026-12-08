@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat4x3_Utils
- * @{
- */
+
 
 namespace
 {
@@ -257,4 +254,4 @@ TYPED_TEST(Mat4x3UtilsIntTests, StaticWrapper_HasNaN_ReturnsFalseForIntegrals)
         flcn::Mat4x3(value, value, value, value, value, value, value, value, value, value, value, value)));
 }
 
-/** @} */
+

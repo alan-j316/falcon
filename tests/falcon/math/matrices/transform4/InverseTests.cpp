@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Transform4_Inverse
- * @{
- */
+
 
 namespace
 {
@@ -90,4 +87,4 @@ TYPED_TEST(Transform4InverseTests, ReturnsInverseMatrix)
 TYPED_TEST(Transform4InverseTests, StaticWrapper_ReturnsInverseMatrix)
 { EXPECT_MAT_EQ(this->_expectedInverse, flcn::Transform4<TypeParam>::inverse(this->_transform)); }
 
-/** @} */
+

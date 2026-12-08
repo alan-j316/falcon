@@ -14,10 +14,7 @@
 #include "../Mat4TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat4x4_Transforms
- * @{
- */
+
 
 namespace
 {
@@ -164,4 +161,4 @@ TYPED_TEST(Mat4ShearCustomTests, Shear_ReturnsAValid4DShearMatrix)
                   flcn::Mat4<TypeParam>::makeShear(this->_shearFactor, this->_shearPlaneNormal, this->_shearDirection));
 }
 
-/** @} */
+

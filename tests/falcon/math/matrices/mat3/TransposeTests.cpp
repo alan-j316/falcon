@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat3x3_Transpose
- * @{
- */
+
 
 namespace
 {
@@ -98,4 +95,4 @@ TYPED_TEST(Mat3TransposeTests, ReturnsMatrixWithExchangedRowsAndColumnElements)
 TYPED_TEST(Mat3TransposeTests, StaticWrapper_ReturnsMatrixWithExchangedRowsAndColumnElements)
 { EXPECT_MAT_EQ(this->_expectedTranspose, flcn::Mat3<TypeParam>::transpose(this->_matrix)); }
 
-/** @} */
+

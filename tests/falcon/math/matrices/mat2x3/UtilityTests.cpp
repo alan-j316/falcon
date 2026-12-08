@@ -12,10 +12,7 @@
 #include "Mat2x3TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat2x3_Utils
- * @{
- */
+
 
 namespace
 {
@@ -176,4 +173,4 @@ TYPED_TEST(Mat2x3UtilsIntTests, StaticWrapper_HasNaN_ReturnsFalseForIntegralMatr
     EXPECT_FALSE(flcn::Mat2x3<TypeParam>::hasNaN(flcn::Mat2x3(value, value, value, value, value, value)));
 }
 
-/** @} */
+

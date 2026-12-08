@@ -16,10 +16,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat4x4_Equality
- * @{
- */
+
 
 namespace
 {
@@ -544,4 +541,4 @@ TEST_P(Mat4PerElementInequalityTests, NotEqualsOperator_VerifiesElementwiseInequ
     EXPECT_EQ(expected, firstMat != secondMat);
 }
 
-/** @} */
+

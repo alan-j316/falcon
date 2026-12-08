@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat2x2_Transforms
- * @{
- */
+
 
 namespace
 {
@@ -101,4 +98,4 @@ TYPED_TEST(Mat2ReflectionFactoryTests, Origin_ReturnsMatrixWithNegatedXY)
 }
 
 
-/** @} */
+

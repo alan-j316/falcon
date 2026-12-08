@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat3x3_Subtraction
- * @{
- */
+
 
 namespace
 {
@@ -113,4 +110,4 @@ TEST(Mat3SubtractionTests, MinusEqualsOperator_MixedType_DoesNotPromoteType)
     static_assert(std::is_same_v<decltype(mat1)::ValueType, float>);
 }
 
-/** @} */
+

@@ -12,10 +12,7 @@
 #include "Mat4x2TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat4x2_Division
- * @{
- */
+
 
 namespace
 {
@@ -389,4 +386,4 @@ TEST_P(Mat4x2DivisionNaNTests, StaticWrapper_TryDiv_ReturnsPassedInFallbackMatri
     EXPECT_EQ(flcn::OperationStatus::NANOPERAND, flag);
 }
 
-/** @} */
+

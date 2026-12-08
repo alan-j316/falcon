@@ -14,10 +14,7 @@
 #include <numbers>
 
 
-/**
- * @addtogroup T_Falcon_Mat3x3_Transforms
- * @{
- */
+
 
 namespace
 {
@@ -86,4 +83,4 @@ TYPED_TEST(Mat3TranslationTests, Scalars_ReturnsAValid3DTranslationMatrix)
                   flcn::Mat3<TypeParam>::makeTranslation(this->translationVec[0], this->translationVec[1]));
 }
 
-/** @} */
+

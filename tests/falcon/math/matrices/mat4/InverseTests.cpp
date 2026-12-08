@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat4x4_Inverse
- * @{
- */
+
 
 namespace
 {
@@ -446,4 +443,4 @@ TEST_P(Mat4InverseNaNTests, StaticWrapper_TryInverse_ReturnsPassedInFallbackMatr
     EXPECT_EQ(flcn::OperationStatus::NANOPERAND, flag);
 }
 
-/** @} */
+

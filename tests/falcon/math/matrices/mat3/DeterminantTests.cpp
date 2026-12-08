@@ -14,10 +14,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat3x3_Det
- * @{
- */
+
 
 namespace
 {
@@ -109,4 +106,4 @@ TEST_P(Mat3DeterminantSingularTests, StaticWrapper_SingularMatrixReturnsZero)
     EXPECT_MAG_EQ(0.0f, flcn::Mat3<float>::determinant(matrix));
 }
 
-/** @} */
+

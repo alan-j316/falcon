@@ -15,10 +15,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat3x3_Alias
- * @{
- */
+
 
 /** @test Verify that flcn::Mat3[] are alias wrappers for integral and floating-point 3D matrix. */
 namespace
@@ -66,4 +63,4 @@ namespace
 
 } // namespace
 
-/** @} */
+

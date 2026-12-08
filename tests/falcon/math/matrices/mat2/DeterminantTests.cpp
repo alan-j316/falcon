@@ -13,10 +13,7 @@
 #include "Mat2TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat2x2_Det
- * @{
- */
+
 
 namespace
 {
@@ -105,4 +102,4 @@ TEST_P(Mat2DeterminantSingularTests, StaticWrapper_SingularMatrix_ReturnsZeroMat
     EXPECT_MAG_EQ(0.0f, flcn::Mat2<float>::determinant(matrix));
 }
 
-/** @} */
+

@@ -15,10 +15,7 @@
 #include <falcon/math/matrices/Mat2x4.h>
 #include <utility>
 
-/**
- * @addtogroup T_Falcon_Mat2x4_Assertion
- * @{
- */
+
 
 #ifdef ENABLE_DEBUG_TESTS
 
@@ -141,4 +138,4 @@ TYPED_TEST(Mat2x4DivisionTests, DivideEqualsOperator_ByZeroTriggersAssertInDebug
 
 #endif
 
-/** @} */
+

@@ -14,10 +14,7 @@
 #include <falcon/math/matrices/Mat4x3.h>
 
 
-/**
- * @addtogroup T_Falcon_Mat3x4_Transpose
- * @{
- */
+
 
 namespace
 {
@@ -93,4 +90,4 @@ TYPED_TEST(Mat3x4TransposeTests, Returns4x3MatrixWithRowAndColumnElementsExchang
 TYPED_TEST(Mat3x4TransposeTests, StaticWrapper_Returns4x3MatrixWithRowAndColumnElementsExchanged)
 { EXPECT_MAT_EQ(this->_expectedTranspose, flcn::Mat3x4<TypeParam>::transpose(this->_matrix)); }
 
-/** @} */
+

@@ -13,10 +13,7 @@
 #include "../Mat4TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat4x4_Transforms
- * @{
- */
+
 
 namespace
 {
@@ -82,4 +79,4 @@ namespace
 TYPED_TEST(Mat4AffineFactoryTests, ReturnsCombinedLinearTransformAndTranslation)
 { EXPECT_MAT_EQ(this->_expectedMat, flcn::Mat4<TypeParam>::makeAffine(this->_linearTransform, this->_translation)); }
 
-/** @} */
+

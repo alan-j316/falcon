@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Transform4_Init
- * @{
- */
+
 
 namespace
 {
@@ -155,4 +152,4 @@ TYPED_TEST(Transform4InitializationTests, CanBeConstructedWithBracedInitializati
     EXPECT_MAT_CONTAINS(this->_expectedElements, matrix);
 }
 
-/** @} */
+

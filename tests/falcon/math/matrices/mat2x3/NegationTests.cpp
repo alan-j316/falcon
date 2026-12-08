@@ -12,10 +12,7 @@
 #include "Mat2x3TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat2x3_Negation
- * @{
- */
+
 
 namespace
 {
@@ -77,4 +74,4 @@ TYPED_TEST(Mat2x3NegationTests, ReturnsElementWiseNegatedMatrix)
     EXPECT_MAT_EQ(this->_expectedMat, negMat);
 }
 
-/** @} */
+

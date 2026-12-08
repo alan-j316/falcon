@@ -12,10 +12,7 @@
 #include "Mat4x3TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat4x3_Constant
- * @{
- */
+
 
 namespace
 {
@@ -89,4 +86,4 @@ TYPED_TEST(Mat4x3ConstantsTests, One_ReturnsOneMatrix) { EXPECT_MAT_ONE(flcn::Ma
 
 TYPED_TEST(Mat4x3ConstantsTests, Zero_ReturnsZeroMatrix) { EXPECT_MAT_ZERO(flcn::Mat4x3<TypeParam>::zero()); }
 
-/** @} */
+

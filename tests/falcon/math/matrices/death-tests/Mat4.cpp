@@ -19,10 +19,7 @@
 
 #ifdef ENABLE_DEBUG_TESTS
 
-/**
- * @addtogroup T_Falcon_Mat4x4_Assertion
- * @{
- */
+
 
 namespace
 {
@@ -185,6 +182,6 @@ TEST_P(Mat4InverseSingularTests, StaticWrapper_TriggersAssertionInDebugMode)
     EXPECT_DEBUG_DEATH(static_cast<void>(flcn::Mat4<float>::inverse(matrix)), "");
 }
 
-/** @} */
+
 
 #endif

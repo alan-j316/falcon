@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat3x3_Utils
- * @{
- */
+
 
 namespace
 {
@@ -195,4 +192,4 @@ TYPED_TEST(Mat3UtilsIntTests, StaticWrapper_HasNaN_ReturnsFalseForIntegrals)
     EXPECT_FALSE(flcn::Mat3<TypeParam>::hasNaN(flcn::Mat3(value, value, value)));
 }
 
-/** @} */
+

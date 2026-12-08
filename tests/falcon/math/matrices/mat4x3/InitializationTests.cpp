@@ -12,10 +12,7 @@
 #include "Mat4x3TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat4x3_Init
- * @{
- */
+
 
 namespace
 {
@@ -147,4 +144,4 @@ TYPED_TEST(Mat4x3InitializationTests, CanBeConstructedWithBracedInitialization)
     EXPECT_MAT_CONTAINS(this->_elements, matrix);
 }
 
-/** @} */
+

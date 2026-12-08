@@ -14,10 +14,7 @@
 #include <numbers>
 
 
-/**
- * @addtogroup T_Falcon_Mat3x3_Transforms
- * @{
- */
+
 
 namespace
 {
@@ -195,4 +192,4 @@ TYPED_TEST(Mat3ShearCustomTests, Shear_ReturnsAValid3DShearMatrix)
 }
 
 
-/** @} */
+

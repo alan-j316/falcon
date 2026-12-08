@@ -11,10 +11,7 @@
 
 #include "Mat3TestSetup.h"
 
-/**
- * @addtogroup T_Falcon_Mat3x3_Multiplication
- * @{
- */
+
 
 namespace
 {
@@ -577,4 +574,4 @@ TEST(Mat3MatrixMultiplicationTests, TimesEqualsOperator_EnsuresMinimalPrecisionL
 }
 
 
-/** @} */
+

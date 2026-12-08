@@ -15,10 +15,7 @@
 #include <falcon/core/Constants.h>
 
 
-/**
- * @addtogroup T_Falcon_Mat2x4_Equality
- * @{
- */
+
 
 namespace
 {
@@ -488,4 +485,4 @@ TEST_P(Mat2x4PerElementInequalityTests, NotEqualsOperator_VerifiesElementwiseIne
     EXPECT_EQ(expected, firstMat != secondMat);
 }
 
-/** @} */
+

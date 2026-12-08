@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat2x2_Transforms
- * @{
- */
+
 
 namespace
 {
@@ -122,4 +119,4 @@ TYPED_TEST(Mat2RotationFactoryFPTests, ReturnsValidRotationMatrix)
 { EXPECT_MAT_EQ(this->_expectedMat, flcn::Mat2<TypeParam>::makeRotation(this->_angle)); }
 
 
-/** @} */
+

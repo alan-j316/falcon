@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat3x3_Transforms
- * @{
- */
+
 
 namespace
 {
@@ -244,4 +241,4 @@ TYPED_TEST(Mat3RotationFloatTests, AxisAligned_ReturnsAValidRotationMatrix)
 { EXPECT_MAT_EQ(this->_expectedAxisRotation, flcn::Mat3<TypeParam>::makeRotation(this->_angle, this->_axis)); }
 
 
-/** @} */
+

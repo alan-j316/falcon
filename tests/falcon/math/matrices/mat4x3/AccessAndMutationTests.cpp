@@ -14,10 +14,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat4x3_Access
- * @{
- */
+
 
 
 namespace
@@ -157,4 +154,4 @@ TEST(Mat4x3MutationTests, ColumnsCanBeMutatedUsingIndex)
     EXPECT_VEC_EQ(col2, mat[2]);
 }
 
-/** @} */
+

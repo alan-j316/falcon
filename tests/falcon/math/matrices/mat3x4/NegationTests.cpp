@@ -11,10 +11,7 @@
 
 #include "Mat3x4TestSetup.h"
 
-/**
- * @addtogroup T_Falcon_Mat3x4_Negation
- * @{
- */
+
 
 namespace
 {
@@ -84,4 +81,4 @@ TYPED_TEST(Mat3x4NegationTests, ReturnsElementWiseNegatedMatrix)
     EXPECT_MAT_EQ(this->_expectedMat, negMat);
 }
 
-/** @} */
+

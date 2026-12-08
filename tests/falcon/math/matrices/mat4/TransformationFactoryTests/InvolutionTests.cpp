@@ -13,10 +13,7 @@
 #include "../Mat4TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat4x4_Transforms
- * @{
- */
+
 
 namespace
 {
@@ -121,4 +118,4 @@ TYPED_TEST(Mat4InvolutionFactoryIntTests, YAxis_ReturnsIdentityMatrixWithNegated
 TYPED_TEST(Mat4InvolutionFactoryIntTests, ZAxis_IdentityMatrixWithNegatedXAndY)
 { EXPECT_MAT_EQ(this->_expectedInvolutionZ, flcn::Mat4<TypeParam>::makeInvolution(this->_zAxis)); }
 
-/** @} */
+

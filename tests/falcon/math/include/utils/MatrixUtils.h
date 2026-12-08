@@ -27,11 +27,6 @@ namespace testutils
 {
 
     /**
-     * @addtogroup Matrix_Utils
-     * @{
-     */
-
-    /**
      * @brief Perform a component-wise strict equality comparison between two matrices of the same dimensions.
      *
      * @tparam T The type of expected matrix.
@@ -300,7 +295,5 @@ namespace testutils
             }
         }
     }
-
-    /** @} */
 
 } // namespace testutils

@@ -25,16 +25,11 @@
 #include <falcon/math/vectors/Vec3.h>
 #include <falcon/math/vectors/Vec4.h>
 
-/**
- * @addtogroup T_Falcon_Trivial
- * @{
- */
 
 /** @test Verify that @ref fgm Vectors are trivial types. */
 ASSERT_TRIVIAL_TYPE(flcn::Vec2<float>);
 ASSERT_TRIVIAL_TYPE(flcn::Vec3<float>);
 ASSERT_TRIVIAL_TYPE(flcn::Vec4<float>);
-
 
 /** @test Verify that @ref fgm Matrices are trivial types. */
 ASSERT_TRIVIAL_TYPE(flcn::Mat2<float>);
@@ -51,4 +46,3 @@ ASSERT_TRIVIAL_TYPE(flcn::Mat4x3<float>);
 /** @test Verify that @ref fgm Quaternions are trivial types. */
 ASSERT_TRIVIAL_TYPE(flcn::Quat<float>);
 
-/** @} */

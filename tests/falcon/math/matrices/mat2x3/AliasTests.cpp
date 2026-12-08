@@ -15,10 +15,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat2x3_Alias
- * @{
- */
+
 
 namespace
 {
@@ -65,4 +62,4 @@ namespace
 
 } // namespace
 
-/** @} */
+

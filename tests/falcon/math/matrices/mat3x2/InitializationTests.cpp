@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Mat3x2_Init
- * @{
- */
+
 
 namespace
 {
@@ -124,4 +121,4 @@ TYPED_TEST(Mat3x2InitializationTests, CanBeConstructedWithBracedInitialization)
     EXPECT_MAT_CONTAINS(this->_elements, matrix);
 }
 
-/** @} */
+

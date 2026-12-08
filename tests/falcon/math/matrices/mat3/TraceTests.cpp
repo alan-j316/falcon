@@ -12,10 +12,7 @@
 #include "Mat3TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Mat3x3_Trace
- * @{
- */
+
 
 namespace
 {
@@ -77,4 +74,4 @@ TYPED_TEST(Mat3TraceTests, ReturnsSumOfDiagonalElements) { EXPECT_MAG_EQ(this->_
 TYPED_TEST(Mat3TraceTests, StaticWrapper_ReturnsSumOfDiagonalElements)
 { EXPECT_MAG_EQ(this->_expectedSum, flcn::Mat3<TypeParam>::trace(this->_mat)); }
 
-/** @} */
+
