@@ -13,10 +13,7 @@
 #include "MagnitudeTestFixture.h"
 
 
-/**
- * @addtogroup T_Falcon_Vec3_Magnitude
- * @{
- */
+
 
 /**************************************
  *          MAGNITUDE TESTS           *
@@ -74,4 +71,4 @@ TYPED_TEST(SimdVec3MagnitudeTests, MagSq_ReturnsSquaredMagnitude)
     EXPECT_MAG_EQ(this->_expectedMagnitudeSquare, magnitude);
 }
 
-/** @} */
+

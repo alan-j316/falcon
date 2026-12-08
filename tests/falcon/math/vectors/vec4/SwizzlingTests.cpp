@@ -13,10 +13,7 @@
 #include "Vec4TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Vec4_Swizzle
- * @{
- */
+
 
 namespace
 {
@@ -262,4 +259,4 @@ TEST(Vec4SwizzlingTest, SwizzlingWorksForBooleanVector)
 }
 
 
-/** @} */
+

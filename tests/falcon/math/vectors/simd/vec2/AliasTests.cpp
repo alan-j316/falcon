@@ -15,10 +15,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec2_Alias
- * @{
- */
+
 
 /** @test Verify that flcn::simd::Vec2[] are alias wrappers for integral and floating-point 2D vector. */
 namespace
@@ -65,4 +62,4 @@ namespace
     static_assert(std::is_same_v<flcn::simd::Vec2ull, flcn::simd::Vec2<uint64_t>> && "Vec2ull must be an alias of Vec2<uint64_t>");
 } // namespace
 
-/** @} */
+

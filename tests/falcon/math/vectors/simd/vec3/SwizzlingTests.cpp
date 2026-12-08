@@ -14,10 +14,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec3_Swizzle
- * @{
- */
+
 
 /** @test Verify that swizzling returns shuffled vector across different numeric. */
 TYPED_TEST(SimdVec3SwizzlingTests, SwizzlingWorksAcrossDifferentTypes)
@@ -40,4 +37,4 @@ TEST(SimdVec3SwizzlingTests, SwizzlingWorksForBooleanVector)
     EXPECT_VEC_EQ(expectedSwizzling, swizzledVector);
 }
 
-/** @} */
+

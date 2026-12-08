@@ -169,4 +169,4 @@ TEST_P(SimdVec3DivisionNaNTests, StaticWrapper_TryDiv_ReturnsVectorWithNaNCompon
 }
 
 
-/** @} */
+

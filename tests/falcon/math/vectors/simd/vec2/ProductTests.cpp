@@ -16,10 +16,7 @@
 #include <falcon/math/matrices/Mat2.h>
 
 
-/**
- * @addtogroup T_Falcon_Vec2_Product
- * @{
- */
+
 
 /**************************************
  *         DOT PRODUCT TESTS          *
@@ -160,4 +157,4 @@ TYPED_TEST(SimdVec2CrossProductTests, Cross_TwoNonParallelVectorsReturnsNewProdu
 // }
 
 
-/** @} */
+

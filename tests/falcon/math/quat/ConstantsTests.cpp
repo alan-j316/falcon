@@ -14,10 +14,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Quaternion_Const
- * @{
- */
+
 
 namespace
 {
@@ -97,4 +94,4 @@ TYPED_TEST(QuaternionConstants, Identity_ReturnsAQuaternionWithUnitScalarAndZero
 
 
 
-/** @} */
+

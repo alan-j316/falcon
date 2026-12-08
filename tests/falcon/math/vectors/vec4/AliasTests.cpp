@@ -15,10 +15,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec4_Alias
- * @{
- */
+
 
 /** @test Verify that flcn::Vec4[] are alias wrappers for integral and floating-point 4D vector. */
 namespace
@@ -65,4 +62,4 @@ namespace
     static_assert(std::is_same_v<flcn::Vec4ull, flcn::Vec4<uint64_t>> && "Vec4ULL must be an alias of Vec4<uint64_t>");
 } // namespace
 
-/** @} */
+

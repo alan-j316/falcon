@@ -10,10 +10,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec3_Proj
- * @{
- */
+
 
 #include "ProjectionTestFixture.h"
 #include "Vec3TestSetup.h"
@@ -445,4 +442,4 @@ TEST_P(SimdVec3ProjectionNaNTests, TryProject_OntoNaNVectorReturnsZeroVectorAndS
     EXPECT_EQ(flcn::OperationStatus::NANOPERAND, flag);
 }
 
-/** @} */
+

@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec2_Type_Conv
- * @{
- */
+
 
 /**************************************
  *           RUNTIME TESTS            *
@@ -54,4 +51,4 @@ TEST(SimdVec2TypeConversionTests, ConversionCtor_DemotesType)
     static_assert(std::is_same_v<decltype(vec2)::ValueType, float>);
 }
 
-/** @} */
+

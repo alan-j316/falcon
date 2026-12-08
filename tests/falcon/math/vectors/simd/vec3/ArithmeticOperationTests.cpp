@@ -13,10 +13,7 @@
 #include "Vec3TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Vec3_Arithmetic
- * @{
- */
+
 
 namespace
 {
@@ -582,4 +579,4 @@ TEST(SimdVec3Negation, NoOpOnNaNVectors)
     EXPECT_TRUE(std::isnan(inverted.z()));
 }
 
-/** @} */
+

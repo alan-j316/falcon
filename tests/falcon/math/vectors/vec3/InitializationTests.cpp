@@ -12,10 +12,7 @@
 #include "Vec3TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Vec3_Init
- * @{
- */
+
 
 namespace
 {

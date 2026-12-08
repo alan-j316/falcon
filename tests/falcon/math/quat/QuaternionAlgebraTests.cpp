@@ -13,10 +13,7 @@
 #include "utils/VectorUtils.h"
 
 
-/**
- * @addtogroup T_Falcon_Quaternion_Algebra
- * @{
- */
+
 
 namespace
 {
@@ -212,4 +209,4 @@ TYPED_TEST(QuaternionInverseTests, StaticWrapper_AlwaysReturnFloatingPointQuater
         true);
 }
 
-/** @} */
+

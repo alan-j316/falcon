@@ -15,10 +15,7 @@
 #include <falcon/math/vectors/Vec2.h>
 
 
-/**
- * @addtogroup T_Falcon_Vec2_Conv
- * @{
- */
+
 
 namespace
 {
@@ -64,4 +61,4 @@ TYPED_TEST(Vec2ToVec2ConversionTests, StaticWrapper_ToVec2_ReturnsAValidVec2)
     EXPECT_MAG_EQ(vec.y(), cVec.y());
 }
 
-/** @} */
+

@@ -11,10 +11,7 @@
 
 #include "Vec3TestSetup.h"
 
-/**
- * @addtogroup T_Falcon_Vec3_Ptr
- * @{
- */
+
 
 namespace
 {
@@ -81,4 +78,4 @@ TYPED_TEST(SimdVec3StorageTests, StaticWrapper_StoreUnaligned_WritesDataToNonAli
     EXPECT_EQ(this->_vec[2], data[2]);
 }
 
-/** @} */
+

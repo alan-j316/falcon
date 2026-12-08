@@ -12,10 +12,7 @@
 #include "Point2TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Point2_Init
- * @{
- */
+
 
 namespace
 {
@@ -76,4 +73,4 @@ TYPED_TEST(Point2InitializationTests, ParameterizedCtor_InitalizatesWithTheCorre
     EXPECT_VEC_CONTAINS(vec, a, b);
 }
 
-/** @} */
+

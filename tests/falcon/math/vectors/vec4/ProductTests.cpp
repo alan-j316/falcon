@@ -17,10 +17,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec4_Product
- * @{
- */
+
 
 namespace
 {
@@ -184,4 +181,4 @@ TEST(Vec4TensorProductTests, TensorProduct_MixedTypes_PromotesType)
     static_assert(std::is_same_v<decltype(crossProduct), const flcn::Mat4<double>>);
 }
 
-/** @} */
+

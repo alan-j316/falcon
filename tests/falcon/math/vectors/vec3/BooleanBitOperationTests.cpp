@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec3_Bool_Bit
- * @{
- */
+
 
 namespace
 {
@@ -140,4 +137,4 @@ TEST_F(Vec3BooleanBitOperationsTests, BitwiseNOT_PerformComponentwiseInversion)
     EXPECT_VEC_EQ(this->_expectedInvertedVec, mask);
 }
 
-/** @} */
+

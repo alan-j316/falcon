@@ -10,10 +10,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec2_Proj
- * @{
- */
+
 
 
 #include "ProjectionTestFixture.h"
@@ -486,4 +483,4 @@ TEST_P(Vec2ProjectionNaNTests, TryProject_OntoNaNVectorReturnsZeroVectorAndSetsC
     EXPECT_EQ(flcn::OperationStatus::NANOPERAND, flag);
 }
 
-/** @} */
+

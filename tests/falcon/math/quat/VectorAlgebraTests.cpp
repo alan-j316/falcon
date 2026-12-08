@@ -17,10 +17,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Quaternion_Algebra
- * @{
- */
+
 
 namespace
 {
@@ -134,4 +131,4 @@ TEST(QuaternionDotProduct, StaticWrapper_Dot_MixedType_PromotesType)
     static_assert(std::is_same_v<decltype(dotProduct), const double>);
 }
 
-/** @} */
+

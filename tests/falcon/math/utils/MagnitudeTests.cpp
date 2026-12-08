@@ -360,4 +360,4 @@ TYPED_TEST(SimdVec3ChebyshevNormTests, StaticWrapper_ReturnsLongestAbsoluteCompo
 /// +---------------------------------------------------------------------------------------+
 
 
-/** @} */
+

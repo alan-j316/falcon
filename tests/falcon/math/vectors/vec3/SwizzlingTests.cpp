@@ -13,10 +13,7 @@
 #include "Vec3TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Vec3_Swizzle
- * @{
- */
+
 
 namespace
 {
@@ -167,4 +164,4 @@ TEST(Vec3SwizzlingTests, SwizzlingWorksForBooleanVector)
     EXPECT_VEC_EQ(expectedSwizzling, swizzledVector);
 }
 
-/** @} */
+

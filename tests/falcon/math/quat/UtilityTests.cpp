@@ -12,10 +12,7 @@
 #include "QuatTestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Quaternion_Utils
- * @{
- */
+
 
 namespace
 {
@@ -181,4 +178,4 @@ TYPED_TEST(QuaternionIntegralUtilityTests, StaticWrapper_HasNaN_ReturnsFalseForI
     EXPECT_FALSE(flcn::Quat<TypeParam>::hasNaN(flcn::Quat(value, value, value, value)));
 }
 
-/** @} */
+

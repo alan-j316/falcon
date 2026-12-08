@@ -12,10 +12,7 @@
 #include "MagnitudeTestFixture.h"
 
 
-/**
- * @addtogroup T_Falcon_Vec4_Norm
- * @{
- */
+
 
 namespace
 {
@@ -63,4 +60,4 @@ TYPED_TEST(Vec4ChebyshevNormTests, ReturnsLongestAbsoluteComponent)
     EXPECT_MAG_EQ(this->_norm, magnitude);
 }
 
-/** @} */
+

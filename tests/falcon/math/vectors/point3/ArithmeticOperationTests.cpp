@@ -12,10 +12,7 @@
 #include "Point3TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Point3_Addition
- * @{
- */
+
 
 namespace
 {
@@ -140,14 +137,11 @@ TEST(Point3AdditionTests, PlusEqualsOperator_MixedType_DoesNotPromoteType)
     static_assert(std::is_same_v<decltype(point)::ValueType, float>);
 }
 
-/** @} */
 
 
 
-/**
- * @addtogroup T_Falcon_Point3_Subtraction
- * @{
- */
+
+
 
 TYPED_TEST(Point3SubtractionTests, MinusOperator_ReturnsAVectorWithComponentwiseDifference)
 {
@@ -167,4 +161,4 @@ TEST(Point3SubtractionTests, MinusOperator_MixedType_PromotesType)
     static_assert(std::is_same_v<decltype(result)::ValueType, double>);
 }
 
-/** @} */
+

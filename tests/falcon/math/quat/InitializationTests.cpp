@@ -11,10 +11,7 @@
 
 #include "QuatTestSetup.h"
 
-/**
- * @addtogroup T_Falcon_Quaternion_Init
- * @{
- */
+
 
 namespace
 {
@@ -140,4 +137,4 @@ TYPED_TEST(QuaternionInitialization, ScalarVectorParameterCtor_InitializesQuater
 
 
 
-/** @} */
+

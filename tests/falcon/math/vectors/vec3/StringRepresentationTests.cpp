@@ -14,10 +14,7 @@
 #include <sstream>
 
 
-/**
- * @addtogroup T_Falcon_Vec3_String_Repr
- * @{
- */
+
 
 namespace
 {
@@ -77,4 +74,4 @@ TEST_F(Vec3StringRepresentationTests, DoublePrecisionFloatingPointVector_Returns
     EXPECT_EQ(ss.str(), "<1.234578977700000, 2.658310000000000, 3.161285000000000>\n");
 }
 
-/** @} */
+

@@ -17,10 +17,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec2_Equality
- * @{
- */
+
 
 namespace
 {
@@ -469,4 +466,4 @@ TYPED_TEST(Vec2EqualityTests, StaticWrapper_Neq_ReturnsCorrectBooleanMask)
     EXPECT_VEC_EQ(this->_inequalityMask, mask);
 }
 
-/** @} */
+

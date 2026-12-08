@@ -16,10 +16,7 @@
 #include <falcon/math/matrices/Mat3.h>
 
 
-/**
- * @addtogroup T_Falcon_Vec3_Product
- * @{
- */
+
 
 namespace
 {
@@ -328,4 +325,4 @@ TEST(Vec3TensorProduct, TensorProduct_MixedTypes_PromotesType)
     static_assert(std::is_same_v<decltype(crossProduct), const flcn::Mat3<double>>);
 }
 
-/** @} */
+

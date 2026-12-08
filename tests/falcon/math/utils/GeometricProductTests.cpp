@@ -9,10 +9,7 @@
  */
 
 
-/**
- * @addtogroup T_Falcon_GeomProduct
- * @{
- */
+
 
 #include "VecUtilsSetup.h"
 #include "utils/MatrixUtils.h"
@@ -435,4 +432,4 @@ TYPED_TEST(SimdVec3CrossProductTests, StaticWrapper_BetweenTwoNonParallelVectors
 
 // ------------------------ VEC4(SIMD) ------------------------
 
-/** @} */
+

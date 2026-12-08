@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Point3_Init
- * @{
- */
+
 
 namespace
 {
@@ -82,4 +79,4 @@ TYPED_TEST(Point3Initialization, ParameterizedCtor_InitalizatesWithTheCorrectVal
     EXPECT_VEC_CONTAINS(vec, a, b, c);
 }
 
-/** @} */
+

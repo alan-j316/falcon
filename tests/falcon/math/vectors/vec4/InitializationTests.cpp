@@ -12,10 +12,7 @@
 #include "Vec4TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Vec4_Init
- * @{
- */
+
 
 namespace
 {
@@ -158,4 +155,4 @@ TYPED_TEST(Vec4InitializationTests, ScalarAnd3DVectorCanInitializeA4DVector)
 }
 
 
-/** @} */
+

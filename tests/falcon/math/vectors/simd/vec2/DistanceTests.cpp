@@ -19,10 +19,7 @@
 
 using namespace testutils;
 
-/**
- * @addtogroup T_Falcon_Vec2_Dist
- * @{
- */
+
 
 /**************************************
  *        EUCLIDEAN DISTANCE          *
@@ -132,4 +129,4 @@ TYPED_TEST(SimdVec2DistanceSignedTests, ChebyshevDist_HandlesNegativeNumbers)
     EXPECT_MAG_EQ(this->_distChebyshev, distance);
 }
 
-/** @} */
+

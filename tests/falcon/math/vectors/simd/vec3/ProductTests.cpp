@@ -14,10 +14,7 @@
 #include "GeometricProductTestFixture.h"
 
 
-/**
- * @addtogroup T_Falcon_Vec3_Product
- * @{
- */
+
 
 /**************************************
  *         DOT PRODUCT TESTS          *
@@ -251,4 +248,4 @@ TYPED_TEST(SimdVec3CrossProductTests, BetweenParallelVectorIsCommutatives)
 
 
 
-/** @} */
+

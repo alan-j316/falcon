@@ -17,10 +17,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec3_Comp
- * @{
- */
+
 
 namespace
 {
@@ -367,4 +364,4 @@ TEST(SimdVec3Comparison, LTE_NanVector_ReturnsBooleanVectorWithCorrectValues)
     EXPECT_VEC_EQ(expected, mask);
 }
 
-/** @} */
+

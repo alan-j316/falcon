@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec2_Norm
- * @{
- */
+
 
 /**************************************
  *           MANHATTAN NORM           *
@@ -42,4 +39,4 @@ TYPED_TEST(SimdVec2ChebyshevNormTests, ReturnsLongestAbsoluteComponent)
     EXPECT_MAG_EQ(this->_norm, magnitude);
 }
 
-/** @} */
+

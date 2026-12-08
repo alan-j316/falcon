@@ -720,4 +720,4 @@ TEST_P(SimdVec3RejectionNaNTests, StaticWrapper_TryReject_OntoNaNVectorReturnsZe
 }
 
 
-/** @} */
+

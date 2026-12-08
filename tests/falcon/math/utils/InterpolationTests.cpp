@@ -11,10 +11,7 @@
 
 #include "VecUtilsSetup.h"
 
-/**
- * @addtogroup T_Falcon_Interpolation
- * @{
- */
+
 
 #include "InterpolationTestFixture.h"
 
@@ -150,4 +147,4 @@ TEST_P(SimdVec3MixParameterizedTests, StaticWrapper_ReturnsInterpolatedVector)
 /// +---------------------------------------------------------------------------------------+
 
 
-/** @} */
+

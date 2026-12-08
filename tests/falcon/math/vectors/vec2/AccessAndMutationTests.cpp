@@ -15,10 +15,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec2_Access
- * @{
- */
+
 
 namespace
 {
@@ -148,4 +145,4 @@ TEST(Vec2MutationTests, ElementsCanBeMutatedUsingIndex)
 
 
 
-/** @} */
+

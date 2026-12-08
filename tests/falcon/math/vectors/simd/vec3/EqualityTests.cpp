@@ -14,10 +14,7 @@
 
 #include <falcon/core/Constants.h>
 
-/**
- * @addtogroup T_Falcon_Vec3_Equality
- * @{
- */
+
 
 namespace
 {
@@ -367,4 +364,4 @@ TYPED_TEST(SimdVec3EqualityTests, StaticWrapper_InequalityReturnsCorrectBooleanM
     EXPECT_VEC_EQ(this->_inequalityMask, mask);
 }
 
-/** @} */
+

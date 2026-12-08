@@ -286,4 +286,4 @@ TYPED_TEST(SimdVec3UtilsIntTests, StaticWrapper_HasNaN_ReturnsFalseForIntegrals)
 
 // ------------------------ VEC4(SIMD) ------------------------
 
-/** @} */
+

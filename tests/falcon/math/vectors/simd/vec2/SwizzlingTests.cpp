@@ -13,10 +13,7 @@
 #include "SwizzleTestFixture.h"
 
 
-/**
- * @addtogroup T_Falcon_Vec2_Swizzle
- * @{
- */
+
 
 /** @test Verify that swizzling returns shuffled vector across different numeric. */
 TYPED_TEST(SimdVec2SwizzlingTests, SwizzlingWorksAcrossDifferentTypes)
@@ -39,4 +36,4 @@ TEST(SimdVec2SwizzlingTest, SwizzlingWorksForBooleanVector)
     EXPECT_VEC_EQ(expectedSwizzling, swizzledVector);
 }
 
-/** @} */
+

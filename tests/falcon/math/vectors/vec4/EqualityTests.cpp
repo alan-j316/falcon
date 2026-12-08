@@ -16,10 +16,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec4_Equality
- * @{
- */
+
 
 namespace
 {
@@ -500,4 +497,4 @@ TYPED_TEST(Vec4Equality, StaticWrapper_InequalityReturnsCorrectBooleanMask)
     EXPECT_VEC_EQ(this->_inequalityMask, mask);
 }
 
-/** @} */
+

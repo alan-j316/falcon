@@ -162,4 +162,4 @@ TEST_P(Vec2DivisionNaNTests, StaticWrapper_TryDiv_ReturnsVectorWithNaNComponents
 }
 
 
-/** @} */
+

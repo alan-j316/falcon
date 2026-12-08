@@ -609,4 +609,4 @@ TEST_P(SimdVec2RejectionNaNTests, StaticWrapper_TryReject_OntoNaNVectorReturnsZe
     EXPECT_EQ(flcn::OperationStatus::NANOPERAND, flag);
 }
 
-/** @} */
+

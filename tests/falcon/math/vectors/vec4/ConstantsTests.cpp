@@ -12,10 +12,7 @@
 #include "Vec4TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Vec4_Const
- * @{
- */
+
 
 namespace
 {
@@ -266,4 +263,4 @@ TYPED_TEST(Vec4ConstantsTests, BACKWARD_ReturnsUnitVectorWithOnlyNegativeZCompon
 
 #endif
 
-/** @} */
+

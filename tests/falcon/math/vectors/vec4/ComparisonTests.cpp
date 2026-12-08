@@ -16,10 +16,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec4_Comp
- * @{
- */
+
 
 namespace
 {
@@ -544,4 +541,4 @@ TEST(Vec4Comparison, LTE_MixedType_LTE_ReturnsBooleanVectorWithCorrectValues)
     EXPECT_VEC_EQ(expected, mask);
 }
 
-/** @} */
+

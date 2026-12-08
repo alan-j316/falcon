@@ -15,10 +15,7 @@
 #include <falcon/core/Constants.h>
 
 
-/**
- * @addtogroup T_Falcon_Quaternion_Equality
- * @{
- */
+
 
 namespace
 {
@@ -864,4 +861,4 @@ TYPED_TEST(QuaternionEqualityTests, InequalityOperator_MixedType_IdenticalQuater
     EXPECT_FALSE(quatA != quatB);
 }
 
-/** @} */
+

@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec2_Access
- * @{
- */
+
 
 
 /**************************************
@@ -145,4 +142,4 @@ TEST(SimdVec2MutationTests, ElementsCanBeMutatedUsingCompileTimeIndexing)
     EXPECT_FLOAT_EQ(1.0f, vec[1]);
 }
 
-/** @} */
+

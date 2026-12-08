@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec2_Norm
- * @{
- */
+
 
 namespace
 {
@@ -63,4 +60,4 @@ TYPED_TEST(Vec2ChebyshevNormTests, ReturnsLongestAbsoluteComponent)
     EXPECT_MAG_EQ(this->_norm, magnitude);
 }
 
-/** @} */
+

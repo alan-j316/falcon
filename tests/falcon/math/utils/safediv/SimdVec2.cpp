@@ -156,4 +156,4 @@ TEST_P(SimdVec2DivisionNaNTests, StaticWrapper_TryDiv_ReturnsVectorWithNaNCompon
     EXPECT_EQ(flcn::OperationStatus::NANOPERAND, flag);
 }
 
-/** @} */
+

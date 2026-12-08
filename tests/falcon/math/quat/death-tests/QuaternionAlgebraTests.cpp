@@ -12,10 +12,7 @@
 #include "QuatTestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Quaternion_Algebra
- * @{
- */
+
 
 #ifdef ENABLE_DEBUG_TESTS
 
@@ -27,4 +24,4 @@ TEST(QuaternionInverseTests, ZeroQuaternionTriggersAssertInDebugMode)
 
 #endif
 
-/** @} */
+

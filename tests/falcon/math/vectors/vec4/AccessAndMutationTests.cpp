@@ -11,10 +11,7 @@
 
 #include "Vec4TestSetup.h"
 
-/**
- * @addtogroup T_Falcon_Vec4_Access
- * @{
- */
+
 
 namespace
 {
@@ -173,4 +170,4 @@ TEST(Vec4MutationTests, ElementsCanBeMutatedUsingIndex)
     EXPECT_FLOAT_EQ(2.0f, vec[3]);
 }
 
-/** @} */
+

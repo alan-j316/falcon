@@ -16,10 +16,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec2_Comp
- * @{
- */
+
 
 namespace
 {
@@ -278,4 +275,4 @@ TYPED_TEST(SimdVec2ComparisonTests, StaticWrapper_LTE_ReturnsBooleanVectorWithEl
     EXPECT_VEC_EQ(this->_expectedLTE, mask);
 }
 
-/** @} */
+

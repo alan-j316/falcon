@@ -12,10 +12,7 @@
 #include "Vec3TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Vec3_Access
- * @{
- */
+
 
 /**************************************
  *            ACCESS TESTS            *
@@ -162,4 +159,4 @@ TEST(SimdVec3MutationTests, ElementsCanBeMutatedUsingCompileTimeIndexing)
     EXPECT_FLOAT_EQ(6.0f, vec[2]);
 }
 
-/** @} */
+

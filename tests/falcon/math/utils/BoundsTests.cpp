@@ -226,4 +226,4 @@ TEST(SimdVec3MaxTests, StaticWrapper_InfVector_ReturnsMinimumComponent)
 
 
 
-/** @} */
+

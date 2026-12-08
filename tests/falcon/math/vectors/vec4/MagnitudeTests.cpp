@@ -14,10 +14,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec3_Magnitude
- * @{
- */
+
 
 namespace
 {
@@ -102,4 +99,4 @@ TYPED_TEST(Vec4MagnitudeTests, MagSq_ReturnsSquaredMagnitude)
     EXPECT_MAG_EQ(this->_expectedMagnitudeSquare, magnitude);
 }
 
-/** @} */
+

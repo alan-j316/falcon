@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Quaternion_Type_Conv
- * @{
- */
+
 
 namespace
 {
@@ -85,4 +82,4 @@ TEST(QuaternionConversionCtor, CanDemotesType)
     static_assert(std::is_same_v<decltype(quat2)::ValueType, float>);
 }
 
-/** @} */
+

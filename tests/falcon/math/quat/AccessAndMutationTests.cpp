@@ -14,10 +14,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Quaternion_Access_Mutate
- * @{
- */
+
 
 namespace
 {
@@ -133,4 +130,4 @@ TEST(QuaternionMutation, ComponentsCanBeMutatedUsingIJKS)
     EXPECT_FLOAT_EQ(4.0f, quat.s());
 }
 
-/** @} */
+

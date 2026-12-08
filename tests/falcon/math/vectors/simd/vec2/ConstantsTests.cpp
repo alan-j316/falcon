@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec2_Const
- * @{
- */
+
 
 namespace
 {
@@ -129,4 +126,4 @@ TYPED_TEST(SimdVec2ConstantsTests, DOWN_ReturnsUnitVectorWithOnlyNegativeYCompon
     EXPECT_VEC_CONTAINS(x, this->_zero, TypeParam(-this->_one));
 }
 
-/** @} */
+

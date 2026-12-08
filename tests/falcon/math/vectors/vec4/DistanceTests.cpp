@@ -17,10 +17,7 @@
 #include <numbers>
 
 
-/**
- * @addtogroup T_Falcon_Vec4_Dist
- * @{
- */
+
 
 namespace
 {
@@ -183,4 +180,4 @@ TYPED_TEST(Vec4DistanceSignedTests, ChebyshevDist_HandlesNegativeNumbers)
     EXPECT_MAG_EQ(this->_distChebyshev, distance);
 }
 
-/** @} */
+

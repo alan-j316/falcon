@@ -12,10 +12,7 @@
 #include "Vec4TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Vec4_Bool_Bit
- * @{
- */
+
 
 namespace
 {
@@ -141,4 +138,4 @@ TEST_F(Vec4BooleanBitOperationTests, BitwiseNOT_PerformComponentwiseInversion)
     EXPECT_VEC_EQ(this->_expectedInvertedVec, mask);
 }
 
-/** @} */
+

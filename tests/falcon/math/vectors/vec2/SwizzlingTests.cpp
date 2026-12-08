@@ -13,10 +13,7 @@
 #include "SwizzleTestFixture.h"
 
 
-/**
- * @addtogroup T_Falcon_Vec2_Swizzle
- * @{
- */
+
 
 namespace
 {
@@ -105,4 +102,4 @@ TEST(Vec2SwizzlingTest, SwizzlingWorksForBooleanVector)
     EXPECT_VEC_EQ(expectedSwizzling, swizzledVector);
 }
 
-/** @} */
+

@@ -17,10 +17,7 @@
 
 
 
-/**
- * @addtogroup Quaternion_Utils
- * @{
- */
+
 
 #define EXPECT_QUAT_EQ(q1, q2)                                                                                         \
     do                                                                                                                 \

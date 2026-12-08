@@ -12,10 +12,7 @@
 #include "InterpolationTestFixture.h"
 #include "Vec4TestSetup.h"
 
-/**
- * @addtogroup T_Falcon_Vec4_Utils
- * @{
- */
+
 
 #include "ExtraTestFixture.h"
 
@@ -175,4 +172,4 @@ TEST_P(Vec4MixParameterizedTests, ReturnsInterpolatedVector)
     EXPECT_VEC_EQ(expected, a.mix(b, factor));
 }
 
-/** @} */
+

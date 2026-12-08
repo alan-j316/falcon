@@ -13,10 +13,7 @@
 #include "SafeDivTestFixture.h"
 
 
-/**
- * @addtogroup T_Falcon_Vec3_Arithmetic
- * @{
- */
+
 
 namespace
 {
@@ -819,4 +816,4 @@ TEST(Vec3Negation, NoOpOnNaNVectors)
     EXPECT_TRUE(std::isnan(inverted.z()));
 }
 
-/** @} */
+

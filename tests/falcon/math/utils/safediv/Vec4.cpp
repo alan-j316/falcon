@@ -180,4 +180,4 @@ TEST_P(Vec4DivisionNaNTests, StaticWrapper_TryDiv_ReturnsVectorWithNaNComponents
 }
 
 
-/** @} */
+

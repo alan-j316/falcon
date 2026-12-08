@@ -12,10 +12,7 @@
 #include "Vec2TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Vec2_Conv
- * @{
- */
+
 
 namespace
 {
@@ -61,4 +58,4 @@ TYPED_TEST(SimdVec2ToVec2ConversionTests, StaticWrapper_ToVec2_ReturnsAValidVec2
     EXPECT_MAG_EQ(vec.y(), cVec.y());
 }
 
-/** @} */
+

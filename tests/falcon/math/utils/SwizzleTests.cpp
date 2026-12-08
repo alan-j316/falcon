@@ -552,4 +552,3 @@ TEST(SimdVec3SwizzlingTests, StaticVariant_SwizzlingWorksForBooleanVector)
 
 // ------------------------ VEC4(SIMD) ------------------------
 
-/** @} */

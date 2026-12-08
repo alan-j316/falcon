@@ -19,10 +19,7 @@
 
 using namespace testutils;
 
-/**
- * @addtogroup T_Falcon_Vec3_Dist
- * @{
- */
+
 
 namespace
 {
@@ -184,4 +181,4 @@ TYPED_TEST(Vec3DistanceSignedTests, ChebyshevDist_HandlesNegativeNumbers)
     EXPECT_MAG_EQ(this->_distChebyshev, distance);
 }
 
-/** @} */
+

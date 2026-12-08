@@ -15,10 +15,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec3_Alias
- * @{
- */
+
 
 /** @test Verify that flcn::Vec3[] are alias wrappers for integral and floating-point 3D vector. */
 namespace
@@ -65,4 +62,4 @@ namespace
     static_assert(std::is_same_v<flcn::Vec3ull, flcn::Vec3<uint64_t>> && "Vec3ull must be an alias of Vec3<uint64_t>");
 } // namespace
 
-/** @} */
+

@@ -13,10 +13,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec2_Init
- * @{
- */
+
 
 namespace
 {
@@ -88,4 +85,4 @@ TYPED_TEST(Vec2InitializationTests, Ctor_SingleParameterInitializesVector)
     EXPECT_VEC_CONTAINS(vec, a, a);
 }
 
-/** @} */
+

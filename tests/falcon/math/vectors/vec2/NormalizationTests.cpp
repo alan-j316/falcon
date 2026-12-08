@@ -8,10 +8,7 @@
  * @copyright Copyright (c) 2026 Alan Abraham P Kochumon
  */
 
-/**
- * @addtogroup T_Falcon_Vec2_Normalize
- * @{
- */
+
 
 #include "NormalizationTestFixture.h"
 #include "Vec2TestSetup.h"
@@ -161,4 +158,4 @@ TEST_P(Vec2NormalizationNaNTests, TryNormalize_NaNVectorReturnsZeroVectorAndSets
     EXPECT_EQ(flcn::OperationStatus::NANOPERAND, flag);
 }
 
-/** @} */
+

@@ -9,10 +9,7 @@
  */
 
 
-/**
- * @addtogroup T_Falcon_Vec4_Normalize
- * @{
- */
+
 
 #include "NormalizationTestFixture.h"
 #include "Vec4TestSetup.h"
@@ -178,4 +175,4 @@ TEST_P(Vec4NormalizationNaNTests, TryNormalize_NaNVectorReturnsZeroVectorAndSets
     EXPECT_EQ(flcn::OperationStatus::NANOPERAND, flag);
 }
 
-/** @} */
+

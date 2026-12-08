@@ -14,10 +14,7 @@
 #include "Vec3TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Vec3_Utils
- * @{
- */
+
 
 
 /**************************************
@@ -119,4 +116,4 @@ TEST_P(SimdVec3MixParameterizedTests, ReturnsInterpolatedVector)
     EXPECT_VEC_EQ(expected, a.mix(b, factor));
 }
 
-/** @} */
+

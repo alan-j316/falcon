@@ -657,4 +657,4 @@ TEST_P(SimdVec3NormalizationNaNTests, StaticWrapper_TryNormalize_NaNVectorReturn
 /// +---------------------------------------------------------------------------------------+
 
 
-/** @} */
+

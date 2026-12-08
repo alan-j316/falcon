@@ -12,10 +12,7 @@
 #include "QuatTestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Quaternion_Arithmetic
- * @{
- */
+
 
 namespace
 {
@@ -560,4 +557,4 @@ TEST(QuaternionNegation, NoOpOnNaNQuaternions)
     EXPECT_TRUE(std::isnan(inverted.w()));
 }
 
-/** @} */
+

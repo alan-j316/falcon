@@ -8,10 +8,7 @@
  * @copyright Copyright (c) 2026 Alan Abraham P Kochumon
  */
 
-/**
- * @addtogroup T_Falcon_Vec3_Proj
- * @{
- */
+
 
 #include "ProjectionTestFixture.h"
 #include "Vec3TestSetup.h"
@@ -548,4 +545,4 @@ TEST_P(Vec3ProjectionNaNTests, TryProject_OntoNaNVectorReturnsZeroVectorAndSetsC
     EXPECT_EQ(flcn::OperationStatus::NANOPERAND, flag);
 }
 
-/** @} */
+

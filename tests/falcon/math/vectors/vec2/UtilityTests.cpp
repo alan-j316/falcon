@@ -10,10 +10,7 @@
 
 
 
-/**
- * @addtogroup T_Falcon_Vec2_Utils
- * @{
- */
+
 
 #include "Vec2TestSetup.h"
 #include "ExtraTestFixture.h"
@@ -169,4 +166,4 @@ TEST_P(Vec2MixParameterizedTests, ReturnsInterpolatedVector)
 }
 
 
-/** @} */
+

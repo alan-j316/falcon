@@ -12,10 +12,7 @@
 #include "Vec2TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Vec2_Bool_Bit
- * @{
- */
+
 
 namespace
 {
@@ -108,4 +105,4 @@ TEST_F(SimdVec2BooleanBitOperationsTests, CompoundBitwiseOR_PerformInPlaceDisjun
 //     EXPECT_VEC_EQ(this->_expectedInvertedVec, mask);
 // }
 
-/** @} */
+

@@ -12,10 +12,7 @@
 #include "Point2TestSetup.h"
 
 
-/**
- * @addtogroup T_Falcon_Point2_Addition
- * @{
- */
+
 
 namespace
 {
@@ -138,14 +135,11 @@ TEST(Point2AdditionTests, PlusEqualsOperator_MixedType_DoesNotPromoteType)
     static_assert(std::is_same_v<decltype(point)::ValueType, float>);
 }
 
-/** @} */
 
 
 
-/**
- * @addtogroup T_Falcon_Point2_Subtraction
- * @{
- */
+
+
 
 TYPED_TEST(Point2SubtractionTests, MinusOperator_ReturnsAVectorWithComponentwiseDifference)
 {
@@ -165,4 +159,4 @@ TEST(Point2SubtractionTests, MinusOperator_MixedType_PromotesType)
     static_assert(std::is_same_v<decltype(result)::ValueType, double>);
 }
 
-/** @} */
+
