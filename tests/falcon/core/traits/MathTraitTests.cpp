@@ -15,10 +15,6 @@
 #include <vector>
 
 
-/**
- * @addtogroup T_Math_Traits
- * @{
- */
 
 namespace
 {
@@ -319,5 +315,3 @@ namespace
     } // namespace
 
 } // namespace
-
-/** @} */

@@ -11,10 +11,7 @@
 
 #include "SIMDTestSetup.h"
 
-/**
- * @addtogroup T_SIMD128_Math
- * @{
- */
+
 
 // TODO: Remove Preprocessor after implementing individual simd paths
 #if defined(FALCON_ENABLE_AVX512EX) || defined(FALCON_ENABLE_AVX512) || defined(FALCON_ENABLE_AVX2) || defined(FALCON_ENABLE_AVX) ||                      \
@@ -290,4 +287,4 @@ TYPED_TEST(Simd128BasicMathTests, HorizontalMin_ReturnsTheMaxValueFromTheRegiste
 
 #endif
 
-/** @} */
+

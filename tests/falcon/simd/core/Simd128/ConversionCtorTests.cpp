@@ -13,10 +13,7 @@
 #include <array>
 #include <falcon/simd/core/Simd128.h>
 
-/**
- * @addtogroup T_SIMD128_ConvCtor
- * @{
- */
+
 
 // TODO: Remove Preprocessor after implementing individual simd paths
 #if defined(FALCON_ENABLE_AVX512EX) || defined(FALCON_ENABLE_AVX512) || defined(FALCON_ENABLE_AVX2) || defined(FALCON_ENABLE_AVX) ||                      \
@@ -87,4 +84,4 @@ TYPED_TEST(Simd128ConversionCtorTests, DemotesRegisterType)
 
 #endif
 
-/** @} */
+

@@ -17,10 +17,6 @@
 #include <falcon/core/Math.h>
 
 
-/**
- * @addtogroup TFalcon_Core_Math
- * @{
- */
 
 namespace
 {
@@ -481,5 +477,3 @@ TEST_P(MaxListParamTests, ReturnsTheMinimumValue)
     EXPECT_MAG_EQ(expected, flcn::max({ list[0], list[1], list[2], list[3] }));
 }
 
-
-/** @} */

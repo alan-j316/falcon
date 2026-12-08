@@ -9,11 +9,6 @@
  */
 
 
-/**
- *  @addtogroup T_Falcon_Extra
- *  @{
- */
-
 #include "ExtraTestFixture.h"
 
 namespace

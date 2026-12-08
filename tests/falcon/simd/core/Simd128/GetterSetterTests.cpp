@@ -15,10 +15,7 @@
 #include <falcon/simd/core/SimdCore.h>
 
 
-/**
- * @addtogroup T_SIMD128_Get_Set
- * @{
- */
+
 
 // TODO: Remove Preprocessor after implementing individual simd paths
 #if defined(FALCON_ENABLE_AVX512EX) || defined(FALCON_ENABLE_AVX512) || defined(FALCON_ENABLE_AVX2) || defined(FALCON_ENABLE_AVX) ||                      \
@@ -662,4 +659,4 @@ TEST_SIMD128_CONST_SET_AT_RETURNS_VALUE_AT_INDEX(FP64_2Lanes_AtIndex1, FP64, 2, 
 
 #endif
 
-/** @} */
+

@@ -14,10 +14,7 @@
 
 
 
-/**
- * @addtogroup T_SIMD256_Arithmetic
- * @{
- */
+
 
 // TODO: Remove Preprocessor after implementing individual simd paths
 #if defined(FALCON_ENABLE_AVX512EX) || defined(FALCON_ENABLE_AVX512) || defined(FALCON_ENABLE_AVX2) ||                 \
@@ -796,4 +793,4 @@ TYPED_TEST(Simd256ArithmeticTests, HorizontalSub_ReturnsAValidResult)
 
 #endif
 
-/** @} */
+

@@ -8,10 +8,7 @@
  * @copyright Copyright (c) 2026 Alan Abraham P Kochumon
  */
 
-/**
- * @addtogroup T_SIMD128_Bit
- * @{
- */
+
 
 #include "Simd128Setup.h"
 
@@ -286,4 +283,4 @@ TEST_SIMD128_CONST_SHIFT_RIGHT_LOGICAL_WITH_DIFFERENT_SHIFT_SIZES(31)
     #pragma warning(pop)
 #endif
 
-/** @} */
+

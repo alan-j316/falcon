@@ -19,10 +19,7 @@
     defined(FALCON_ENABLE_AVX) || defined(FALCON_ENABLE_SSE4) || defined(FALCON_ENABLE_SSE2) ||                        \
     defined(FALCON_DISABLE_SIMD)
 
-/**
- * @addtogroup T_SIMD256_Ctor
- * @{
- */
+
 
 namespace
 {
@@ -356,4 +353,4 @@ TEST_SIMD256_VARG_CTOR(FP32_8Lanes, FP32, 8, max<FP32>)
 TEST_SIMD256_VARG_CTOR(FP64_4Lanes, FP64, 4, max<FP64>)
 
 #endif
-/** @} */
+

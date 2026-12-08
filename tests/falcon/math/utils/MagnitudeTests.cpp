@@ -9,11 +9,6 @@
  */
 
 
-/**
- *  @addtogroup T_Falcon_Magnitude
- *  @{
- */
-
 #include "CommonSetup.h"
 #include "MagnitudeTestFixture.h"
 #include "utils/VectorUtils.h"

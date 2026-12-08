@@ -15,10 +15,6 @@
 #include <gtest/gtest.h>
 
 
-/**
- *  @addtogroup TFalcon_Core_Conv
- *  @{
- */
 
 /// +---------------------------------------------------------------------------------------+
 /// |                                 TEST SETUP                                            |
@@ -143,4 +139,3 @@ TEST_P(RadiansToDegreesParamTests, ConversionReturnsCorrectAngleInRadians)
 TEST(DegreesToRadiansTypedTests, DegUserLiteral_ReturnsCorrectAngleInRadians) { EXPECT_NEAR(2.09439f, 120.0_deg, 1e-5); }
 
 
-/** @} */

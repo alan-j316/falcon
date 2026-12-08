@@ -10,13 +10,6 @@
 
 
 #include "utils/VectorUtils.h"
-
-
-/**
- *  @addtogroup T_Falcon_SafeDiv
- *  @{
- */
-
 #include "SafeDivTestFixture.h"
 
 namespace

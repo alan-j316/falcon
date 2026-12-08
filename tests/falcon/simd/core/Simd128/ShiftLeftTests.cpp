@@ -8,10 +8,7 @@
  * @copyright Copyright (c) 2026 Alan Abraham P Kochumon
  */
 
-/**
- * @addtogroup T_SIMD128_Bit
- * @{
- */
+
 
 // TODO: Remove Preprocessor after implementing individual simd paths
 #if defined(FALCON_ENABLE_AVX512EX) || defined(FALCON_ENABLE_AVX512) || defined(FALCON_ENABLE_AVX2) ||                 \
@@ -190,4 +187,4 @@ TEST_SIMD128_CONST_SHIFT_LEFT_WITH_DIFFERENT_SHIFT_SIZES(31)
 #endif
 
 
-/** @} */
+

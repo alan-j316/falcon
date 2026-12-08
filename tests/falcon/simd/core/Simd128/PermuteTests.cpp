@@ -20,10 +20,7 @@
     defined(FALCON_ENABLE_AVX) || defined(FALCON_ENABLE_SSE4) || defined(FALCON_ENABLE_SSE2) ||                        \
     defined(FALCON_DISABLE_SIMD)
 
-/**
- * @addtogroup T_SIMD128_Permute
- * @{
- */
+
 
 namespace
 {
@@ -285,6 +282,6 @@ TYPED_TEST(Simd128PermuteTests, ReturnsRegisterWithCorrectValues)
     }
 }
 
-/** @} */
+
 
 #endif

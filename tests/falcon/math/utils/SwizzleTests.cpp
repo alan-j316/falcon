@@ -8,10 +8,6 @@
  * @copyright Copyright (c) 2026 Alan Abraham P Kochumon
  */
 
-/**
- *  @addtogroup T_Falcon_Swizzle
- *  @{
- */
 
 #include "CommonSetup.h"
 #include "SwizzleTestFixture.h"

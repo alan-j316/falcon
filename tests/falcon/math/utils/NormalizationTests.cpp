@@ -9,11 +9,6 @@
  */
 
 
-/**
- *  @addtogroup T_Falcon_Normalization
- *  @{
- */
-
 #include "CommonSetup.h"
 #include "NormalizationTestFixture.h"
 #include "utils/VectorUtils.h"

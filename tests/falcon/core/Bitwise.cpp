@@ -13,11 +13,6 @@
 #include "CommonSetup.h"
 
 
-/**
- *  @addtogroup TFalcon_Bitwise
- *  @{
- */
-
 namespace
 {
     /// @brief Test fixture for flcn::bitEq.
@@ -105,5 +100,3 @@ TYPED_TEST(GetAllOnesTests, ReturnsValueWithOneInAllBits)
         EXPECT_EQ(static_cast<TypeParam>(0xFFFFFFFFFFFFFFFF), value);
     }
 }
-
-/** @} */

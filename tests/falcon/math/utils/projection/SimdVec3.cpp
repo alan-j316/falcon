@@ -9,10 +9,6 @@
  */
 
 
-/**
- *  @addtogroup T_Falcon_Projection
- *  @{
- */
 
 #include "CommonSetup.h"
 #include "ProjectionTestFixture.h"

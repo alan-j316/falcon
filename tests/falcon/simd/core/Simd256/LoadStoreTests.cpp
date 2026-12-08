@@ -14,10 +14,7 @@
 #include <array>
 
 
-/**
- * @addtogroup T_SIMD256_Load_Store
- * @{
- */
+
 
 // TODO: Remove Preprocessor after implementing individual simd paths
 #if defined(FALCON_ENABLE_AVX512EX) || defined(FALCON_ENABLE_AVX512) || defined(FALCON_ENABLE_AVX2) ||                 \
@@ -151,4 +148,4 @@ TYPED_TEST(Simd256LoadStoreTests, SetZero_ZeroesOutTheRegister)
 
 #endif
 
-/** @} */
+

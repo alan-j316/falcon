@@ -18,10 +18,7 @@
     defined(FALCON_DISABLE_SIMD)
 
 
-/**
- * @addtogroup T_SIMD128_Utils
- * @{
- */
+
 
 namespace
 {
@@ -391,6 +388,6 @@ SIMD128_MAKE_BLEND_MASK_TESTS(FP64_TwoLanes_TwoBoolsWithAllFalse, FP64, 0x000000
 // clang-format on
 /// ================================ END MAKE_BLEND_MASK ================================
 
-/** @} */
+
 
 #endif

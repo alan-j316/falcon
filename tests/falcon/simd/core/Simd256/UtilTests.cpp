@@ -17,10 +17,7 @@
     defined(FALCON_ENABLE_AVX) || defined(FALCON_ENABLE_SSE4) || defined(FALCON_ENABLE_SSE2) ||                        \
     defined(FALCON_DISABLE_SIMD)
 
-/**
- * @addtogroup T_SIMD256_Utils
- * @{
- */
+
 
 namespace
 {
@@ -297,6 +294,6 @@ SIMD256_MAKE_BLEND_MASK_TESTS(FP64_FourLanes_WithAllFalse, FP64, 0x00000000, 4, 
 
 /// ================================ END MAKE_BLEND_MASK ================================
 
-/** @} */
+
 
 #endif

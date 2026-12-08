@@ -20,10 +20,7 @@
 
 #include "Simd128Setup.h"
 
-/**
- * @addtogroup T_SIMD128_Bit
- * @{
- */
+
 
 
 /// @test Verifies unary NOT(~) returns a matrix with inverted bits.
@@ -418,6 +415,6 @@ TYPED_TEST(Simd128BitwiseTests, HorizontalAND_ReturnsAValidScalar)
     EXPECT_ANY_EQ(expected, result);
 }
 
-/** @} */
+
 
 #endif

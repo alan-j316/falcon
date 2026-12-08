@@ -9,11 +9,6 @@
  */
 
 
-/**
- *  @addtogroup T_Falcon_Bounds
- *  @{
- */
-
 #include "VecUtilsSetup.h"
 
 namespace

@@ -8,10 +8,7 @@
  * @copyright Copyright (c) 2026 Alan Abraham P Kochumon
  */
 
-/**
- * @addtogroup T_SIMD256_Bit
- * @{
- */
+
 
 #include "Simd256Setup.h"
 
@@ -245,4 +242,4 @@ TEST_SIMD256_CONST_SHIFT_RIGHT_LOGICAL_WITH_DIFFERENT_SHIFT_SIZES(31)
     #pragma warning(pop)
 #endif
 
-/** @} */
+

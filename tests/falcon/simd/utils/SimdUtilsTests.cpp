@@ -15,10 +15,7 @@
 #include <gtest/gtest.h>
 
 
-/**
- * @addtogroup T_SIMD_Utils
- * @{
- */
+
 
 
 namespace
@@ -380,4 +377,4 @@ TEST_SIMD_UTILS_PACK_TO_N_BITS(16Bits_Random, 16, 0xCF0CCF0C, 0x0000B2B2)      /
 #undef TEST_SIMD_UTILS_PACK_TO_N_BITS
 
 /// ================================ END PACK_TO_N_BIT ================================
-/** @} */
+

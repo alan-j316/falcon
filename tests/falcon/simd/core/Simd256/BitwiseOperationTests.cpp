@@ -20,10 +20,7 @@
     defined(FALCON_DISABLE_SIMD)
 
 
-/**
- * @addtogroup T_SIMD256_Bit
- * @{
- */
+
 
     #include "Simd256Setup.h"
 
@@ -424,6 +421,6 @@ TYPED_TEST(Simd256BitwiseTests, HorizontalAND_ReturnsAValidScalar)
     EXPECT_ANY_EQ(expected, result);
 }
 
-/** @} */
+
 
 #endif

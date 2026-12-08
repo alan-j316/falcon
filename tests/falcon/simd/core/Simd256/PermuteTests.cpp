@@ -21,10 +21,7 @@
     defined(FALCON_DISABLE_SIMD)
 
 
-/**
- * @addtogroup T_SIMD256_Permute
- * @{
- */
+
 
 namespace
 {
@@ -575,6 +572,6 @@ TYPED_TEST(Simd256PermuteTests, ReturnsRegisterWithCorrectValues)
     }
 }
 
-/** @} */
+
 
 #endif

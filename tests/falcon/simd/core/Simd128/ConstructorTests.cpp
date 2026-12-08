@@ -19,10 +19,7 @@
 #if defined(FALCON_ENABLE_AVX512EX) || defined(FALCON_ENABLE_AVX512) || defined(FALCON_ENABLE_AVX2) || defined(FALCON_ENABLE_AVX) ||                      \
     defined(FALCON_ENABLE_SSE4) || defined(FALCON_ENABLE_SSE2) || defined(FALCON_DISABLE_SIMD)
 
-/**
- * @addtogroup T_SIMD128_Ctor
- * @{
- */
+
 
 namespace
 {
@@ -291,4 +288,4 @@ TEST_SIMD128_VARG_CTOR(FP32_4Lanes, FP32, 4, max<FP32>)
 TEST_SIMD128_VARG_CTOR(FP64_2Lanes, FP64, 2, max<FP64>)
 
 #endif
-/** @} */
+

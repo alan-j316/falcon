@@ -14,10 +14,7 @@
 #include <array>
 
 
-/**
- * @addtogroup T_SIMD256_Get_Set
- * @{
- */
+
 
 // TODO: Remove Preprocessor after implementing individual simd paths
 #if defined(FALCON_ENABLE_AVX512EX) || defined(FALCON_ENABLE_AVX512) || defined(FALCON_ENABLE_AVX2) ||                 \
@@ -918,4 +915,4 @@ TEST_SIMD256_CONST_SET_AT_RETURNS_VALUE_AT_INDEX(FP64_4Lanes_AtIndex3, FP64, 4, 
 
 #endif
 
-/** @} */
+

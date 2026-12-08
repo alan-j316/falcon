@@ -19,10 +19,7 @@
     defined(FALCON_ENABLE_SSE4) || defined(FALCON_ENABLE_SSE2) || defined(FALCON_DISABLE_SIMD)
 
 
-/**
- * @addtogroup T_SIMD128_Permute
- * @{
- */
+
 
 namespace
 {
@@ -373,6 +370,6 @@ SIMD128_COMPILE_TIME_BLEND_TESTS(FP64_2Lanes_SelectMixed, FP64, 2, arrFP64x2_Fir
 
 
 
-/** @} */
+
 
 #endif
