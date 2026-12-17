@@ -47,6 +47,12 @@ namespace flcn
     template <typename T>
     concept StrictArithmetic = Arithmetic<T> && !std::is_same_v<T, bool>;
 
+
+    /// Concept is satisfied only if @p T is an integral and not a boolean type.
+    template <typename T>
+    concept StrictIntegral = StrictArithmetic<T> && std::integral<T>;
+
+
     /**
      * @brief Enforces numeric types with floating point precision.
      */
