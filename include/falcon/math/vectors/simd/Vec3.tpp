@@ -456,6 +456,27 @@ namespace flcn::simd
     }
 
 
+    template <Arithmetic T>
+    FALCON_INLINE constexpr Vec3<T> Vec3<T>::operator|(const Vec3& rhs) const noexcept
+        requires StrictIntegral<T>
+    { return Vec3{ _data | rhs._data }; }
+
+
+    template <Arithmetic T>
+    FALCON_INLINE constexpr Vec3<T>& Vec3<T>::operator|=(const Vec3& rhs) noexcept
+        requires StrictIntegral<T>
+    {
+        *this = *this | rhs;
+        return *this;
+    }
+
+
+    template <Arithmetic T>
+    FALCON_INLINE constexpr Vec3<T> Vec3<T>::operator~() const noexcept
+        requires StrictIntegral<T>
+    { return Vec3{ ~_data }; }
+
+
 
     /// +---------------------------------------------------------------------------------------+
     /// |                             ARITHMETIC OPERATORS                                      |

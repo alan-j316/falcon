@@ -786,13 +786,12 @@ namespace flcn::simd
         // TODO: Add XOR
         /**
          * @brief Perform a bitwise AND operation between this vector and @p rhs vector.
-         *        Compute the conjunction between each component pair.
-         * @note Constrained to Integral types via @ref StrictIntegrals.
+         * @note Constrained to Integral types via @ref StrictIntegral.
          * @note Booleans are not supported.
          *
          * @param[in] rhs The vector to combine with.
          *
-         * @return A @ref Vec3<bool> mask containing the results of component-wise AND.
+         * @return A @ref Vec3 containing the results of bitwise AND performed per component.
          */
         [[nodiscard]] constexpr Vec3 operator&(const Vec3& rhs) const noexcept
             requires StrictIntegral<T>;
@@ -800,8 +799,7 @@ namespace flcn::simd
 
         /**
          * @brief Perform an in-place bitwise AND operation between this vector and @p rhs vector.
-         *        Compute the conjunction between each component pair in-place and update the calling vector.
-         * @note Constrained to Integral types via @ref StrictIntegrals.
+         * @note Constrained to Integral types via @ref StrictIntegral.
          * @note Booleans are not supported.
          *
          * @param[in] rhs The vector to combine with.
@@ -810,47 +808,44 @@ namespace flcn::simd
          */
         constexpr Vec3& operator&=(const Vec3& rhs) noexcept
             requires StrictIntegral<T>;
-        //
-        //
-        //         /**
-        //          * @brief Perform component-wise logical OR between this vector and @p rhs vector.
-        //          *        Compute the disjunction between each component pair.
-        // * @note Constrained to Integral types via @ref StrictIntegrals.
-        // * @note Booleans are not supported.
-        //          *
-        //          * @param[in] rhs The vector to combine with.
-        //          *
-        //          * @return A @ref Vec3<bool> mask containing the results of component-wise OR.
-        //          */
-        //         [[nodiscard]] constexpr Vec3 operator|(const Vec3& rhs) const noexcept
-        //             requires StrictIntegral<T>;
-        //
-        //
-        //         /**
-        //          * @brief Perform an in-place component-wise logical OR between this vector and @p rhs vector.
-        //          *        Compute the disjunction between each component pair in-place and update the calling vector.
-        // * @note Constrained to Integral types via @ref StrictIntegrals.
-        // * @note Booleans are not supported.
-        //          *
-        //          * @param[in] rhs The vector to combine with.
-        //          *
-        //          * @return A reference to this vector (*this).
-        //          */
-        //         constexpr Vec3& operator|=(const Vec3& rhs) noexcept
-        //             requires StrictIntegral<T>;
-        //
-        //
-        //         /**
-        //          * @brief Apply a component-wise logical NOT on this vector.
-        //          *        Invert each boolean component and returns a new @ref Vec3<bool>.
-        // * @note Constrained to Integral types via @ref StrictIntegrals.
-        // * @note Booleans are not supported.
-        //          *
-        //          * @return A @ref Vec3<bool> with inverted values.
-        //          */
-        //         [[nodiscard]] constexpr Vec3 operator!() const noexcept
-        //             requires StrictIntegral<T>;
-        //
+
+
+        /**
+         * @brief Perform a bitwise OR operation between this vector and @p rhs vector.
+         * @note Constrained to Integral types via @ref StrictIntegral.
+         * @note Booleans are not supported.
+         *
+         * @param[in] rhs The vector to combine with.
+         *
+         * @return A @ref Vec3 containing the results of bitwise AND performed per component.
+         */
+        [[nodiscard]] constexpr Vec3 operator|(const Vec3& rhs) const noexcept
+            requires StrictIntegral<T>;
+
+
+        /**
+         * @brief Perform an in-place bitwise OR operation between this vector and @p rhs vector.
+         * @note Constrained to Integral types via @ref StrictIntegral.
+         * @note Booleans are not supported.
+         *
+         * @param[in] rhs The vector to combine with.
+         *
+         * @return A reference to this vector (*this).
+         */
+        constexpr Vec3& operator|=(const Vec3& rhs) noexcept
+            requires StrictIntegral<T>;
+
+
+        /**
+         * @brief Apply a bitwise NOT operation on this vector.
+         * @note Constrained to Integral types via @ref StrictIntegral.
+         * @note Booleans are not supported.
+         *
+         * @return A @ref Vec3 containing the results of bitwise OR performed per component.
+         */
+        [[nodiscard]] constexpr Vec3 operator~() const noexcept
+            requires StrictIntegral<T>;
+
         /// @}
 
 
