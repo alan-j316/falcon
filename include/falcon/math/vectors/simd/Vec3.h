@@ -817,7 +817,7 @@ namespace flcn::simd
          *
          * @param[in] rhs The vector to combine with.
          *
-         * @return A @ref Vec3 containing the results of bitwise AND performed per component.
+         * @return A @ref Vec3 containing the results of bitwise OR performed per component.
          */
         [[nodiscard]] constexpr Vec3 operator|(const Vec3& rhs) const noexcept
             requires StrictIntegral<T>;
@@ -841,9 +841,35 @@ namespace flcn::simd
          * @note Constrained to Integral types via @ref StrictIntegral.
          * @note Booleans are not supported.
          *
-         * @return A @ref Vec3 containing the results of bitwise OR performed per component.
+         * @return A @ref Vec3 containing the results of bitwise NOT performed per component.
          */
         [[nodiscard]] constexpr Vec3 operator~() const noexcept
+            requires StrictIntegral<T>;
+
+
+        /**
+         * @brief Perform a bitwise XOR operation between this vector and @p rhs vector.
+         * @note Constrained to Integral types via @ref StrictIntegral.
+         * @note Booleans are not supported.
+         *
+         * @param[in] rhs The vector to combine with.
+         *
+         * @return A @ref Vec3 containing the results of bitwise XOR performed per component.
+         */
+        [[nodiscard]] constexpr Vec3 operator^(const Vec3& rhs) const noexcept
+            requires StrictIntegral<T>;
+
+
+        /**
+         * @brief Perform an in-place bitwise XOR operation between this vector and @p rhs vector.
+         * @note Constrained to Integral types via @ref StrictIntegral.
+         * @note Booleans are not supported.
+         *
+         * @param[in] rhs The vector to combine with.
+         *
+         * @return A reference to this vector (*this).
+         */
+        constexpr Vec3& operator^=(const Vec3& rhs) noexcept
             requires StrictIntegral<T>;
 
         /// @}

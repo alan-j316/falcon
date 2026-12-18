@@ -35,6 +35,7 @@ namespace
             andVec = { T(15 & 3), T(55 & 1), T(3 & 6) };
             orVec  = { T(15 | 3), T(55 | 1), T(3 | 6) };
             notVec = { T(~15), T(~55), T(~3) };
+            xorVec = { T(15 ^ 3), T(55 ^ 1), T(3 ^ 6) };
         }
     };
     TYPED_TEST_SUITE(SimdVec3BitOperationsTests, SupportedIntegralTypes);
@@ -75,4 +76,18 @@ TYPED_TEST(SimdVec3BitOperationsTests, BitwiseNOT_PerformComponentwiseInversion)
 {
     const auto mask = ~this->vecA;
     EXPECT_VEC_EQ(this->notVec, mask);
+}
+
+
+TYPED_TEST(SimdVec3BitOperationsTests, BitwiseXOR_PerformComponentwiseDisjunction)
+{
+    const auto mask = this->vecA | this->vecB;
+    EXPECT_VEC_EQ(this->xorVec, mask);
+}
+
+
+TYPED_TEST(SimdVec3BitOperationsTests, CompoundBitwiseXOR_PerformInPlaceDisjunction)
+{
+    this->vecA |= this->vecB;
+    EXPECT_VEC_EQ(this->xorVec, this->vecA);
 }
