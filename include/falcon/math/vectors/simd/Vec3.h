@@ -872,6 +872,34 @@ namespace flcn::simd
         constexpr Vec3& operator^=(const Vec3& rhs) noexcept
             requires StrictIntegral<T>;
 
+
+        /**
+         * @brief Perform a bitwise right shift operation on each component by @p count.
+         * @note For unsigned types the shift is logical and for signed types, it is arithmetic.
+         * @note Constrained to Integral types via @ref StrictIntegral.
+         * @note Booleans are not supported.
+         *
+         * @param[in] count Shift amount.
+         *
+         * @return A @ref Vec3 containing the results of bitwise XOR performed per component.
+         */
+        [[nodiscard]] constexpr Vec3 operator>>(T count) const noexcept
+            requires StrictIntegral<T>;
+
+
+        /**
+         * @brief Perform an in-place bitwise right shift operation on each component by @p count.
+         * @note For unsigned types the shift is logical and for signed types, it is arithmetic.
+         * @note Constrained to Integral types via @ref StrictIntegral.
+         * @note Booleans are not supported.
+         *
+         * @param[in] count Shift amount.
+         *
+         * @return A reference to this vector (*this).
+         */
+        constexpr Vec3& operator>>=(T count) noexcept
+            requires StrictIntegral<T>;
+
         /// @}
 
 

@@ -25,8 +25,10 @@ namespace
     public:
         flcn::simd::Vec3<T> vecA;
         flcn::simd::Vec3<T> vecB;
-        flcn::simd::Vec3<T> andVec, orVec, notVec, shiftLeftVec, shiftRightVec, xorVec;
+        flcn::simd::Vec3<T> andVec, orVec, notVec, shiftLeftVec, shiftRightVec, xorVec, shrVec, shlVec;
+        T shiftAmt = 2;
 
+        // NOTE: shr => Shift Right. shl => Shift Left
     protected:
         void SetUp() override
         {
@@ -36,6 +38,7 @@ namespace
             orVec  = { T(15 | 3), T(55 | 1), T(3 | 6) };
             notVec = { T(~15), T(~55), T(~3) };
             xorVec = { T(15 ^ 3), T(55 ^ 1), T(3 ^ 6) };
+            shrVec = { T(T(15) >> shiftAmt), T(T(55) >> shiftAmt), T(T(3) >> shiftAmt) };
         }
     };
     TYPED_TEST_SUITE(SimdVec3BitOperationsTests, SupportedIntegralTypes);
@@ -79,15 +82,29 @@ TYPED_TEST(SimdVec3BitOperationsTests, BitwiseNOT_PerformComponentwiseInversion)
 }
 
 
-TYPED_TEST(SimdVec3BitOperationsTests, BitwiseXOR_PerformComponentwiseDisjunction)
+TYPED_TEST(SimdVec3BitOperationsTests, BitwiseXOR_PerformComponentwiseXOR)
 {
-    const auto mask = this->vecA | this->vecB;
+    const auto mask = this->vecA ^ this->vecB;
     EXPECT_VEC_EQ(this->xorVec, mask);
 }
 
 
-TYPED_TEST(SimdVec3BitOperationsTests, CompoundBitwiseXOR_PerformInPlaceDisjunction)
+TYPED_TEST(SimdVec3BitOperationsTests, CompoundBitwiseXOR_PerformInPlaceXOR)
 {
-    this->vecA |= this->vecB;
+    this->vecA ^= this->vecB;
     EXPECT_VEC_EQ(this->xorVec, this->vecA);
+}
+
+
+TYPED_TEST(SimdVec3BitOperationsTests, RightShift_PerformComponentwiseRightShifts)
+{
+    const auto mask = this->vecA >> this->shiftAmt;
+    EXPECT_VEC_EQ(this->shrVec, mask);
+}
+
+
+TYPED_TEST(SimdVec3BitOperationsTests, CompoundRightShift_PerformInPlaceRightShifts)
+{
+    this->vecA >>= this->shiftAmt;
+    EXPECT_VEC_EQ(this->shrVec, this->vecA);
 }
