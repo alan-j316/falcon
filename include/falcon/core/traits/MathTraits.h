@@ -124,7 +124,9 @@ namespace flcn
         requires sizeof(From) <= sizeof(To);
     };
 
+
     /// @name Blend Mask Types
+    /// @{
 
     using BlendMask64 = uint64_t; /// 64-bit integral mask using full 64-bit bits for masking.
     using BlendMask32 = uint32_t; /// 32-bit integral mask using full 32-bit bits for masking.

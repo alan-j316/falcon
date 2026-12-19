@@ -63,6 +63,7 @@ namespace flcn::types
 
 
     /// @brief Convert any type to an equally-sized unsigned integral.
+    /// @note Type converts floating point types to their signed integral counterparts (float to uint32_t).
     template <typename T>
     struct UInt
     {
