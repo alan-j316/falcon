@@ -696,66 +696,148 @@ namespace flcn
         /// @{
 
         /**
-         * @brief Perform component-wise logical AND between this vector and @p rhs vector.
-         *        Compute the conjunction between each component pair.
-         * @note Only available for @ref bVec3 and vectors with `bool` ValueType.
+         * @brief Perform a bitwise AND operation between this vector and @p rhs vector.
+         * @note Constrained to Integral types via @ref StrictIntegral.
+         * @note Booleans are not supported.
          *
          * @param[in] rhs The vector to combine with.
          *
-         * @return A @ref Vec3<bool> mask containing the results of component-wise AND.
+         * @return A @ref Vec3 containing the results of bitwise AND performed per component.
          */
         [[nodiscard]] constexpr Vec3 operator&(const Vec3& rhs) const noexcept
-            requires std::is_same_v<T, bool>;
+            requires StrictIntegral<T>;
 
 
         /**
-         * @brief Perform an in-place component-wise logical AND between this vector and @p rhs vector.
-         *        Compute the conjunction between each component pair in-place and update the calling vector.
-         * @note Only available for @ref bVec3 and vectors with `bool` ValueType.
+         * @brief Perform an in-place bitwise AND operation between this vector and @p rhs vector.
+         * @note Constrained to Integral types via @ref StrictIntegral.
+         * @note Booleans are not supported.
          *
          * @param[in] rhs The vector to combine with.
          *
          * @return A reference to this vector (*this).
          */
         constexpr Vec3& operator&=(const Vec3& rhs) noexcept
-            requires std::is_same_v<T, bool>;
+            requires StrictIntegral<T>;
 
 
         /**
-         * @brief Perform component-wise logical OR between this vector and @p rhs vector.
-         *        Compute the disjunction between each component pair.
-         * @note Only available for @ref bVec3 and vectors with `bool` ValueType.
+         * @brief Perform a bitwise OR operation between this vector and @p rhs vector.
+         * @note Constrained to Integral types via @ref StrictIntegral.
+         * @note Booleans are not supported.
          *
          * @param[in] rhs The vector to combine with.
          *
-         * @return A @ref Vec3<bool> mask containing the results of component-wise OR.
+         * @return A @ref Vec3 containing the results of bitwise OR performed per component.
          */
         [[nodiscard]] constexpr Vec3 operator|(const Vec3& rhs) const noexcept
-            requires std::is_same_v<T, bool>;
+            requires StrictIntegral<T>;
 
 
         /**
-         * @brief Perform an in-place component-wise logical OR between this vector and @p rhs vector.
-         *        Compute the disjunction between each component pair in-place and update the calling vector.
-         * @note Only available for @ref bVec3 and vectors with `bool` ValueType.
+         * @brief Perform an in-place bitwise OR operation between this vector and @p rhs vector.
+         * @note Constrained to Integral types via @ref StrictIntegral.
+         * @note Booleans are not supported.
          *
          * @param[in] rhs The vector to combine with.
          *
          * @return A reference to this vector (*this).
          */
         constexpr Vec3& operator|=(const Vec3& rhs) noexcept
-            requires std::is_same_v<T, bool>;
+            requires StrictIntegral<T>;
 
 
         /**
-         * @brief Apply a component-wise logical NOT on this vector.
-         *        Invert each boolean component and returns a new @ref Vec3<bool>.
-         * @note Only available for @ref bVec3 and vectors with `bool` ValueType.
+         * @brief Apply a bitwise NOT operation on this vector.
+         * @note Constrained to Integral types via @ref StrictIntegral.
+         * @note Booleans are not supported.
          *
-         * @return A @ref Vec3<bool> with inverted values.
+         * @return A @ref Vec3 containing the results of bitwise NOT performed per component.
          */
-        [[nodiscard]] constexpr Vec3 operator!() const noexcept
-            requires std::is_same_v<T, bool>;
+        [[nodiscard]] constexpr Vec3 operator~() const noexcept
+            requires StrictIntegral<T>;
+
+
+        /**
+         * @brief Perform a bitwise XOR operation between this vector and @p rhs vector.
+         * @note Constrained to Integral types via @ref StrictIntegral.
+         * @note Booleans are not supported.
+         *
+         * @param[in] rhs The vector to combine with.
+         *
+         * @return A @ref Vec3 containing the results of bitwise XOR performed per component.
+         */
+        [[nodiscard]] constexpr Vec3 operator^(const Vec3& rhs) const noexcept
+            requires StrictIntegral<T>;
+
+
+        /**
+         * @brief Perform an in-place bitwise XOR operation between this vector and @p rhs vector.
+         * @note Constrained to Integral types via @ref StrictIntegral.
+         * @note Booleans are not supported.
+         *
+         * @param[in] rhs The vector to combine with.
+         *
+         * @return A reference to this vector (*this).
+         */
+        constexpr Vec3& operator^=(const Vec3& rhs) noexcept
+            requires StrictIntegral<T>;
+
+
+        /**
+         * @brief Perform a bitwise right shift operation on each component by @p count.
+         * @note For unsigned types the shift is logical and for signed types, it is arithmetic.
+         * @note Constrained to Integral types via @ref StrictIntegral.
+         * @note Booleans are not supported.
+         *
+         * @param[in] count Shift amount.
+         *
+         * @return A @ref Vec3 with each component shifted to the right by @p count.
+         */
+        [[nodiscard]] constexpr Vec3 operator>>(T count) const noexcept
+            requires StrictIntegral<T>;
+
+
+        /**
+         * @brief Perform an in-place bitwise right shift operation on each component by @p count.
+         * @note For unsigned types the shift is logical and for signed types, it is arithmetic.
+         * @note Constrained to Integral types via @ref StrictIntegral.
+         * @note Booleans are not supported.
+         *
+         * @param[in] count Shift amount.
+         *
+         * @return A reference to this vector (*this).
+         */
+        constexpr Vec3& operator>>=(T count) noexcept
+            requires StrictIntegral<T>;
+
+
+        /**
+         * @brief Perform a bitwise left shift operation on each component by @p count.
+         * @note For unsigned types the shift is logical and for signed types, it is arithmetic.
+         * @note Constrained to Integral types via @ref StrictIntegral.
+         * @note Booleans are not supported.
+         *
+         * @param[in] count Shift amount.
+         *
+         * @return A @ref Vec3 with each component shifted to the left by @p count.
+         */
+        [[nodiscard]] constexpr Vec3 operator<<(T count) const noexcept
+            requires StrictIntegral<T>;
+
+
+        /**
+         * @brief Perform an in-place bitwise left shift operation on each component by @p count.
+         * @note For unsigned types the shift is logical and for signed types, it is arithmetic.
+         * @note Constrained to Integral types via @ref StrictIntegral.
+         * @note Booleans are not supported.
+         *
+         * @param[in] count Shift amount.
+         *
+         * @return A reference to this vector (*this).
+         */
+        constexpr Vec3& operator<<=(T count) noexcept
+            requires StrictIntegral<T>;
 
         /// @}
 
