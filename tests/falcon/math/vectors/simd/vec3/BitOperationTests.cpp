@@ -1,7 +1,7 @@
 /**
  * @file BitOperationTests.cpp
  * @author Alan Abraham P Kochumon
- * @date Created on: April 02, 2026
+ * @date Created on: December 18, 2026
  *
  * @brief Verify @ref flcn::simd::Vec3 bitwise operator(&, |, !) logic.
  *

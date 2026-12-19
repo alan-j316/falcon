@@ -782,8 +782,6 @@ namespace flcn::simd
         /// @name Bitwise Operations
         /// @{
 
-        // TODO: add bitwise to all operators
-        // TODO: Add XOR
         /**
          * @brief Perform a bitwise AND operation between this vector and @p rhs vector.
          * @note Constrained to Integral types via @ref StrictIntegral.

@@ -409,19 +409,19 @@ namespace flcn::simd
 
 
 
-    /***************************************
-     *      BOOLEAN BITWISE OPERATORS      *
-     ***************************************/
+    /// +---------------------------------------------------------------------------------------+
+    /// |                                BITWISE OPERATORS                                      |
+    /// +---------------------------------------------------------------------------------------+
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Vec2<T> Vec2<T>::operator&(const Vec2& rhs) const noexcept
-        requires std::is_same_v<T, bool>
-    { return Vec2(_data & rhs._data); }
+        requires StrictIntegral<T>
+    { return Vec2{ _data & rhs._data }; }
 
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Vec2<T>& Vec2<T>::operator&=(const Vec2& rhs) noexcept
-        requires std::is_same_v<T, bool>
+        requires StrictIntegral<T>
     {
         *this = *this & rhs;
         return *this;
@@ -430,23 +430,68 @@ namespace flcn::simd
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Vec2<T> Vec2<T>::operator|(const Vec2& rhs) const noexcept
-        requires std::is_same_v<T, bool>
-    { return Vec2(_data | rhs._data); }
+        requires StrictIntegral<T>
+    { return Vec2{ _data | rhs._data }; }
 
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Vec2<T>& Vec2<T>::operator|=(const Vec2& rhs) noexcept
-        requires std::is_same_v<T, bool>
+        requires StrictIntegral<T>
     {
-        *this = *this & rhs;
+        *this = *this | rhs;
         return *this;
     }
 
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr Vec2<T> Vec2<T>::operator!() const noexcept
-        requires std::is_same_v<T, bool>
-    { return Vec2(~_data); }
+    FALCON_INLINE constexpr Vec2<T> Vec2<T>::operator~() const noexcept
+        requires StrictIntegral<T>
+    { return Vec2{ ~_data }; }
+
+
+    template <Arithmetic T>
+    FALCON_INLINE constexpr Vec2<T> Vec2<T>::operator^(const Vec2& rhs) const noexcept
+        requires StrictIntegral<T>
+    { return Vec2{ _data ^ rhs._data }; }
+
+
+    template <Arithmetic T>
+    FALCON_INLINE constexpr Vec2<T>& Vec2<T>::operator^=(const Vec2& rhs) noexcept
+        requires StrictIntegral<T>
+    {
+        *this = *this ^ rhs;
+        return *this;
+    }
+
+
+    template <Arithmetic T>
+    FALCON_INLINE constexpr Vec2<T> Vec2<T>::operator>>(T count) const noexcept
+        requires StrictIntegral<T>
+    { return Vec2{ _data >> static_cast<uint32_t>(count) }; }
+
+
+    template <Arithmetic T>
+    FALCON_INLINE constexpr Vec2<T>& Vec2<T>::operator>>=(T count) noexcept
+        requires StrictIntegral<T>
+    {
+        *this = *this >> count;
+        return *this;
+    }
+
+
+    template <Arithmetic T>
+    FALCON_INLINE constexpr Vec2<T> Vec2<T>::operator<<(T count) const noexcept
+        requires StrictIntegral<T>
+    { return Vec2{ _data << static_cast<uint32_t>(count) }; }
+
+
+    template <Arithmetic T>
+    FALCON_INLINE constexpr Vec2<T>& Vec2<T>::operator<<=(T count) noexcept
+        requires StrictIntegral<T>
+    {
+        *this = *this << count;
+        return *this;
+    }
 
 
 
