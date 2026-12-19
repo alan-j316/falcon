@@ -5,7 +5,7 @@ target_sources(
         AccessAndMutationTests.cpp
         AliasTests.cpp
         ArithmeticOperationTests.cpp
-        BooleanBitOperationTests.cpp
+        BitOperationTests.cpp
         ConversionTests.cpp
         ComparisonTests.cpp
         ConstantsTests.cpp

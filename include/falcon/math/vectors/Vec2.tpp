@@ -13,10 +13,10 @@
 
 #include "falcon/math/common/Messages.h"
 #include "falcon/math/common/Types.h"
-#include <falcon/core/Math.h>
 
 #include <algorithm>
 #include <cmath>
+#include <falcon/core/Math.h>
 #include <type_traits>
 
 
@@ -423,11 +423,10 @@ namespace flcn
     { return lhs.lte(rhs); }
 
 
-    /***************************************
-     *                                     *
-     *        COMPARISON OPERATORS         *
-     *                                     *
-     ***************************************/
+
+    /// +---------------------------------------------------------------------------------------+
+    /// |                            COMPARISON OPERATORS                                       |
+    /// +---------------------------------------------------------------------------------------+
 
 #ifdef ENABLE_FALCON_SHADER_OPERATORS
 
@@ -465,21 +464,20 @@ namespace flcn
 #endif
 
 
-    /***************************************
-     *                                     *
-     *      BOOLEAN BITWISE OPERATORS      *
-     *                                     *
-     ***************************************/
+
+    /// +---------------------------------------------------------------------------------------+
+    /// |                                BITWISE OPERATORS                                      |
+    /// +---------------------------------------------------------------------------------------+
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Vec2<T> Vec2<T>::operator&(const Vec2& rhs) const noexcept
-        requires std::is_same_v<T, bool>
-    { return Vec2(_data[0] & rhs[0], _data[1] & rhs[1]); }
+        requires StrictIntegral<T>
+    { return Vec2{ static_cast<T>(_data[0] & rhs[0]), static_cast<T>(_data[1] & rhs[1]) }; }
 
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Vec2<T>& Vec2<T>::operator&=(const Vec2& rhs) noexcept
-        requires std::is_same_v<T, bool>
+        requires StrictIntegral<T>
     {
         *this = *this & rhs;
         return *this;
@@ -488,35 +486,77 @@ namespace flcn
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Vec2<T> Vec2<T>::operator|(const Vec2& rhs) const noexcept
-        requires std::is_same_v<T, bool>
-    { return Vec2(_data[0] | rhs[0], _data[1] | rhs[1]); }
+        requires StrictIntegral<T>
+    { return Vec2{ static_cast<T>(_data[0] | rhs[0]), static_cast<T>(_data[1] | rhs[1]) }; }
 
 
     template <Arithmetic T>
     FALCON_INLINE constexpr Vec2<T>& Vec2<T>::operator|=(const Vec2& rhs) noexcept
-        requires std::is_same_v<T, bool>
+        requires StrictIntegral<T>
     {
-        *this = *this & rhs;
+        *this = *this | rhs;
         return *this;
     }
 
 
     template <Arithmetic T>
-    FALCON_INLINE constexpr Vec2<T> Vec2<T>::operator!() const noexcept
-        requires std::is_same_v<T, bool>
-    { return Vec2(!_data[0], !_data[1]); }
+    FALCON_INLINE constexpr Vec2<T> Vec2<T>::operator~() const noexcept
+        requires StrictIntegral<T>
+    { return Vec2{ static_cast<T>(~_data[0]), static_cast<T>(~_data[1]) }; }
 
+
+    template <Arithmetic T>
+    FALCON_INLINE constexpr Vec2<T> Vec2<T>::operator^(const Vec2& rhs) const noexcept
+        requires StrictIntegral<T>
+    { return Vec2{ static_cast<T>(_data[0] ^ rhs[0]), static_cast<T>(_data[1] ^ rhs[1]) }; }
+
+
+    template <Arithmetic T>
+    FALCON_INLINE constexpr Vec2<T>& Vec2<T>::operator^=(const Vec2& rhs) noexcept
+        requires StrictIntegral<T>
+    {
+        *this = *this ^ rhs;
+        return *this;
+    }
+
+
+    template <Arithmetic T>
+    FALCON_INLINE constexpr Vec2<T> Vec2<T>::operator>>(T count) const noexcept
+        requires StrictIntegral<T>
+    { return Vec2{ static_cast<T>(_data[0] >> count), static_cast<T>(_data[1] >> count) }; }
+
+
+    template <Arithmetic T>
+    FALCON_INLINE constexpr Vec2<T>& Vec2<T>::operator>>=(T count) noexcept
+        requires StrictIntegral<T>
+    {
+        *this = *this >> count;
+        return *this;
+    }
+
+
+    template <Arithmetic T>
+    FALCON_INLINE constexpr Vec2<T> Vec2<T>::operator<<(T count) const noexcept
+        requires StrictIntegral<T>
+    { return Vec2{ static_cast<T>(_data[0] << count), static_cast<T>(_data[1] << count) }; }
+
+
+    template <Arithmetic T>
+    FALCON_INLINE constexpr Vec2<T>& Vec2<T>::operator<<=(T count) noexcept
+        requires StrictIntegral<T>
+    {
+        *this = *this << count;
+        return *this;
+    }
+
+
+
+    /// +---------------------------------------------------------------------------------------+
+    /// |                              ARITHMETIC OPERATORS                                     |
+    /// +---------------------------------------------------------------------------------------+
 
     /*************************************
-     *                                   *
-     *      ARITHMETIC OPERATORS         *
-     *                                   *
-     *************************************/
-
-    /*************************************
-     *                                   *
      *            ADDITION               *
-     *                                   *
      *************************************/
 
     template <Arithmetic T>
@@ -543,9 +583,7 @@ namespace flcn
 
 
     /*************************************
-     *                                   *
      *           SUBTRACTION             *
-     *                                   *
      *************************************/
 
     template <Arithmetic T>
@@ -572,9 +610,7 @@ namespace flcn
 
 
     /**************************************
-     *                                    *
      *         INVERT OPERATION           *
-     *                                    *
      **************************************/
 
     template <Arithmetic T>
@@ -583,10 +619,9 @@ namespace flcn
     { return Vec2(-_data[0], -_data[1]); }
 
 
+
     /*************************************
-     *                                   *
      *           MULTIPLICATION          *
-     *                                   *
      *************************************/
 
     template <Arithmetic T>
@@ -642,9 +677,7 @@ namespace flcn
 
 
     /*************************************
-     *                                   *
      *             DIVISION              *
-     *                                   *
      *************************************/
 
     template <Arithmetic T>
