@@ -40,6 +40,46 @@ namespace
     };
     TYPED_TEST_SUITE(Vec2BitOperationsTests, SupportedIntegralTypes);
 
+
+    /// +---------------------------------------------------------------------------------------+
+    /// |                               STATIC TESTS                                            |
+    /// +---------------------------------------------------------------------------------------+
+    namespace static_tests
+    {
+        constexpr flcn::Vec2 VEC_A(1, 2);
+        constexpr flcn::Vec2 VEC_B(3, 5);
+
+        /// @test Verify that vector AND returns a valid vector at compile time.
+        constexpr auto VEC_AND = VEC_A & VEC_B;
+        static_assert(VEC_AND.x() == 1);
+        static_assert(VEC_AND.y() == 0);
+
+        /// @test Verify that vector OR returns a valid vector at compile time.
+        constexpr auto VEC_OR = VEC_A | VEC_B;
+        static_assert(VEC_OR.x() == 3);
+        static_assert(VEC_OR.y() == 7);
+
+        /// @test Verify that vector NOT returns a valid vector at compile time.
+        constexpr auto VEC_NOT = ~VEC_A;
+        static_assert(VEC_NOT.x() == -2);
+        static_assert(VEC_NOT.y() == -3);
+
+        /// @test Verify that vector XOR returns a valid vector at compile time.
+        constexpr auto VEC_XOR = VEC_A ^ VEC_B;
+        static_assert(VEC_XOR.x() == 2);
+        static_assert(VEC_XOR.y() == 7);
+
+        /// @test Verify that vector shift right returns a valid vector at compile time.
+        constexpr auto VEC_SHR = VEC_B >> 1;
+        static_assert(VEC_SHR.x() == 1);
+        static_assert(VEC_SHR.y() == 2);
+
+        /// @test Verify that vector shift right returns a valid vector at compile time.
+        constexpr auto VEC_SHL = VEC_B << 1;
+        static_assert(VEC_SHL.x() == 6);
+        static_assert(VEC_SHL.y() == 10);
+    } // namespace static_tests
+
 } // namespace
 
 
