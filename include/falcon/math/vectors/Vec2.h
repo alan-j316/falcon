@@ -35,7 +35,7 @@ namespace flcn
         /// @name Members
         /// @{
 
-        using ValueType                        = T; ///< The numeric type of the vector components.
+        using ValueType                   = T; ///< The numeric type of the vector components.
         static constexpr size_t DIMENSION = 2; ///< The number of components of the vector.
 
         /// @}
@@ -240,16 +240,16 @@ namespace flcn
         /// @name Memory
         /// @{
 
-        /// @brief Get the internal storage of the vector as a pointer.
-        [[nodiscard]] constexpr const T* ptr() const noexcept;
-
-        /// @brief Get the internal storage of the vector as a pointer (non-const).
+        /// @brief Get the internal storage of this vector as a pointer.
         [[nodiscard]] constexpr T* ptr() noexcept;
 
-        /// @brief Get the internal storage of @p vec as a pointer (non-const).
+        /// @brief Get the internal storage of this vector as a pointer (const).
+        [[nodiscard]] constexpr const T* ptr() const noexcept;
+
+        /// @brief Get the internal storage of this vector as a pointer.
         [[nodiscard]] constexpr T* operator*() noexcept;
 
-        /// @brief Get the internal storage of @p vec as a pointer (non-const).
+        /// @brief Get the internal storage of this vector as a pointer (const).
         [[nodiscard]] constexpr const T* operator*() const noexcept;
 
         /// @}

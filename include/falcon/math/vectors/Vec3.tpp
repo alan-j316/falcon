@@ -225,6 +225,26 @@ namespace flcn
     }
 
 
+    template <Arithmetic T>
+    FALCON_INLINE constexpr T* Vec3<T>::ptr() noexcept
+    { return _data.data(); }
+
+
+    template <Arithmetic T>
+    FALCON_INLINE constexpr const T* Vec3<T>::ptr() const noexcept
+    { return _data.data(); }
+
+
+    template <Arithmetic T>
+    FALCON_INLINE constexpr T* Vec3<T>::operator*() noexcept
+    { return ptr(); }
+
+
+    template <Arithmetic T>
+    FALCON_INLINE constexpr const T* Vec3<T>::operator*() const noexcept
+    { return ptr(); }
+
+
 
     /***************************************
      *                                     *

@@ -28,10 +28,29 @@ class Vec2StoragePtrTests: public testing::Test
 {
 public:
     flcn::Vec2<T> vec;
+
 protected:
     void SetUp() override { vec = { T(7), T(12) }; }
 };
 TYPED_TEST_SUITE(Vec2StoragePtrTests, SupportedArithmeticTypes);
+
+
+
+/**
+ * @brief Test fixture for @ref flcn::Vec3 ptr.
+ * @tparam T The scalar type (e.g., float, double) used for the vectors.
+ */
+template <typename T>
+class Vec3StoragePtrTests: public testing::Test
+{
+public:
+    flcn::Vec3<T> vec;
+
+protected:
+    void SetUp() override { vec = { T(7), T(12), T(27) }; }
+};
+TYPED_TEST_SUITE(Vec3StoragePtrTests, SupportedArithmeticTypes);
+
 
 
 /**
