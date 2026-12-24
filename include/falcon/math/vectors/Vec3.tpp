@@ -693,7 +693,7 @@ namespace flcn
 
 
     template <StrictArithmetic T, StrictArithmetic S>
-    FALCON_INLINE constexpr auto operator*(const S scalar, const Vec3<T>& vector) noexcept -> Vec3<PromotedValue<T, S>>
+    FALCON_INLINE constexpr PromotedVec3<T, S> operator*(S scalar, const Vec3<T>& vector) noexcept
         requires StrictArithmetic<T>
     { return vector * scalar; }
 
