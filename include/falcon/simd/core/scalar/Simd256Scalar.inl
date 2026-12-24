@@ -11,10 +11,10 @@
 
 
 #include "falcon/core/Bitwise.h"
-#include <falcon/core/Constants.h>
 
 #include <bit>
 #include <cmath>
+#include <falcon/core/Constants.h>
 
 namespace flcn::details
 {
@@ -53,7 +53,14 @@ namespace flcn::details
             Simd256<SimdBackend::ARCH_UNKNOWN, T, Lane> retReg;
             for (size_t i = 0; i < Lane; ++i)
             {
-                retReg._reg[i] = static_cast<T>(_reg[i]);
+                if constexpr (sizeof(T) == sizeof(DataType))
+                {
+                    retReg._reg[i] = std::bit_cast<T>(_reg[i]);
+                }
+                else
+                {
+                    retReg._reg[i] = static_cast<T>(_reg[i]);
+                }
             }
             return retReg;
         }
@@ -74,7 +81,14 @@ namespace flcn::details
             Simd256<SimdBackend::ARCH_UNKNOWN, T, Lane> retReg;
             for (size_t i = 0; i < Lane; ++i)
             {
-                retReg._reg[i] = static_cast<T>(_reg[i]);
+                if constexpr (sizeof(T) == sizeof(DataType))
+                {
+                    retReg._reg[i] = std::bit_cast<T>(_reg[i]);
+                }
+                else
+                {
+                    retReg._reg[i] = static_cast<T>(_reg[i]);
+                }
             }
             return retReg;
         }
@@ -88,7 +102,8 @@ namespace flcn::details
 
 
     template <typename DataType, size_t Lane>
-    FALCON_INLINE constexpr Simd256<SimdBackend::ARCH_UNKNOWN, DataType, Lane>::Simd256(const DataType* pBuffer) noexcept
+    FALCON_INLINE constexpr Simd256<SimdBackend::ARCH_UNKNOWN, DataType, Lane>::Simd256(
+        const DataType* pBuffer) noexcept
     { std::copy_n(pBuffer, Lane, _reg.begin()); }
 
 
@@ -151,7 +166,8 @@ namespace flcn::details
 
 
     template <typename DataType, size_t Lane>
-    FALCON_INLINE constexpr void Simd256<SimdBackend::ARCH_UNKNOWN, DataType, Lane>::load(const DataType* pData) noexcept
+    FALCON_INLINE constexpr void Simd256<SimdBackend::ARCH_UNKNOWN, DataType, Lane>::load(
+        const DataType* pData) noexcept
     { std::copy_n(pData, Lane, _reg.begin()); }
 
 
@@ -866,4 +882,4 @@ namespace flcn::details
         return mask;
     }
 
-} // namespace flcn
+} // namespace flcn::details

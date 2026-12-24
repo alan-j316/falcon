@@ -13,8 +13,8 @@
 #include "falcon/core/Preprocessors.h"
 #include "falcon/core/traits/TypeHelpers.h"
 #include "falcon/simd/core/RegisterTraits.h"
-#include "falcon/simd/utils/SimdUtils.h"
 #include "falcon/simd/utils/SimdTraits.h"
+#include "falcon/simd/utils/SimdUtils.h"
 
 #include <array>
 #include <bit>
@@ -75,12 +75,16 @@ namespace flcn::details
 
         // TODO: Add test
         /// @brief Cast a register from @p DataType to @p T.
+        /// @note Performs a bit cast if the size of source and destination types match,
+        ///       falling back to static cast otherwise.
         /// @tparam T The destination data type.
         template <typename T>
         [[nodiscard]] constexpr Simd128<SimdBackend::ARCH_UNKNOWN, T, Lane> cast() const noexcept;
 
 
         /// @brief Cast a register from @p DataType to @p T (non-const variant).
+        /// @note Performs a bit cast if the size of source and destination types match,
+        ///       falling back to static cast otherwise.
         /// @tparam T The destination data type.
         template <typename T>
         [[nodiscard]] constexpr Simd128<SimdBackend::ARCH_UNKNOWN, T, Lane> cast() noexcept;

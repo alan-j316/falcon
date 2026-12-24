@@ -9,12 +9,14 @@
  * @copyright Copyright (c) 2026 Alan Abraham P Kochumon
  */
 
+
 namespace flcn
 {
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
     FALCON_INLINE constexpr PromotedValue<T, U> dot(const Vec2<T>& lhs, const Vec2<U>& rhs) noexcept
     { return lhs.dot(rhs); }
+
 
     template <StrictArithmetic T, StrictArithmetic U>
         requires StrictSignedness<T, U>
