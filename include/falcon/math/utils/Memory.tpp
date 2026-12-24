@@ -21,7 +21,17 @@ namespace flcn
 
 
     template <Arithmetic T>
+    FALCON_INLINE constexpr T* ptr(Vec3<T>& vec) noexcept
+    { return vec.ptr(); }
+
+
+    template <Arithmetic T>
     FALCON_INLINE constexpr T* ptr(Vec2<T>& vec) noexcept
+    { return vec.ptr(); }
+
+
+    template <Arithmetic T>
+    FALCON_INLINE constexpr const T* ptr(const Vec3<T>& vec) noexcept
     { return vec.ptr(); }
 
 

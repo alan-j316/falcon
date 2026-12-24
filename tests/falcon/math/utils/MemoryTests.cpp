@@ -34,6 +34,25 @@ TYPED_TEST(Vec2StoragePtrTests, StaticWrapper_Ptr_OnConstVec_ReturnsAConstPointe
 }
 
 
+TYPED_TEST(Vec3StoragePtrTests, StaticWrapper_Ptr_ReturnsAPointerToTheInternalData)
+{
+    TypeParam* data = flcn::ptr(this->vec);
+    EXPECT_EQ(this->vec[0], data[0]);
+    EXPECT_EQ(this->vec[1], data[1]);
+    EXPECT_EQ(this->vec[2], data[2]);
+}
+
+
+TYPED_TEST(Vec3StoragePtrTests, StaticWrapper_Ptr_OnConstVec_ReturnsAConstPointerToTheInternalData)
+{
+    const flcn::Vec2 vec(this->vec.x(), this->vec.y());
+    const TypeParam* data = flcn::ptr(vec);
+    EXPECT_EQ(vec[0], data[0]);
+    EXPECT_EQ(vec[1], data[1]);
+    EXPECT_EQ(vec[2], data[2]);
+}
+
+
 
 /// +---------------------------------------------------------------------------------------+
 /// |                                    SIMD VECTORS                                       |

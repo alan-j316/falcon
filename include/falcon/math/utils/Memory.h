@@ -28,9 +28,20 @@ namespace flcn
     template <Arithmetic T>
     [[nodiscard]] constexpr T* ptr(Vec2<T>& vec) noexcept;
 
+
+    /// @overload
+    template <Arithmetic T>
+    [[nodiscard]] constexpr T* ptr(Vec3<T>& vec) noexcept;
+
+
     /// @brief Get the internal storage of @p vec as a pointer(const).
     template <Arithmetic T>
     [[nodiscard]] constexpr const T* ptr(const Vec2<T>& vec) noexcept;
+
+
+    /// @overload
+    template <Arithmetic T>
+    [[nodiscard]] constexpr const T* ptr(const Vec3<T>& vec) noexcept;
 
 
 
