@@ -4,8 +4,6 @@
  set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
  enable_testing()
 
- add_library(${PROJECT_NAME}-ProjectSanitizers INTERFACE)
-
  set(DevToolsDir "Dev Tools")
 
  # Turn on solution folders
@@ -19,7 +17,6 @@
  option(FALCON_TESTS "Enables FALCON Benchmark Suite")
  option(FALCON_DOCS "Enables FALCON Documentation Generation")
  option(FALCON_STRICT_MODE "Enable Strict Warnings" OFF) # Option to enable compiler specific "Warning as Error"
- option(FALCON_ENABLE_ASAN "Enable ASan" OFF) # Option to enable ASAN # TODO: Fix ASAN
 
  include(cmake/ASan.cmake)
  include(cmake/ClangFormat.cmake)
