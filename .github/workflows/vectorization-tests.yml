@@ -108,7 +108,6 @@ jobs:
           -D FALCON_BENCHMARK=OFF
           -D FALCON_ENABLE_ASAN=ON
           -D FALCON_DOCS=OFF
-          -DSDL_UNIX_CONSOLE_BUILD=ON
           -S ${{ github.workspace }}
 
       - name: Build

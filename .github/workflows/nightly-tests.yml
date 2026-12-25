@@ -87,7 +87,6 @@ jobs:
           -D FALCON_DOCS=ON
           -D FALCON_ENABLE_ASAN=ON
           -D FALCON_COMBINED_TEST_RUN=ON
-          -DSDL_UNIX_CONSOLE_BUILD=ON
           -S ${{ github.workspace }}
 
       - name: Build
