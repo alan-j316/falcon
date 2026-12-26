@@ -88,7 +88,6 @@ target_link_libraries(${FALCON_MATH_TARGET_NAME} INTERFACE
         ${FALCON_CORE_TARGET_NAME}
         ${FALCON_SIMD_TARGET_NAME}
         ${PROJECT_NAME}-StrictWarnings
-        ${PROJECT_NAME}-ProjectSanitizers
 )
 
 target_include_directories(${FALCON_MATH_TARGET_NAME} INTERFACE ${FALCON_LIBRARY_ROOT_DIR})

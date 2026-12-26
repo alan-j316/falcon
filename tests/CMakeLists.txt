@@ -6,13 +6,6 @@ option(FALCON_COMBINED_TEST_RUN "Runs entire test binaries as unified tests for 
 option(FALCON_SIMD_COMBINED_TEST_RUN "Runs entire test binaries as unified tests for falcon simd")
 set(ENV{FALCON_SIMD_TEST_FLAG} "AUTO") # SIMD Test Flags for Falcon Math Suite
 
-# Add Project Sanitizers to Gtest
-if (TARGET gtest AND (FALCON_TESTS OR FALCON_SIMD_TESTS))
-    target_link_libraries(gtest PRIVATE ${PROJECT_NAME}-ProjectSanitizers)
-    target_link_libraries(gmock PRIVATE ${PROJECT_NAME}-ProjectSanitizers)
-    target_link_libraries(gtest_main PRIVATE ${PROJECT_NAME}-ProjectSanitizers)
-endif ()
-
 
 add_library(FalconTestSetup INTERFACE falcon/CommonSetup.h)
 target_link_libraries(
@@ -22,7 +15,6 @@ target_link_libraries(
         GTest::gtest_main
         Falcon::Falcon
         ${PROJECT_NAME}-StrictWarnings
-        ${PROJECT_NAME}-ProjectSanitizers
 )
 target_compile_features(FalconTestSetup INTERFACE cxx_std_20)
 target_include_directories(FalconTestSetup INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/falcon)

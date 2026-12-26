@@ -37,7 +37,6 @@ target_compile_features(${FALCON_SIMD_TARGET_NAME} INTERFACE cxx_std_20)
 target_link_libraries(${FALCON_SIMD_TARGET_NAME} INTERFACE
         ${FALCON_CORE_TARGET_NAME}
         ${PROJECT_NAME}-StrictWarnings
-        ${PROJECT_NAME}-ProjectSanitizers
 )
 if (FALCON_FORCE_HADD_INTRIN)
     message(STATUS "[Falcon]: Native HAdd intrinsics enabled")

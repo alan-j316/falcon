@@ -21,5 +21,4 @@ target_link_libraries(
         Falcon::Falcon
 
         ${PROJECT_NAME}-StrictWarnings
-        ${PROJECT_NAME}-ProjectSanitizers
 )
