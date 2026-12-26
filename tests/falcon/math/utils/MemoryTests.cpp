@@ -45,7 +45,7 @@ TYPED_TEST(Vec3StoragePtrTests, StaticWrapper_Ptr_ReturnsAPointerToTheInternalDa
 
 TYPED_TEST(Vec3StoragePtrTests, StaticWrapper_Ptr_OnConstVec_ReturnsAConstPointerToTheInternalData)
 {
-    const flcn::Vec2 vec(this->vec.x(), this->vec.y());
+    const flcn::Vec3 vec(this->vec.x(), this->vec.y(), this->vec.z());
     const TypeParam* data = flcn::ptr(vec);
     EXPECT_EQ(vec[0], data[0]);
     EXPECT_EQ(vec[1], data[1]);
