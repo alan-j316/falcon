@@ -17,6 +17,7 @@ jobs:
       matrix:
         build_type: [ Debug, Release ]
         c_compiler: [ gcc, clang ]
+        cpp_compiler: [ g++, clang++ ]
 
     steps:
       - uses: actions/checkout@v5
